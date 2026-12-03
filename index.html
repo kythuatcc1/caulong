@@ -2167,8 +2167,8 @@ body::after{ display:none!important; }
 .dash-left{ padding-top:14px!important; }
 .dashboard-glass .dash-chart-placeholder{ background:none!important; border:0!important; box-shadow:none!important; transform:scale(.9)!important; }
 .dashboard-glass .dash-chart-placeholder::before,.dashboard-glass .dash-chart-placeholder::after{ display:none!important; }
-.dash-stats{ gap:0!important; padding-top:14px; }
-.dash-stat{ background:none!important; border:0!important; border-radius:0!important; padding:8px 0!important; border-top:1px solid var(--line)!important; display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:baseline; gap:10px; }
+.dash-stats{ gap:0!important; padding-top:14px; max-width:460px; width:100%; }
+.dash-stat{ background:none!important; border:0!important; border-radius:0!important; padding:8px 0!important; border-top:1px solid var(--line)!important; display:block!important; }
 .dash-stat:first-child{ border-top:0!important; border-left:0!important; padding-top:0!important; padding-left:0!important; }
 .dash-stat-icon{ display:none!important; }
 .dash-stat-text{ flex-direction:row-reverse!important; justify-content:space-between; align-items:baseline; width:100%; flex:1; }
@@ -2255,6 +2255,18 @@ a.cc-loc:hover{ color:var(--text); text-decoration:underline; }
 .dash-stat-text{ border:0!important; }
 .tab,.tab.active{ border:0!important; outline-offset:4px; }
 .secondary-header-action,#home-bg-btn{ display:none!important; }
+@media (min-width:768px){
+  #pg-home .hdr{ display:none!important; }
+  #pg-home .content{ padding-top:56px!important; }
+  .dashboard-glass{ grid-template-columns:120px 1fr!important; }
+  .dash-stats{ display:grid!important; grid-template-columns:repeat(3,1fr)!important; gap:0!important; max-width:none; padding-top:16px; }
+  .dash-stat{ border-top:0!important; border-left:1.5px solid var(--line)!important; padding:2px 20px!important; }
+  .dash-stat:first-child{ border-left:0!important; padding-left:0!important; }
+  .dash-stat-text{ flex-direction:column-reverse!important; align-items:flex-start!important; gap:4px; }
+  .dash-stat-val{ font-size:30px!important; word-break:normal!important; }
+  #desktop-sidebar{ background:var(--hall)!important; border:1.5px solid var(--line)!important; border-radius:14px!important; backdrop-filter:none!important; box-shadow:0 10px 30px rgba(0,0,0,.3)!important; }
+  #desktop-sidebar .snav-item.active{ background:rgba(212,245,60,.10)!important; color:var(--shuttle)!important; border:0!important; }
+}
 @media (prefers-reduced-motion:reduce){ *{ transition:none!important; animation:none!important; } }
 </style>
 </head>
