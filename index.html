@@ -8,12 +8,11 @@
 <link rel="manifest" href="manifest.json?v=icon-cau-long-v2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-title" content="Cầu Lông">
 <meta name="application-name" content="Cầu Lông ETD">
-<meta name="theme-color" content="#06120f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#06120f">
+<meta name="theme-color" content="#106B3C">
 <meta name="msapplication-TileColor" content="#0d0f14">
 <meta name="msapplication-navbutton-color" content="#0d0f14">
 <meta name="description" content="App bình chọn & chia tiền đánh cầu lông">
@@ -32,11 +31,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -2114,6 +2113,195 @@ body::before {
   color: #ffffff;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CC1 LIGHT THEME — giao diện sáng theo nhận diện CC1
+   Xanh chủ đạo #106B3C · Xanh nhấn #71C431 · Chữ #3B3838 · Thẻ #F4F4F4 · Xanh nhạt #E9F3EC
+   Lớp này nằm cuối khối CSS để ghi đè toàn bộ lớp tối ở trên; không đụng tới logic JS.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  color-scheme: light !important;
+  --cc1:#106B3C !important; --cc1-hover:#0c5530 !important; --cc1-light:#106B3C !important;
+  --lime:#71C431; --tint:#E9F3EC; --card-bg:#F4F4F4; --rule:#D9D9D9;
+
+  --accent:#71C431 !important;          /* nền nút nhấn (chữ trên nó là tối) */
+  --accent2:#106B3C !important;         /* số liệu phụ */
+  --accent3:#B04E12 !important;
+  --green:#106B3C !important; --red:#B04E12 !important; --yellow:#B57C12 !important; --purple:#106B3C !important;
+
+  --text:#3B3838 !important; --text2:#5E5A5A !important; --text3:#6E6E6E !important; --muted:#6E6E6E !important;
+
+  --bg:#FFFFFF !important; --bg2:#F4F4F4 !important; --bg3:#E9F3EC !important;
+  --card:#F4F4F4 !important;
+  --border:#D9D9D9 !important; --glass-border:#D9D9D9 !important; --glass-border-hi:#106B3C !important;
+  --glass-1:#F4F4F4 !important; --glass-2:#E9F3EC !important; --glass-3:#DCEBE1 !important; --glass-dark:rgba(16,107,60,.08) !important;
+  --bg-overlay:transparent !important;
+
+  --font-sans:'Barlow','Be Vietnam Pro',-apple-system,'Segoe UI',sans-serif !important;
+  --font-num:'Montserrat','Barlow','Be Vietnam Pro',sans-serif !important;
+}
+html,body{background:#FFFFFF !important;background-image:none !important;color:#3B3838 !important;font-family:var(--font-sans) !important;font-size:16px}
+body::before,body::after{display:none !important}
+#bg-layer{display:none !important}
+.fee-history-widget{display:none !important}
+
+/* Chữ: font số và tiêu đề */
+h1,h2,h3,.hdr-title,.sec-t,.logo{font-family:'Montserrat','Barlow',sans-serif !important;letter-spacing:-.01em}
+.pay-amt,.fund-bal,.sc-count,.dash-stat-val,.chip-val,.code-big,#dep-qr-amount,#lf-amount,.holo-ring-num{
+  font-family:var(--font-num) !important;color:#106B3C !important;text-shadow:none !important}
+.logo{color:#106B3C !important}
+.logo span{color:#71C431 !important;text-shadow:none !important}
+.kth-mark{background:#E9F3EC !important;border:1px solid #106B3C !important;color:#106B3C !important;box-shadow:none !important}
+.kth-mark b{color:#106B3C !important;text-shadow:none !important}
+
+/* Màu chữ nhấn cũ (lime/tím) viết thẳng trong HTML → đổi sang xanh CC1 để đọc được trên nền sáng */
+[style*="color:var(--accent)"],[style*="color: var(--accent)"],[style*="color:#c8ff47"],[style*="color:#bf9eff"],
+[style*="color:#a78bfa"],[style*="color:#c4b5fd"],[style*="color:var(--accent2)"],[style*="color:var(--purple)"]{color:#106B3C !important;text-shadow:none !important}
+[style*="color:var(--yellow)"],[style*="color:#ffd60a"],[style*="color:#eab308"]{color:#B57C12 !important}
+[style*="color:var(--accent3)"],[style*="color:#f97316"]{color:#B04E12 !important}
+[style*="color:#f0f2f7"],[style*="color:#f3f4f6"]{color:#3B3838 !important}
+[style*="color:#9ca3af"],[style*="color:#6b7280"]{color:#6E6E6E !important}
+/* Nền tối viết thẳng trong HTML → nền sáng */
+[style*="rgba(255,255,255,0.05)"],[style*="rgba(255,255,255,.05)"],[style*="rgba(255,255,255,0.04)"],[style*="rgba(255,255,255,.04)"],
+[style*="rgba(255,255,255,0.06)"],[style*="rgba(255,255,255,.06)"],[style*="rgba(255,255,255,0.07)"],[style*="rgba(255,255,255,.07)"],
+[style*="rgba(255,255,255,0.08)"],[style*="rgba(255,255,255,.08)"]{background:#F4F4F4 !important;border-color:#D9D9D9 !important}
+[style*="rgba(15,17,24"],[style*="rgba(13,15,20"],[style*="rgba(12,13,18"],[style*="rgba(10,12,18"],[style*="rgb(15,17,24"]{background:#FFFFFF !important;border-color:#D9D9D9 !important;box-shadow:0 12px 40px rgba(14,40,28,.18) !important}
+[style*="rgba(0,0,0,0.7)"],[style*="rgba(0,0,0,.7)"]{background:rgba(32,40,36,.45) !important}
+[style*="rgba(31,157,92"]{background:#E9F3EC !important;border-color:#BFD9C8 !important}
+
+/* Thẻ & khối */
+.card,.dashboard-glass,.empty-glass-card,.holo-slate-card,.hero-card,.fund-hero,.pay-hero,.sc-hero,.admin-member-card,
+.fund-collapse,.confirm-glass-box,.receipt-box,.sharebox,.guest-row,.guest-pay-row,.exp-item,.ftx-row,.mrow,.wrow,.mpick-row,.sc-batch-row{
+  background:#F4F4F4 !important;border:1px solid #E1E5E2 !important;border-radius:16px !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:none !important;color:#3B3838 !important}
+.card:hover,.holo-slate-card:hover{border-color:#106B3C !important;box-shadow:0 6px 22px rgba(16,107,60,.12) !important}
+.holo-slate-card.holo-joined{background:#E9F3EC !important;border-color:#106B3C !important}
+.holo-corner-tl,.holo-corner-br,.holo-slate-card::before,.holo-slate-card::after{display:none !important}
+.mrow,.wrow,.ftx-row,.guest-row,.exp-item{border-radius:12px !important}
+.holo-light-strip{background:#FFFFFF !important;border:1px solid #E1E5E2 !important;box-shadow:none !important;border-radius:12px !important}
+.holo-strip-lbl,.holo-dial-sub{color:#6E6E6E !important}
+.holo-strip-val{color:#3B3838 !important}
+.holo-title-text{color:#106B3C !important;text-shadow:none !important;font-family:'Montserrat','Barlow',sans-serif !important}
+.holo-court-pill,.holo-host-tag{background:#FFFFFF !important;border:1px solid #D9D9D9 !important;color:#3B3838 !important;box-shadow:none !important}
+.holo-loc-link{color:#106B3C !important}
+.holo-ring-svg circle:nth-child(1),.holo-ring-svg circle:nth-child(2){stroke:#D9D9D9 !important}
+.holo-status-pill{border:1px solid transparent !important;box-shadow:none !important;font-weight:700 !important}
+.holo-st-open,.holo-st-voted{background:#E9F3EC !important;color:#106B3C !important;border-color:#BFD9C8 !important}
+.holo-st-cancel{background:#F7E4D8 !important;color:#B04E12 !important}
+.holo-st-locked{background:#EAEAEA !important;color:#6E6E6E !important}
+.holo-pulse-dot{box-shadow:none !important}
+.dash-stat{background:#FFFFFF !important;border:1px solid #E1E5E2 !important;box-shadow:none !important}
+.dash-chart-placeholder,.dash-left{filter:none !important}
+.dash-stat-lbl{color:#6E6E6E !important}
+.dashboard-glass{background:linear-gradient(135deg,#E9F3EC,#F4F4F4) !important}
+
+/* Thanh đầu trang (desktop) */
+@media (min-width:768px){
+  #desktop-sidebar{background:rgba(255,255,255,.96) !important;border:1px solid #D9D9D9 !important;box-shadow:0 6px 24px rgba(14,40,28,.10) !important;backdrop-filter:blur(10px) !important}
+  #sidebar-logo{border-right:1px solid #D9D9D9 !important}
+}
+.snav-item{color:#5E5A5A !important}
+.snav-item:hover{background:#E9F3EC !important;color:#106B3C !important}
+.snav-item.active{background:#106B3C !important;color:#FFFFFF !important;border-color:#106B3C !important;box-shadow:none !important}
+.snav-accordion-header{background:#F4F4F4 !important;border-color:#D9D9D9 !important;color:#5E5A5A !important}
+.snav-accordion-body.open{background:#FFFFFF !important;border:1px solid #D9D9D9 !important;box-shadow:0 10px 30px rgba(14,40,28,.14) !important}
+.mobile-sidebar-panel{background:#FFFFFF !important;border-color:#D9D9D9 !important}
+.mobile-sidebar-overlay{background:rgba(32,40,36,.45) !important}
+.mobile-menu-note{background:#E9F3EC !important;color:#106B3C !important;border-color:#BFD9C8 !important}
+
+/* Header trang & điều hướng dưới */
+.hdr{background:rgba(255,255,255,.94) !important;border-bottom:1px solid #E1E5E2 !important;backdrop-filter:blur(10px) !important}
+.hdr-title{color:#106B3C !important}
+.back-btn,.hamburger-btn{background:#F4F4F4 !important;border:1px solid #D9D9D9 !important;color:#106B3C !important}
+.bnav{background:rgba(255,255,255,.96) !important;border-top:1px solid #D9D9D9 !important;backdrop-filter:blur(10px) !important;box-shadow:0 -6px 20px rgba(14,40,28,.06) !important}
+.ni{color:#6E6E6E !important}
+.ni.active,.ni.on{color:#106B3C !important;font-weight:700 !important}
+.ni.active .ni-icon,.ni.on .ni-icon{background:#E9F3EC !important;color:#106B3C !important}
+
+/* Tab */
+.tabs{background:rgba(255,255,255,.92) !important}
+.tab{background:#F4F4F4 !important;border:1px solid #D9D9D9 !important;color:#5E5A5A !important}
+.tab.active{background:#106B3C !important;border-color:#106B3C !important;color:#FFFFFF !important;box-shadow:none !important}
+
+/* Nút */
+.btn{background:#106B3C !important;color:#FFFFFF !important;border:none !important;box-shadow:none !important;text-shadow:none !important;font-family:'Barlow','Be Vietnam Pro',sans-serif !important;font-weight:700 !important}
+.btn:hover{background:#0c5530 !important}
+.btn:active{transform:scale(.98)}
+.btn-ghost,.btn-sm{background:#FFFFFF !important;color:#106B3C !important;border:1.5px solid #106B3C !important;box-shadow:none !important}
+.btn-ghost:hover,.btn-sm:hover{background:#E9F3EC !important}
+.btn[style*="background:var(--accent)"],.btn[style*="background: var(--accent)"]{background:#71C431 !important;color:#10240A !important}
+button[style*="background:var(--accent)"]{color:#10240A !important}
+.method-btn,.preset-pill,.split-opt,.uip-btn{background:#F4F4F4 !important;border:1.5px solid #D9D9D9 !important;color:#3B3838 !important}
+.method-btn.active,.method-btn.sel,.preset-pill.active,.split-opt.active,.split-opt.sel,.uip-btn.active{background:#E9F3EC !important;border-color:#106B3C !important;color:#106B3C !important}
+.sc-use-btn{background:#E9F3EC !important;color:#106B3C !important;border:1px solid #106B3C !important}
+
+/* Ô nhập */
+.fi,input.fi,select.fi,textarea.fi,input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=time],input[type=datetime-local],select,textarea{
+  background:#FFFFFF !important;border:1.5px solid #D9D9D9 !important;color:#3B3838 !important;border-radius:12px !important;box-shadow:none !important;font-family:'Barlow','Be Vietnam Pro',sans-serif !important;font-size:16px !important}
+.fi:focus,input:focus,select:focus,textarea:focus{border-color:#106B3C !important;box-shadow:0 0 0 3px rgba(16,107,60,.15) !important;outline:none !important}
+.fi::placeholder,input::placeholder,textarea::placeholder{color:#9A9A9A !important}
+.fl,label.fl{color:#106B3C !important;font-weight:700 !important}
+.pac-container{background:#FFFFFF !important;border:1px solid #D9D9D9 !important;box-shadow:0 10px 30px rgba(14,40,28,.14) !important}
+.pac-item{color:#3B3838 !important;border-color:#EEEEEE !important}.pac-item:hover{background:#E9F3EC !important}.pac-item-query{color:#106B3C !important}
+
+/* Bảng trượt, hộp thoại, toast */
+.sheet{background:#FFFFFF !important;border-top:1px solid #D9D9D9 !important;box-shadow:0 -12px 40px rgba(14,40,28,.18) !important;color:#3B3838 !important;backdrop-filter:none !important}
+.sheet-bg{background:rgba(32,40,36,.45) !important;backdrop-filter:none !important}
+.sheet-handle{background:#D9D9D9 !important}
+.toast{background:#106B3C !important;color:#FFFFFF !important;border:none !important;box-shadow:0 10px 30px rgba(14,40,28,.25) !important}
+.overlay{background:rgba(255,255,255,.7) !important}
+.spin{border-color:#E9F3EC !important;border-top-color:#106B3C !important}
+.lightbox{background:rgba(20,28,24,.88) !important}
+
+/* Thanh tiến độ, huy hiệu, avatar */
+.prog,.vbar{background:#E1E5E2 !important}
+.prog-fill,.vfill{background:linear-gradient(90deg,#106B3C,#71C431) !important;box-shadow:none !important}
+.badge,.bv,.bu,.bp,.bc{box-shadow:none !important;text-shadow:none !important}
+.bv{background:#E9F3EC !important;color:#106B3C !important}
+.bp{background:#FBF1D6 !important;color:#8A5E0B !important}
+.bu{background:#EAEAEA !important;color:#6E6E6E !important}
+.bc{background:#F7E4D8 !important;color:#B04E12 !important}
+.av{box-shadow:none !important}
+.chip{background:#F4F4F4 !important;border:1px solid #E1E5E2 !important}
+.chip-lbl,.fl,.sec-l,.ml{color:#6E6E6E !important}
+.ftx-in{color:#106B3C !important}.ftx-out{color:#B04E12 !important}.ftx-pend{color:#B57C12 !important}
+.fund-bal,.pay-amt{text-shadow:none !important}
+.empty,.empty-icon{color:#6E6E6E !important}
+.fund-collapse-head,.fund-collapse-title{color:#106B3C !important}
+.receipt-upload{background:#F4F4F4 !important;border:2px dashed #106B3C !important;color:#106B3C !important}
+.code-big{color:#106B3C !important}
+.sec-t{color:#106B3C !important}
+.pending-settle-badge{background:#FBF1D6 !important;color:#8A5E0B !important}
+a{color:#106B3C}
+::selection{background:#71C431;color:#10240A}
+:focus-visible{outline:3px solid #71C431 !important;outline-offset:2px}
+/* QR: giữ nền trắng để quét được */
+#dep-qr-img,.qr-box,[id*="qr"] img{background:#FFFFFF !important}
+
+/* — sửa lần 2: logo, nav dưới, panel — */
+.logo,.logo span,.logo span:first-of-type{color:#106B3C !important;text-shadow:none !important}
+.logo span:first-of-type{color:#106B3C !important}
+.kth-mark{background:#E9F3EC !important;border:1px solid #106B3C !important;box-shadow:none !important}
+.kth-mark::after{display:none !important}
+.kth-mark b{background:#106B3C !important;color:#FFFFFF !important;box-shadow:none !important}
+.bnav{background:rgba(255,255,255,.97) !important;border:1px solid #D9D9D9 !important;box-shadow:0 8px 28px rgba(14,40,28,.14) !important}
+.ni{color:#6E6E6E !important}
+.ni.active{background:#E9F3EC !important;color:#106B3C !important;box-shadow:none !important}
+.mobile-sidebar-panel{background:#FFFFFF !important;border-right:1px solid #D9D9D9 !important}
+.mobile-sidebar-panel:not(.show){box-shadow:none !important}
+.mobile-sidebar-panel.show{box-shadow:18px 0 50px rgba(14,40,28,.18) !important}
+@media (min-width:768px){
+  .hdr{background:transparent !important;border-bottom:0 !important;backdrop-filter:none !important;box-shadow:none !important}
+  #pg-home .hdr .logo{display:none !important}
+}
+
+/* — sửa lần 3: chữ cảnh báo viết thẳng trong JS, bóng header — */
+[style*="color:#fbbf24"]{color:#B57C12 !important}
+[style*="color:#ef4444"]{color:#B04E12 !important}
+[style*="rgba(251,191,36"]{background:#FBF1D6 !important}
+[style*="rgba(239,68,68"]{background:#F7E4D8 !important;border-color:#E9C2A8 !important}
+.hdr{box-shadow:none !important;border-bottom:1px solid #E1E5E2 !important}
+@media (min-width:768px){.hdr{border-bottom:0 !important}}
 </style>
 </head>
 <body>
