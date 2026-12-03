@@ -3090,6 +3090,41 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
 </div>
 
 <!-- ══════════════════════════════
+     SHEET: QR THU TIỀN KHÁCH VÃNG LAI
+══════════════════════════════ -->
+<div class="sheet-bg" id="guest-qr-sheet-bg" onclick="closeGuestQrSheet(event)">
+  <div class="sheet" onclick="event.stopPropagation()" style="max-height:96vh;overflow-y:auto">
+    <div class="sheet-handle"></div>
+    <div style="padding:0 20px 24px">
+      <div style="font-size:17px;font-weight:800;margin-bottom:4px"><i class="ph-bold ph-qr-code"></i> QR thu tiền khách</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px">
+        Khách: <span id="gqr-name" style="color:var(--accent3);font-weight:600"></span> — đưa mã này cho khách quét để chuyển khoản
+      </div>
+      <div style="text-align:center;margin-bottom:12px">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Số tiền cần chuyển</div>
+        <div id="gqr-amount" style="font-size:28px;font-weight:800;color:var(--accent3)"></div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:12px;margin-bottom:14px;text-align:center">
+        <img id="gqr-img" src="" alt="QR Code" style="width:100%;max-width:260px;height:auto;border-radius:8px;display:block;margin:0 auto">
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:var(--muted)">Ngân hàng</span><span id="gqr-bank" style="font-size:13px;font-weight:700"></span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:var(--muted)">Số tài khoản</span><span id="gqr-acc" style="font-size:13px;font-weight:700"></span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:var(--muted)">Chủ tài khoản</span><span id="gqr-accname" style="font-size:13px;font-weight:700"></span></div>
+        <div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--muted)">Nội dung</span><span id="gqr-content" style="font-size:13px;font-weight:700"></span></div>
+      </div>
+      <div id="gqr-status" style="text-align:center;font-size:12px;color:var(--muted);padding:10px;margin-bottom:10px;border:1px dashed var(--border);border-radius:12px">
+        ⏳ Đang chờ khách chuyển khoản — hệ thống sẽ tự xác nhận khi nhận được tiền
+      </div>
+      <button id="gqr-paid-btn" class="btn" onclick="guestQrMarkPaid()" style="margin-bottom:8px;background:var(--bg3);color:var(--text);border:1px solid var(--border)">Xác nhận thủ công (tiền mặt)</button>
+      <button onclick="closeGuestQrSheet()" style="width:100%;padding:13px;border-radius:14px;
+        background:var(--bg3);border:1px solid var(--border);color:var(--muted);
+        font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:600;cursor:pointer">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
      SHEET: GÁN KHÁCH CHO THÀNH VIÊN
 ══════════════════════════════ -->
 <div class="sheet-bg" id="assign-guest-sheet-bg" onclick="closeAssignGuestSheet(event)">
@@ -5168,7 +5203,7 @@ async function doClose() {
 
   load(false);
   const autoMsg = autoDeductResults.deducted > 0
-    ? ` · Đã trừ 15k pool + điều chỉnh quỹ ${autoDeductResults.deducted} người tham gia` : '';
+    ? ` · Đã trừ pool ${fmt(discountSettings.fundPerPerson)} + điều chỉnh quỹ ${autoDeductResults.deducted} người tham gia` : '';
   toast(`Đã khóa! ${picked.length} thành viên + ${guests.length} khách${autoMsg}`, 'ok');
   refreshTotalNow();
   renderSession();
@@ -5184,7 +5219,8 @@ async function doClose() {
 //              = 0 → không làm gì thêm
 async function autoDeductFundForSession(picked, session) {
   const now = new Date().toISOString();
-  const POOL_CONTRIBUTION = 15000; // 15k mỗi thành viên CLB
+  // Mức đóng pool mỗi thành viên CLB = "Cài đặt ưu đãi" (trước đây bị fix cứng 15000 nên chỉnh cài đặt không có tác dụng)
+  const POOL_CONTRIBUTION = Math.max(0, Number(discountSettings.fundPerPerson) || 0);
 
   // ── Bước 1: Lấy thành viên CLB không bị banned và trừ 15k ──
   const { data: allProfiles } = await db.from('profiles').select('id, name, fund_balance').neq('is_banned', true);
@@ -5195,6 +5231,7 @@ async function autoDeductFundForSession(picked, session) {
 
   // Trừ 15k từ thành viên CLB không bị banned (kể cả người không tham gia buổi)
   for (const prof of allProfiles) {
+    if (POOL_CONTRIBUTION <= 0) break; // cài đặt = 0 → không trừ pool
     const { data: rpcBal1 } = await db.rpc('adjust_fund_balance', { p_user_id: prof.id, p_delta: -POOL_CONTRIBUTION });
     const newBal = rpcBal1 ?? (prof.fund_balance - POOL_CONTRIBUTION);
     await db.from('fund_transactions').insert({
@@ -5554,7 +5591,10 @@ async function openPayment(promptUpload = false, navigateTo = true) {
                 ? `<button onclick="toggleGuestPaid('${gp.id}',true)"
                     style="background:none;border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;
                     padding:5px 10px;font-size:11px;cursor:pointer;white-space:nowrap">✕ Huỷ</button>`
-                : `<button onclick="toggleGuestPaid('${gp.id}',false)"
+                : `<button onclick="openGuestQrSheet('${gp.id}','${gname.replace(/'/g,"\\'")}',${gp.amount})"
+                    style="background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);color:#bf9eff;border-radius:8px;
+                    padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><i class="ph-bold ph-qr-code"></i> Tạo QR</button>
+                   <button onclick="toggleGuestPaid('${gp.id}',false)"
                     style="background:none;border:1px solid rgba(34,197,94,.3);color:var(--green);border-radius:8px;
                     padding:5px 10px;font-size:11px;cursor:pointer;white-space:nowrap">✓ Đã thu</button>`
               }
@@ -5585,6 +5625,73 @@ async function toggleGuestPaid(gpid, currentlyPaid) {
     toast('✓ Đã thu tiền khách', 'ok');
   }
   openPayment(false, false);
+}
+
+// ── QR thu tiền khách vãng lai ──
+let _guestQrGpid = null;
+
+function openGuestQrSheet(gpid, gname, amount) {
+  _guestQrGpid = gpid;
+  const noAccent = String(gname).normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9 ]/g,'').trim();
+  // Mã đối soát: VL + 10 ký tự đầu của id guest_payments → webhook SePay dùng để tự khớp
+  const code = 'VL' + String(gpid).replace(/-/g,'').slice(0,10).toUpperCase();
+  const content = (code + ' ' + noAccent.toUpperCase()).trim().substring(0, 40);
+  const qrUrl = `https://img.vietqr.io/image/${BANK_ID}-${BANK_ACCOUNT}-compact2.png`
+    + `?amount=${Math.round(amount)}&addInfo=${encodeURIComponent(content)}&accountName=${encodeURIComponent(BANK_NAME)}`;
+  document.getElementById('gqr-name').textContent    = gname;
+  document.getElementById('gqr-amount').textContent  = fmt(amount);
+  document.getElementById('gqr-img').src             = qrUrl;
+  document.getElementById('gqr-bank').textContent    = BANK_ID;
+  document.getElementById('gqr-acc').textContent     = BANK_ACCOUNT;
+  document.getElementById('gqr-accname').textContent = BANK_NAME;
+  document.getElementById('gqr-content').textContent = content;
+  document.getElementById('gqr-status').innerHTML =
+    '⏳ Đang chờ khách chuyển khoản — hệ thống sẽ tự xác nhận khi nhận được tiền';
+  document.getElementById('guest-qr-sheet-bg').classList.add('show');
+  startGuestQrWatch(gpid, gname, amount);
+}
+
+// Theo dõi guest_payments: realtime + poll 2s, tự đóng khi webhook đánh dấu is_paid
+let _gqrTimer = null, _gqrCh = null;
+function stopGuestQrWatch() {
+  clearInterval(_gqrTimer); _gqrTimer = null;
+  if (_gqrCh) { db.removeChannel(_gqrCh); _gqrCh = null; }
+}
+function startGuestQrWatch(gpid, gname, amount) {
+  stopGuestQrWatch();
+  let done = false;
+  const onPaid = () => {
+    if (done) return; done = true;
+    stopGuestQrWatch();
+    const st = document.getElementById('gqr-status');
+    if (st) st.innerHTML = `<span style="color:var(--green);font-weight:700">✅ Đã nhận ${fmt(amount)} từ ${gname}</span>`;
+    toast(`✅ Khách ${gname} đã đóng ${fmt(amount)}`, 'ok');
+    setTimeout(() => { closeGuestQrSheet(); openPayment(false, false); }, 1500);
+  };
+  _gqrCh = db.channel('rt-gqr-' + gpid)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'guest_payments', filter: `id=eq.${gpid}` },
+      (pl) => { if (pl.new?.is_paid) onPaid(); })
+    .subscribe();
+  _gqrTimer = setInterval(async () => {
+    const { data } = await db.from('guest_payments').select('is_paid').eq('id', gpid).single();
+    if (data?.is_paid) onPaid();
+  }, 2000);
+}
+
+function closeGuestQrSheet(e) {
+  if (!e || !e.target || e.target === document.getElementById('guest-qr-sheet-bg')) {
+    stopGuestQrWatch();
+    document.getElementById('guest-qr-sheet-bg').classList.remove('show');
+    _guestQrGpid = null;
+  }
+}
+
+async function guestQrMarkPaid() {
+  const gpid = _guestQrGpid;
+  if (!gpid) return;
+  closeGuestQrSheet();
+  await toggleGuestPaid(gpid, false);
 }
 
 // ── Gán khách vãng lai cho thành viên bảo lãnh ──
@@ -7558,7 +7665,8 @@ function closeDiscountSettings() {
 }
 
 async function confirmDiscountSettings() {
-  const fundVal = parseInt(document.getElementById('ds-fund').value) || 15000;
+  const parsedFund = parseInt(document.getElementById('ds-fund').value);
+  const fundVal = Number.isNaN(parsedFund) ? 15000 : Math.max(0, parsedFund);
   const s = { fundPerPerson: fundVal, rates: [...discountSettings.rates] };
   await saveDiscountSettings(s);
   closeDiscountSettings();
