@@ -3491,7 +3491,7 @@ async function refreshAllFund() {
 
   // Quỹ tổng: fetch tối đa mỗi 10 giây
   const now = Date.now();
-  if (now - _lastTotalFetch > 10000) {
+  if (now - _lastTotalFetch > 9000) { // quỹ tổng: giữ ~10 giây/lần
     _lastTotalFetch = now;
     const { data: allProfs } = await db.from('profiles').select('fund_balance');
     if (allProfs) {
@@ -3528,7 +3528,12 @@ function startBalancePoll() { /* gộp vào fundPollTimer */ }
 // 1 timer duy nhất 500ms — nhẹ vì chỉ fetch 1 row
 function startFundPoll() {
   if (fundPollTimer) clearInterval(fundPollTimer);
-  fundPollTimer = setInterval(refreshAllFund, 500);
+  // Số dư cá nhân: dò mỗi 5 giây (đã có realtime), bỏ qua khi tab đang ẩn
+  fundPollTimer = setInterval(() => { if (!document.hidden) refreshAllFund(); }, 5000);
+  if (!window._fundVisBound) {
+    window._fundVisBound = true;
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAllFund(); });
+  }
 }
 
 function startAllRealtime() {
@@ -3576,7 +3581,7 @@ function startAllRealtime() {
     })
     .subscribe();
 
-  // 1 timer duy nhất 500ms
+  // 1 timer duy nhất 5 giây
   startFundPoll();
 
   // ── PAYMENT: payments & guest_payments (session hiện tại) ──
