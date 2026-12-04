@@ -3304,7 +3304,19 @@ function toast(msg, type='') {
 }
 function load(v) { document.getElementById('overlay').classList.toggle('show', v); }
 
+// ── Quyền admin (chỉ là lớp chặn ở giao diện; quyền thật phải do Supabase thực thi) ──
+function isAdminUser() { return !!(me && me.is_admin === true); }
+function requireAdmin(msg) {
+  if (isAdminUser()) return true;
+  toast(msg || 'Chỉ admin mới có quyền thực hiện thao tác này', 'err');
+  return false;
+}
+
 function goPage(id) {
+  if (id === 'pg-admin' && !isAdminUser()) {
+    toast('Chỉ admin mới được vào trang này', 'err');
+    id = 'pg-home';
+  }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
@@ -7319,6 +7331,7 @@ function renderAdminPending(txns) {
 // không cho bất kỳ ai (kể cả gọi thẳng REST API) tự đặt status =
 // 'confirmed' cho giao dịch loại 'deposit' — chỉ webhook mới làm được.
 async function adminConfirmTxn(txnId, userId, amount, action) {
+  if (!requireAdmin()) return;
   if (action !== 'rejected') return; // an toàn: chặn luôn ở client, phòng khi code cũ còn gọi nhầm
   load(true);
   await db.from('fund_transactions').update({
@@ -7366,6 +7379,7 @@ function renderAdminMembers(profiles) {
 const adminMemberExpanded = {};
 
 async function toggleAdminMemberTxn(userId, userName) {
+  if (!requireAdmin()) return;
   const detail = document.getElementById('txn-detail-'+userId);
   const arrow  = document.getElementById('arrow-'+userId);
   if (!detail) return;
@@ -7596,6 +7610,7 @@ async function loadDiscountSettings() {
 }
 
 async function saveDiscountSettings(s) {
+  if (!requireAdmin()) return;
   discountSettings = s;
   const val = JSON.stringify(s);
   localStorage.setItem('cvDiscountSettings', val);
@@ -7640,16 +7655,19 @@ function renderDiscountRows(rates) {
 }
 
 function updateDiscountRow(idx, val) {
+  if (!requireAdmin()) return;
   discountSettings.rates[idx] = parseFloat(val) || 0;
   updateDiscountTotal();
 }
 
 function removeDiscountRow(idx) {
+  if (!requireAdmin()) return;
   discountSettings.rates.splice(idx, 1);
   renderDiscountRows(discountSettings.rates);
 }
 
 function addDiscountRow() {
+  if (!requireAdmin()) return;
   discountSettings.rates.push(0);
   renderDiscountRows(discountSettings.rates);
 }
