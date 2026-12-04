@@ -1389,10 +1389,15 @@ body::before {
     box-shadow: 0 4px 14px rgba(16, 107, 60, 0.4) !important;
   }
 
-  #snav-admin-group {
+  /* Chỉ ép flex khi JS KHÔNG ẩn nhóm này (người không phải admin bị gán display:none) */
+  #snav-admin-group:not([style*="display: none"]):not([style*="display:none"]) {
     display: flex !important;
     align-items: center !important;
     gap: 4px !important;
+  }
+  #snav-admin-group[style*="display: none"],
+  #snav-admin-group[style*="display:none"] {
+    display: none !important;
   }
 
   #sidebar-user {
