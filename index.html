@@ -2302,6 +2302,36 @@ a{color:#106B3C}
 [style*="rgba(239,68,68"]{background:#F7E4D8 !important;border-color:#E9C2A8 !important}
 .hdr{box-shadow:none !important;border-bottom:1px solid #E1E5E2 !important}
 @media (min-width:768px){.hdr{border-bottom:0 !important}}
+
+/* ═══ TRANG CHỦ: SÂN LÀ KHU VỰC VOTE ═══ */
+.hero2{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:center;padding:8px 0 26px}
+.hero2-title{font-family:'Montserrat','Barlow',sans-serif !important;font-weight:800;font-size:clamp(28px,4.2vw,44px);line-height:1.1;letter-spacing:-.03em;color:#106B3C !important;margin:0}
+.hero2-sub{margin:14px 0 0;font-size:17px;color:#3B3838}
+.hero2-facts{margin:16px 0 0;font-size:16px;line-height:1.8;color:#5E5A5A}.hero2-facts b{color:#106B3C}
+.hero2-acts{margin-top:20px}
+.hero2-cta{font-family:'Barlow','Be Vietnam Pro',sans-serif;font-weight:700;font-size:18px;background:#106B3C;color:#fff;border:0;border-radius:40px;padding:14px 30px;cursor:pointer}
+.hero2-cta.in{background:#fff;color:#106B3C;border:2px solid #106B3C}
+.hero-court{width:100%;height:auto;display:block;border-radius:14px}
+.hero-court text{font-family:'Barlow','Be Vietnam Pro',sans-serif}
+.hero-note{font-size:14px;color:#6E6E6E;margin:8px 0 0}
+.sec2{font-family:'Montserrat','Barlow',sans-serif;font-size:18px;font-weight:700;color:#106B3C;margin:6px 0 2px}
+.sec2-note{font-size:14px;color:#6E6E6E;margin:0 0 12px}
+@media (max-width:760px){.hero2{grid-template-columns:1fr;gap:16px}}
+/* Số liệu quỹ: gọn, phẳng, thay cho bảng điều khiển có trái cầu 3D */
+.dashboard-glass{background:transparent !important;border:0 !important;border-top:1px solid #E1E5E2 !important;border-bottom:1px solid #E1E5E2 !important;border-radius:0 !important;padding:12px 0 !important;margin-bottom:14px !important}
+.dashboard-glass .dash-left,.dashboard-glass::before,.dashboard-glass::after,.dash-stat-icon{display:none !important}
+.dash-stats{display:flex !important;gap:34px !important;flex-wrap:wrap}
+.dash-stat{background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+.dash-stat-val{font-size:26px !important}
+
+#home-list .hero2,#home-list .sec2,#home-list .sec2-note{grid-column:1 / -1}
+.dashboard-glass{display:block !important}
+.dash-stats{display:flex !important;flex-direction:row !important;gap:clamp(20px,5vw,48px) !important;flex-wrap:wrap !important;width:100% !important;margin:0 !important}
+.dash-stat{min-width:0 !important;flex:0 0 auto !important}
+.dash-stat::before,.dash-stat::after{display:none !important}
+.dash-stat-text{display:flex;flex-direction:column;gap:2px}
+.dash-stat-val{white-space:nowrap !important;font-size:clamp(20px,6vw,28px) !important}
+.dash-stat-lbl{font-size:14px !important}
 </style>
 </head>
 <body>
@@ -3818,6 +3848,93 @@ function showAdminTabIfNeeded() {
   if (tabAll) tabAll.style.display = me?.is_admin ? '' : 'none';
 }
 
+// ═══════════════════════════════════════
+// TRANG CHỦ — "SÂN" LÀ KHU VỰC VOTE (giao diện CC1)
+// ═══════════════════════════════════════
+function heroEsc(t){ return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const HERO_PAL = ['#ffd1a8','#c6e0ff','#ffc9d9','#d6f0c8','#e5d4ff','#ffe9a8','#c8efe8','#f3d9b1','#d9e4ff','#fbd0e8','#d0efd8','#efe1c3'];
+function heroCourtSvg(people, slots, sid) {
+  // people: [{name, me, guest}], slots: số chỗ hiển thị (tối đa 12)
+  const W=720, H=328, ss=W*.148, sx=H*.0754, sl=W*.0567;
+  const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+  const frame=`<rect x="-6" y="-6" width="${W+12}" height="${H+12}" rx="14" fill="#106B3C"/>
+    <g stroke="#ffffff" stroke-width="2.5" fill="none"><rect x="2" y="2" width="${W-4}" height="${H-4}"/>
+    ${L(2,sx,W-2,sx)}${L(2,H-sx,W-2,H-sx)}${L(sl,2,sl,H-2)}${L(W-sl,2,W-sl,H-2)}
+    ${L(W/2-ss,sx,W/2-ss,H-sx)}${L(W/2+ss,sx,W/2+ss,H-sx)}${L(2,H/2,W/2-ss,H/2)}${L(W/2+ss,H/2,W-2,H/2)}</g>
+    <rect x="${W/2-3}" y="-4" width="6" height="${H+8}" fill="#3B3838" opacity=".6"/>`;
+  const pos=[]; for(let sd=0;sd<2;sd++) for(let r=0;r<3;r++) for(let c=0;c<2;c++) pos.push([sd?W-110-c*120:110+c*120,[56,148,239][r]]);
+  let g='';
+  for (let i=0;i<Math.min(slots,12);i++){
+    const [x,y]=pos[i], p=people[i];
+    if (p) {
+      const fill = p.me ? '#71C431' : (p.guest ? '#d9d9d9' : HERO_PAL[i%HERO_PAL.length]);
+      const nm = heroEsc(p.name||'?'); const short = nm.length>9 ? nm.slice(0,8)+'…' : nm;
+      g+=`<g><circle cx="${x}" cy="${y}" r="24" fill="${fill}"${p.me?' stroke="#fff" stroke-width="3"':''}/>
+        <text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#10240A">${heroEsc((p.name||'?').trim().charAt(0).toUpperCase())}</text>
+        <text x="${x}" y="${y+42}" text-anchor="middle" font-size="14" fill="#ffffff"${p.me?' font-weight="700"':''}>${p.me?'Bạn':short}</text></g>`;
+    } else if (i===people.length) {
+      g+=`<g class="hero-spot" onclick="openSession('${sid}')" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="27" fill="#71C431"/>
+        <text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-weight="800" fill="#10240A">+</text>
+        <text x="${x}" y="${y+44}" text-anchor="middle" font-size="14" font-weight="700" fill="#E9F3EC">Chỗ trống</text></g>`;
+    } else {
+      g+=`<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/>`;
+    }
+  }
+  return `<svg class="hero-court" viewBox="-6 -6 ${W+12} ${H+12}" role="img" aria-label="Sân cầu lông: những người đã đăng ký">${frame}${g}</svg>`;
+}
+function renderHomeHero(s, people, guestCount, iVoted) {
+  const maxP = s.max_players || 12;
+  const total = people.length + guestCount;
+  const left = Math.max(0, maxP - total);
+  let when='Chưa rõ thời gian', dayLabel='Buổi sắp tới', dateStr='';
+  if (s.scheduled_at) {
+    const d = new Date(s.scheduled_at);
+    const days=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+    const hhmm = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    dayLabel = days[d.getDay()]; dateStr = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+    when = `<b>${hhmm}</b>, ${dateStr}`;
+  }
+  const court = locParseCourt(s.location);
+  const locName = locParseName(s.location) || s.title;
+  const title = left>0 ? `${dayLabel} này, còn ${left} chỗ.` : `${dayLabel} này, đã đủ người.`;
+  const sub = iVoted ? `Bạn đã vào sân. Hiện có ${total} người.` : `Đã có ${total} người vào sân.`;
+  const slots = Math.min(maxP, 12);
+  const extra = maxP>12 ? `<p class="hero-note">Còn ${maxP-12} chỗ nữa ngoài sơ đồ (tối đa ${maxP} người).</p>` : '';
+  const people2 = people.concat(Array.from({length:guestCount},()=>({name:'K',guest:true}))).slice(0,12);
+  return `<section class="hero2">
+    <div class="hero2-text">
+      <h1 class="hero2-title">${heroEsc(title)}</h1>
+      <p class="hero2-sub">${heroEsc(sub)}</p>
+      <p class="hero2-facts"><b>${when}</b><br>${heroEsc(locName)}${court?`, sân ${heroEsc(String(court).replace(/^sân\s+/i,''))}`:''}<br>${fmt(s.court_fee||0)} tiền sân, chia theo số người</p>
+      <div class="hero2-acts"><button class="hero2-cta${iVoted?' in':''}" onclick="openSession('${s.id}')">${iVoted?'Xem buổi này':'Vào sân'}</button></div>
+    </div>
+    <div class="hero2-court">${heroCourtSvg(people2, slots, s.id)}${extra}<p class="hero-note">${iVoted?'Bạn đã có tên trên sân.':'Chạm vào chỗ xanh lá để vào buổi này.'}</p></div>
+  </section>`;
+}
+async function renderHomeOpenList(sessions, confirmedMap, memberMap, iVotedMap, guestMap, voteRows) {
+  const cards = (list)=>list.map(x => renderSessionCard(x, confirmedMap[x.id]||0, memberMap[x.id]||0, iVotedMap[x.id]||false, guestMap[x.id]||0)).join('');
+  try {
+    const voting = sessions.filter(x => x.status==='voting');
+    if (!voting.length) throw new Error('no-hero');
+    const now = Date.now()-3*3600*1000;
+    const sorted = voting.slice().sort((a,b)=>new Date(a.scheduled_at||8.64e15)-new Date(b.scheduled_at||8.64e15));
+    const hero = sorted.find(x=>!x.scheduled_at || new Date(x.scheduled_at).getTime()>=now) || sorted[0];
+    const ids = [...new Set((voteRows||[]).filter(v=>v.session_id===hero.id && v.voter_id===v.target_id).map(v=>v.voter_id))];
+    let names = {};
+    if (ids.length) {
+      const { data: profs } = await db.from('profiles').select('id,name').in('id', ids);
+      (profs||[]).forEach(pf => names[pf.id]=pf.name);
+    }
+    const people = ids.map(id => ({ name: names[id]||'?', me: id===me.id }));
+    people.sort((a,b)=>(b.me?1:0)-(a.me?1:0));
+    const others = sessions.filter(x=>x.id!==hero.id);
+    return renderHomeHero(hero, people, guestMap[hero.id]||0, !!iVotedMap[hero.id])
+      + (others.length ? `<h2 class="sec2">Các buổi khác</h2><p class="sec2-note">Chạm vào một buổi để xem và đăng ký.</p>${cards(others)}` : '');
+  } catch(e) {
+    return cards(sessions);   // lỗi gì cũng quay về danh sách thẻ như cũ
+  }
+}
+
 async function loadHome() {
   if (!me || !db) return;
   const el = document.getElementById('home-list');
@@ -3874,7 +3991,7 @@ async function loadHome() {
     });
     (memberRows||[]).forEach(m => { memberMap[m.session_id] = (memberMap[m.session_id]||0)+1; });
     (guestRows||[]).forEach(g => { guestMap[g.session_id] = (guestMap[g.session_id]||0)+1; });
-    el.innerHTML = sessions.map(s => renderSessionCard(s, confirmedMap[s.id]||0, memberMap[s.id]||0, iVotedMap[s.id]||false, guestMap[s.id]||0)).join('');
+    el.innerHTML = await renderHomeOpenList(sessions, confirmedMap, memberMap, iVotedMap, guestMap, voteRows);
 
   } else if (homeTab === 'all' && me.is_admin) {
     // Admin: tất cả buổi mọi trạng thái, sắp xếp mới nhất trước
