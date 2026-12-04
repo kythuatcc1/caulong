@@ -3312,6 +3312,20 @@ function requireAdmin(msg) {
   return false;
 }
 
+// ── Gọi hàm RPC phía Supabase: có kèm mã phiên để máy chủ tự kiểm tra quyền ──
+function fundAdjust(userId, delta, sessionId) {
+  return db.rpc('adjust_fund_balance_v2', {
+    p_actor: me?.id, p_token: me?.session_token,
+    p_user_id: userId, p_delta: delta, p_session_id: sessionId || null
+  }).then(res => { if (res.error) toast(res.error.message, 'err'); return res; });
+}
+function saveSettingAdmin(key, value) {
+  return db.rpc('admin_save_setting', { p_actor: me?.id, p_token: me?.session_token, p_key: key, p_value: value });
+}
+function deleteSettingAdmin(key) {
+  return db.rpc('admin_delete_setting', { p_actor: me?.id, p_token: me?.session_token, p_key: key });
+}
+
 function goPage(id) {
   if (id === 'pg-admin' && !isAdminUser()) {
     toast('Chỉ admin mới được vào trang này', 'err');
@@ -5249,7 +5263,7 @@ async function autoDeductFundForSession(picked, session) {
   // Trừ 15k từ thành viên CLB không bị banned (kể cả người không tham gia buổi)
   for (const prof of allProfiles) {
     if (POOL_CONTRIBUTION <= 0) break; // cài đặt = 0 → không trừ pool
-    const { data: rpcBal1 } = await db.rpc('adjust_fund_balance', { p_user_id: prof.id, p_delta: -POOL_CONTRIBUTION });
+    const { data: rpcBal1 } = await fundAdjust(prof.id, -POOL_CONTRIBUTION, session.id);
     const newBal = rpcBal1 ?? (prof.fund_balance - POOL_CONTRIBUTION);
     await db.from('fund_transactions').insert({
       user_id:      prof.id,
@@ -5277,7 +5291,7 @@ async function autoDeductFundForSession(picked, session) {
     const info   = profileMap[pay.user_id] || { name: '?', bal: 0 };
     // pay.amount = B - C (có thể âm nếu ưu đãi > phí bình quân)
     const adjustment = pay.amount; // dương → trừ thêm | âm → hoàn lại
-    const { data: rpcBal2 } = await db.rpc('adjust_fund_balance', { p_user_id: pay.user_id, p_delta: -adjustment });
+    const { data: rpcBal2 } = await fundAdjust(pay.user_id, -adjustment, session.id);
     const newBal = rpcBal2 ?? (info.bal - adjustment);
 
     if (adjustment !== 0) {
@@ -5773,7 +5787,7 @@ async function assignGuestToMember(gpid, userId) {
   }).eq('id', gpid);
 
   // Trừ quỹ cá nhân thành viên được gán (qua RPC, không cho client ghi đè trực tiếp)
-  const { data: rpcBal3 } = await db.rpc('adjust_fund_balance', { p_user_id: userId, p_delta: -guestAmount });
+  const { data: rpcBal3 } = await fundAdjust(userId, -guestAmount, curSession?.session?.id);
   const newBal = rpcBal3 ?? (oldBal - guestAmount);
 
   // Ghi fund_transaction
@@ -5815,7 +5829,7 @@ async function unassignGuest(gpid) {
     const guestName = gp.session_guests?.name || 'Khách';
 
     // Hoàn quỹ (qua RPC, không cho client ghi đè trực tiếp)
-    const { data: newBal } = await db.rpc('adjust_fund_balance', { p_user_id: userId, p_delta: guestAmt });
+    const { data: newBal } = await fundAdjust(userId, guestAmt, curSession?.session?.id);
 
     // Ghi fund_transaction hoàn quỹ
     await db.from('fund_transactions').insert({
@@ -5945,7 +5959,7 @@ async function choosePayMethod(method) {
       confirmed_at: new Date().toISOString()
     });
     if (error) { load(false); return toast(error.message, 'err'); }
-    const { data: newBalSelf } = await db.rpc('adjust_fund_balance', { p_user_id: me.id, p_delta: -amount });
+    const { data: newBalSelf } = await fundAdjust(me.id, -amount, curSession?.session?.id);
     me.fund_balance = newBalSelf ?? ((me.fund_balance||0) - amount);
     localStorage.setItem('cvUser', JSON.stringify(me));
     await db.from('payments').update({ is_paid:true, paid_method:'fund', paid_at:new Date().toISOString() }).eq('id', pid);
@@ -6610,7 +6624,7 @@ function _escTxt(v) {
 async function adminCreditMember(userId, amount, description) {
   if (!me?.is_admin) return { error: new Error('Chỉ admin mới có quyền cộng tiền') };
   if (!userId || !amount) return { error: new Error('Dữ liệu không hợp lệ') };
-  const { data: newBal, error } = await db.rpc('adjust_fund_balance', { p_user_id: userId, p_delta: amount });
+  const { data: newBal, error } = await fundAdjust(userId, amount, null);
   if (error) return { error };
   const { error: txErr } = await db.from('fund_transactions').insert({
     user_id: userId, amount, type: amount > 0 ? 'refund' : 'deduction', description,
@@ -7615,7 +7629,8 @@ async function saveDiscountSettings(s) {
   const val = JSON.stringify(s);
   localStorage.setItem('cvDiscountSettings', val);
   try {
-    await db.from('settings').upsert({ key:'discount_settings', value: val }, { onConflict:'key' });
+    const { error: dsErr } = await saveSettingAdmin('discount_settings', val);
+    if (dsErr) throw dsErr;
     toast('✓ Đã lưu cài đặt ưu đãi!', 'ok');
   } catch(e) { toast('✓ Đã lưu (chỉ thiết bị này)', 'ok'); }
 }
@@ -7735,9 +7750,7 @@ async function applyBgImage(input) {
   load(true);
   compressImage(file, async (base64) => {
     try {
-      const { error } = await db.from('settings').upsert(
-        { key: 'background_image', value: base64 }, { onConflict: 'key' }
-      );
+      const { error } = await saveSettingAdmin('background_image', base64);
       if (error) throw error;
       localStorage.setItem('cvBgImage', base64);
       setBgImage(base64);
@@ -7764,8 +7777,8 @@ async function removeBgImage() {
   if (!(await askConfirm('Khôi phục lại phông nền ánh sáng mặc định cho toàn bộ CLB?', 'Xoá hình nền?'))) return;
   load(true);
   try {
-    await db.from('settings').delete().eq('key', 'background_image');
-    await db.from('settings').delete().eq('key', 'background_transform');
+    await deleteSettingAdmin('background_image');
+    await deleteSettingAdmin('background_transform');
   } catch(e) {}
   localStorage.removeItem('cvBgImage');
   localStorage.removeItem('cvBgTransform');
@@ -7847,9 +7860,8 @@ async function saveBgAdjust() {
   const val = JSON.stringify(bgState);
   localStorage.setItem('cvBgTransform', val);
   try {
-    await db.from('settings').upsert(
-      { key: 'background_transform', value: val }, { onConflict: 'key' }
-    );
+    const { error: btErr } = await saveSettingAdmin('background_transform', val);
+    if (btErr) throw btErr;
     toast('✓ Đã lưu vị trí cho tất cả!', 'ok');
   } catch(e) {
     toast('✓ Đã lưu (chỉ thiết bị này)', 'ok');
