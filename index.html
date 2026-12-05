@@ -3164,7 +3164,7 @@ let sessionTab = 'vote';
 // Khởi tạo db ngay khi script load — không chờ init()
 try {
   if (!SUPA_URL.includes('YOUR_PROJECT')) {
-    db = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+    db = window.supabase.createClient(SUPA_URL, SUPA_KEY, { global: { fetch: cvFetch } });
   }
 } catch(e) {}
 
@@ -3178,7 +3178,7 @@ function init() {
   if (!window.supabase) {
     setTimeout(init, 50); return;
   }
-  if (!db) db = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+  if (!db) db = window.supabase.createClient(SUPA_URL, SUPA_KEY, { global: { fetch: cvFetch } });
 
   const saved = localStorage.getItem('cvUser') || sessionStorage.getItem('cvUser');
   if (!saved) {
@@ -3302,6 +3302,19 @@ function goPageDirect(id) {
 // ═══════════════════════════════════════
 // UTILS
 // ═══════════════════════════════════════
+// Gắn danh tính phiên đăng nhập vào mọi request để RLS phía Supabase xác thực người ghi dữ liệu
+function cvFetch(url, opts) {
+  try {
+    const u = (typeof me !== 'undefined' && me?.id) ? me : JSON.parse(localStorage.getItem('cvUser') || 'null');
+    if (u?.id && u?.session_token) {
+      opts = opts || {};
+      const h = new Headers(opts.headers || {});
+      h.set('x-cv-actor', u.id); h.set('x-cv-token', u.session_token);
+      opts.headers = h;
+    }
+  } catch (e) {}
+  return fetch(url, opts);
+}
 function toast(msg, type='') {
   const el = document.getElementById('toast');
   el.textContent = msg; el.className = 'toast show ' + type;
@@ -3809,13 +3822,13 @@ function renderSessionCard(s, confirmedCount=0, totalCount=0, iVoted=false, gues
   const courtStr = locParseCourt(s.location);
   const courtCleaned = courtStr ? courtStr.replace(/^sân\s+/i, '') : '';
   const courtTag = courtCleaned
-    ? `<span class="holo-court-pill"><i class="ph-bold ph-sparkle"></i> Sân ${courtCleaned}</span>`
+    ? `<span class="holo-court-pill"><i class="ph-bold ph-sparkle"></i> Sân ${esc(courtCleaned)}</span>`
     : '';
 
   const locName = locParseName(s.location) || s.title;
   const locHtml = locBuildHref(s.location)
-    ? `<a href="${locBuildHref(s.location)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="holo-loc-link"><i class="ph-bold ph-map-pin"></i> ${locName}</a>`
-    : `<span class="holo-loc-link"><i class="ph-bold ph-map-pin"></i> ${locName}</span>`;
+    ? `<a href="${locBuildHref(s.location)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="holo-loc-link"><i class="ph-bold ph-map-pin"></i> ${esc(locName)}</a>`
+    : `<span class="holo-loc-link"><i class="ph-bold ph-map-pin"></i> ${esc(locName)}</span>`;
 
   const guestNote = guestCount > 0 ? `<div style="font-size:10px;color:var(--text2);margin-top:2px">${confirmedCount} TV + ${guestCount} khách</div>` : '';
 
@@ -3831,7 +3844,7 @@ function renderSessionCard(s, confirmedCount=0, totalCount=0, iVoted=false, gues
           <span class="holo-pulse-dot" style="background:${glowColor};box-shadow:0 0 10px ${glowColor}"></span>
           ${statusText}
         </span>
-        <span class="holo-host-tag"><i class="ph ph-user-circle"></i> Chủ sân: <strong>${s.profiles?.name || '?'}</strong></span>
+        <span class="holo-host-tag"><i class="ph ph-user-circle"></i> Chủ sân: <strong>${esc(s.profiles?.name || '?')}</strong></span>
       </div>
 
       <!-- Main Hologram Content Grid -->
@@ -3839,7 +3852,7 @@ function renderSessionCard(s, confirmedCount=0, totalCount=0, iVoted=false, gues
         <!-- Left: Time Capsule & Location Info -->
         <div class="holo-slate-info">
           <div class="holo-title-wrap">
-            <span class="holo-title-text">${s.title}</span>
+            <span class="holo-title-text">${esc(s.title)}</span>
             ${courtTag}
           </div>
           <div class="holo-loc-wrap">${locHtml}</div>
@@ -4142,7 +4155,7 @@ function renderSession() {
             : 'background:rgba(107,114,128,.08);border:1px solid rgba(107,114,128,.2);color:var(--muted)'}">
           ${joined ? '<i class="ph-bold ph-check"></i> Tham gia' : '<i class="ph-bold ph-circle"></i> Xác nhận'}
         </button>
-        <button onclick="adminRemoveMember('${uid}','${name}')"
+        <button onclick="adminRemoveMember('${uid}','${escJs(name)}')"
           title="Xoá khỏi buổi"
           style="padding:5px 8px;border-radius:8px;font-size:11px;cursor:pointer;flex-shrink:0;
           background:none;border:1px solid rgba(239,68,68,.2);color:var(--red)">✕</button>
@@ -4150,10 +4163,10 @@ function renderSession() {
 
     return `
       <div class="mrow ${joined ? 'has-voted-border' : ''}">
-        <div class="av" style="background:${ac(uid)}">${initials(name)}</div>
+        <div class="av" style="background:${ac(uid)}">${esc(initials(name))}</div>
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span style="font-size:14px;font-weight:600">${name}</span>
+            <span style="font-size:14px;font-weight:600">${esc(name)}</span>
             ${isMe ? '<span style="background:rgba(71,212,255,.15);color:var(--accent2);font-size:10px;padding:1px 7px;border-radius:10px;font-weight:600">Bạn</span>' : ''}
           </div>
           <div style="font-size:12px;margin-top:3px;color:${joined ? 'var(--green)' : 'var(--muted)'}">
@@ -4198,10 +4211,10 @@ function renderSession() {
 
   const memberRows2 = confirmed.map(m => `
         <div class="wrow done">
-          <div class="av" style="background:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${initials(m.profiles?.name||'?')}</div>
+          <div class="av" style="background:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${esc(initials(m.profiles?.name||'?'))}</div>
           <div style="flex:1">
             <div style="font-size:14px;font-weight:600">
-              ${m.profiles?.name||'?'}
+              ${esc(m.profiles?.name||'?')}
               ${m.user_id===me.id ? ' <span style="background:rgba(71,212,255,.15);color:var(--accent2);font-size:10px;padding:1px 6px;border-radius:8px">Bạn</span>' : ''}
             </div>
             <div style="font-size:11px;color:var(--green);margin-top:2px">✓ Xác nhận tham gia</div>
@@ -4211,10 +4224,10 @@ function renderSession() {
 
   const guestRows2 = guests.map(g => `
         <div class="wrow done" style="border-color:rgba(255,107,71,.25);background:rgba(255,107,71,.04)">
-          <div class="av" style="background:rgba(255,107,71,.25);width:38px;height:38px;font-size:13px">${initials(g.name||'?')}</div>
+          <div class="av" style="background:rgba(255,107,71,.25);width:38px;height:38px;font-size:13px">${esc(initials(g.name||'?'))}</div>
           <div style="flex:1">
             <div style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px">
-              ${g.name||'Khách'}
+              ${esc(g.name||'Khách')}
               <span style="background:rgba(255,107,71,.15);color:var(--accent3);font-size:9px;padding:2px 7px;border-radius:8px;font-weight:700">Vãng lai</span>
             </div>
             <div style="font-size:11px;color:var(--green);margin-top:2px">✓ Xác nhận tham gia</div>
@@ -4229,9 +4242,9 @@ function renderSession() {
   document.getElementById('not-voted-section').style.display = pending.length ? '' : 'none';
   document.getElementById('not-voted-list').innerHTML = pending.map(m => `
     <div class="wrow pending">
-      <div class="av" style="background:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${initials(m.profiles?.name||'?')}</div>
+      <div class="av" style="background:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${esc(initials(m.profiles?.name||'?'))}</div>
       <div style="flex:1">
-        <div style="font-size:14px;font-weight:600">${m.profiles?.name||'?'}</div>
+        <div style="font-size:14px;font-weight:600">${esc(m.profiles?.name||'?')}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px">Chưa xác nhận</div>
       </div>
       <span style="font-size:22px"><i class="ph ph-circle" style="opacity:.4"></i></span>
@@ -4460,9 +4473,9 @@ function renderAddMemberList(q) {
     return `
     <div style="display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border);
       ${picked ? 'background:rgba(31,157,92,.04);border-radius:10px;' : ''}">
-      <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${initials(p.name)}</div>
+      <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.name))}</div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:14px;font-weight:600">${p.name}</div>
+        <div style="font-size:14px;font-weight:600">${esc(p.name)}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px">${p.phone||''}</div>
       </div>
       <button data-uid="${p.id}" onclick="togglePendingMember(this.dataset.uid)"
@@ -4562,10 +4575,10 @@ function renderGuestList() {
     <div class="guest-row">
       <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,107,71,.25);
         display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent3);flex-shrink:0">
-        ${initials(g.name)}
+        ${esc(initials(g.name))}
       </div>
       <div style="flex:1">
-        <div style="font-size:14px;font-weight:600">${g.name}</div>
+        <div style="font-size:14px;font-weight:600">${esc(g.name)}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px">Khách vãng lai · Tiền mặt</div>
       </div>
       <span class="guest-badge">Khách</span>
@@ -4706,11 +4719,11 @@ async function renderExpenses() {
     } else {
       const memberParts = assigns.map(a => {
         const m = members.find(x => x.user_id === a.user_id);
-        return `${m?.profiles?.name||'?'}: ${fmt(a.amount)}`;
+        return `${esc(m?.profiles?.name||'?')}: ${fmt(a.amount)}`;
       });
       const guestParts = guestAssigns.map(a => {
         const g = guests.find(x => x.id === a.guest_id);
-        return `${g?.name||'?'} <i class="ph ph-user"></i>: ${fmt(a.amount)}`;
+        return `${esc(g?.name||'?')} <i class="ph ph-user"></i>: ${fmt(a.amount)}`;
       });
       subInfo = [...memberParts, ...guestParts].join(' · ') || 'Chưa gán';
     }
@@ -4719,7 +4732,7 @@ async function renderExpenses() {
       <div class="exp-item ${cls}">
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-            <span style="font-size:14px;font-weight:700">${e.name}</span>
+            <span style="font-size:14px;font-weight:700">${esc(e.name)}</span>
             <span class="badge ${bCls}" style="font-size:9px">${label}</span>
           </div>
           <div style="font-size:15px;font-weight:800;color:var(--accent2)">${fmt(e.amount)}</div>
@@ -4776,8 +4789,8 @@ function renderExpSummary(expenses, members, session) {
     const extra = totals['m_'+m.user_id] || 0;
     const total = courtShare + extra;
     return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
-      <div class="av" style="background:${ac(m.user_id)};width:32px;height:32px;font-size:11px">${initials(m.profiles?.name||'?')}</div>
-      <div style="flex:1;font-size:13px;font-weight:600">${m.profiles?.name||'?'}</div>
+      <div class="av" style="background:${ac(m.user_id)};width:32px;height:32px;font-size:11px">${esc(initials(m.profiles?.name||'?'))}</div>
+      <div style="flex:1;font-size:13px;font-weight:600">${esc(m.profiles?.name||'?')}</div>
       <div style="text-align:right">
         <div style="font-size:14px;font-weight:700;color:var(--accent2)">${fmt(Math.round(total))}</div>
         ${extra > 0 ? `<div style="font-size:10px;color:var(--muted)">${fmt(Math.round(courtShare))} + ${fmt(Math.round(extra))}</div>` : ''}
@@ -4790,8 +4803,8 @@ function renderExpSummary(expenses, members, session) {
     const total = courtShare + extra;
     return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,107,71,.12)">
       <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,107,71,.2);
-        display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent3);flex-shrink:0">${initials(g.name)}</div>
-      <div style="flex:1;font-size:13px;font-weight:600">${g.name} <span class="guest-badge" style="font-size:8px">Khách</span></div>
+        display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent3);flex-shrink:0">${esc(initials(g.name))}</div>
+      <div style="flex:1;font-size:13px;font-weight:600">${esc(g.name)} <span class="guest-badge" style="font-size:8px">Khách</span></div>
       <div style="text-align:right">
         <div style="font-size:14px;font-weight:700;color:var(--accent3)">${fmt(Math.round(total))}</div>
         ${extra > 0 ? `<div style="font-size:10px;color:var(--muted)">${fmt(Math.round(courtShare))} + ${fmt(Math.round(extra))}</div>` : ''}
@@ -4868,13 +4881,13 @@ function renderMemberPicker() {
     if (expSplitType === 'selected') {
       return `<div class="mpick-row ${isPicked?'picked':''}" onclick="togglePick('${uid}')">
         <div class="mpick-check">${isPicked?'✓':''}</div>
-        <div style="flex:1;font-size:14px;font-weight:600">${name}</div>
+        <div style="flex:1;font-size:14px;font-weight:600">${esc(name)}</div>
       </div>`;
     } else {
       const val = expPersonal[uid] || '';
       return `<div class="mpick-row" style="cursor:default">
-        <div class="av" style="background:${ac(uid)};width:32px;height:32px;font-size:11px;flex-shrink:0">${initials(name)}</div>
-        <div style="flex:1;font-size:14px;font-weight:600">${name}</div>
+        <div class="av" style="background:${ac(uid)};width:32px;height:32px;font-size:11px;flex-shrink:0">${esc(initials(name))}</div>
+        <div style="flex:1;font-size:14px;font-weight:600">${esc(name)}</div>
         <input class="amount-mini" type="number" placeholder="0" value="${val}"
           oninput="expPersonal['${uid}']=parseFloat(this.value)||0" onclick="event.stopPropagation()">
       </div>`;
@@ -4889,15 +4902,15 @@ function renderMemberPicker() {
       return `<div class="mpick-row ${isPicked?'picked':''}" onclick="togglePickGuest('${gid}')"
         style="${isPicked ? 'border-color:rgba(255,107,71,.4);background:rgba(255,107,71,.06)' : ''}">
         <div class="mpick-check" style="${isPicked ? 'background:var(--accent3);border-color:var(--accent3);color:#fff' : ''}">${isPicked?'✓':''}</div>
-        <div style="flex:1;font-size:14px;font-weight:600">${name}</div>
+        <div style="flex:1;font-size:14px;font-weight:600">${esc(name)}</div>
         <span class="guest-badge">Khách</span>
       </div>`;
     } else {
       const val = expPersonalGuest[gid] || '';
       return `<div class="mpick-row" style="cursor:default;border-color:rgba(255,107,71,.2)">
         <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,107,71,.2);
-          display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent3);flex-shrink:0">${initials(name)}</div>
-        <div style="flex:1;font-size:14px;font-weight:600">${name} <span class="guest-badge" style="font-size:8px">Khách</span></div>
+          display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent3);flex-shrink:0">${esc(initials(name))}</div>
+        <div style="flex:1;font-size:14px;font-weight:600">${esc(name)} <span class="guest-badge" style="font-size:8px">Khách</span></div>
         <input class="amount-mini" type="number" placeholder="0" value="${val}"
           oninput="expPersonalGuest['${gid}']=parseFloat(this.value)||0" onclick="event.stopPropagation()">
       </div>`;
@@ -5268,7 +5281,8 @@ async function autoDeductFundForSession(picked, session) {
   // Trừ 15k từ thành viên CLB không bị banned (kể cả người không tham gia buổi)
   for (const prof of allProfiles) {
     if (POOL_CONTRIBUTION <= 0) break; // cài đặt = 0 → không trừ pool
-    const { data: rpcBal1 } = await fundAdjust(prof.id, -POOL_CONTRIBUTION, session.id);
+    const { data: rpcBal1, error: rpcErr1 } = await fundAdjust(prof.id, -POOL_CONTRIBUTION, session.id);
+    if (rpcErr1) { console.warn('Không trừ được quỹ', prof.name, rpcErr1.message); continue; }
     const newBal = rpcBal1 ?? (prof.fund_balance - POOL_CONTRIBUTION);
     await db.from('fund_transactions').insert({
       user_id:      prof.id,
@@ -5296,7 +5310,8 @@ async function autoDeductFundForSession(picked, session) {
     const info   = profileMap[pay.user_id] || { name: '?', bal: 0 };
     // pay.amount = B - C (có thể âm nếu ưu đãi > phí bình quân)
     const adjustment = pay.amount; // dương → trừ thêm | âm → hoàn lại
-    const { data: rpcBal2 } = await fundAdjust(pay.user_id, -adjustment, session.id);
+    const { data: rpcBal2, error: rpcErr2 } = await fundAdjust(pay.user_id, -adjustment, session.id);
+    if (rpcErr2) { console.warn('Không điều chỉnh được quỹ', pay.user_id, rpcErr2.message); continue; }
     const newBal = rpcBal2 ?? (info.bal - adjustment);
 
     if (adjustment !== 0) {
@@ -5374,7 +5389,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           ${breakdown.map(b=>`
             <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;
               color:${b.amount < 0 ? 'var(--green)' : 'var(--muted)'}">
-              <span>${b.name}</span>
+              <span>${esc(b.name)}</span>
               <span>${b.amount < 0 ? '−' + fmt(-b.amount) : fmt(b.amount)}</span>
             </div>`).join('')}
           <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;
@@ -5478,7 +5493,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           ${breakdown.map(b=>`
             <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px;
               color:${b.amount < 0 ? 'var(--green)' : 'var(--muted)'}">
-              <span>${b.name}</span>
+              <span>${esc(b.name)}</span>
               <span>${b.amount < 0 ? '−' + fmt(-b.amount) : fmt(b.amount)}</span>
             </div>`).join('')}
         </div>` : '';
@@ -5491,7 +5506,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:${assignedGuests.indexOf(gp)<assignedGuests.length-1?'5px':'0'}">
             <div style="display:flex;align-items:center;gap:6px">
               <i class="ph-bold ph-user" style="font-size:13px"></i>
-              <span style="font-size:12px;color:var(--accent3);font-weight:600">${gp.session_guests?.name||'Khách'}</span>
+              <span style="font-size:12px;color:var(--accent3);font-weight:600">${esc(gp.session_guests?.name||'Khách')}</span>
               <span style="font-size:10px;color:var(--muted)">(bảo lãnh)</span>
             </div>
             <span style="font-size:12px;font-weight:700;color:var(--accent3)">${fmt(gp.amount)}</span>
@@ -5545,10 +5560,10 @@ async function openPayment(promptUpload = false, navigateTo = true) {
     return `
       <div class="card" style="cursor:default;${pendingConfirm ? 'border-color:rgba(251,191,36,.25)' : ''}">
         <div style="display:flex;align-items:flex-start;gap:10px">
-          <div class="av" style="background:${ac(p.user_id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${initials(p.profiles?.name||'?')}</div>
+          <div class="av" style="background:${ac(p.user_id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.profiles?.name||'?'))}</div>
           <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <span style="font-weight:600;font-size:14px">${p.profiles?.name||'?'}</span>
+              <span style="font-weight:600;font-size:14px">${esc(p.profiles?.name||'?')}</span>
               ${isMe ? '<span style="background:rgba(71,212,255,.15);color:var(--accent2);font-size:10px;padding:1px 6px;border-radius:8px">Bạn</span>' : ''}
             </div>
             <div style="color:${p.amount < 0 ? 'var(--green)' : 'var(--accent2)'};font-size:14px;font-weight:700;margin-top:2px">${p.amount < 0 ? '+ ' + fmt(-p.amount) + ' (hoàn)' : fmt(p.amount)}</div>
@@ -5578,7 +5593,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
         ? `<div style="margin-top:5px;padding:7px 10px;background:var(--bg3);border-radius:8px">
             ${breakdown.map(b=>`
               <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:2px">
-                <span>${b.name}</span><span>${fmt(b.amount)}</span>
+                <span>${esc(b.name)}</span><span>${fmt(b.amount)}</span>
               </div>`).join('')}
           </div>` : '';
 
@@ -5592,13 +5607,13 @@ async function openPayment(promptUpload = false, navigateTo = true) {
         ? `<div style="display:flex;align-items:center;gap:5px;margin-top:6px;
               padding:5px 8px;background:rgba(71,212,255,.07);border:1px solid rgba(71,212,255,.2);border-radius:8px">
             <i class="ph-bold ph-user" style="font-size:11px"></i>
-            <span style="font-size:11px;color:var(--accent2);font-weight:600">${assignedMember.name}</span>
+            <span style="font-size:11px;color:var(--accent2);font-weight:600">${esc(assignedMember.name)}</span>
             <span style="font-size:10px;color:var(--muted)">phụ trách thu</span>
             <button onclick="unassignGuest('${gp.id}')"
               style="margin-left:auto;background:none;border:none;color:var(--muted);font-size:10px;
               cursor:pointer;padding:0 2px;line-height:1">✕</button>
           </div>`
-        : `<button onclick="openAssignGuestSheet('${gp.id}','${gname.replace(/'/g,"\\'")}',${gp.amount})"
+        : `<button onclick="openAssignGuestSheet('${gp.id}','${escJs(gname)}',${gp.amount})"
               style="margin-top:6px;width:100%;padding:6px 10px;border-radius:8px;
               background:rgba(71,212,255,.07);border:1px solid rgba(71,212,255,.2);color:var(--accent2);
               font-family:'Be Vietnam Pro',sans-serif;font-size:11px;font-weight:600;cursor:pointer;text-align:left">
@@ -5610,10 +5625,10 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           <div style="display:flex;align-items:flex-start;gap:10px">
             <div style="width:38px;height:38px;border-radius:50%;background:rgba(255,107,71,.2);
               display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
-              color:var(--accent3);flex-shrink:0">${initials(gname)}</div>
+              color:var(--accent3);flex-shrink:0">${esc(initials(gname))}</div>
             <div style="flex:1;min-width:0">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <span style="font-weight:600;font-size:14px">${gname}</span>
+                <span style="font-weight:600;font-size:14px">${esc(gname)}</span>
                 <span class="guest-badge">Khách</span>
               </div>
               <div style="color:var(--accent3);font-size:14px;font-weight:700;margin-top:2px">${fmt(gp.amount)}</div>
@@ -5627,7 +5642,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
                 ? `<button onclick="toggleGuestPaid('${gp.id}',true)"
                     style="background:none;border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;
                     padding:5px 10px;font-size:11px;cursor:pointer;white-space:nowrap">✕ Huỷ</button>`
-                : `<button onclick="openGuestQrSheet('${gp.id}','${gname.replace(/'/g,"\\'")}',${gp.amount})"
+                : `<button onclick="openGuestQrSheet('${gp.id}','${escJs(gname)}',${gp.amount})"
                     style="background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);color:#bf9eff;border-radius:8px;
                     padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><i class="ph-bold ph-qr-code"></i> Tạo QR</button>
                    <button onclick="toggleGuestPaid('${gp.id}',false)"
@@ -5701,7 +5716,7 @@ function startGuestQrWatch(gpid, gname, amount) {
     if (done) return; done = true;
     stopGuestQrWatch();
     const st = document.getElementById('gqr-status');
-    if (st) st.innerHTML = `<span style="color:var(--green);font-weight:700">✅ Đã nhận ${fmt(amount)} từ ${gname}</span>`;
+    if (st) st.innerHTML = `<span style="color:var(--green);font-weight:700">✅ Đã nhận ${fmt(amount)} từ ${esc(gname)}</span>`;
     toast(`✅ Khách ${gname} đã đóng ${fmt(amount)}`, 'ok');
     setTimeout(() => { closeGuestQrSheet(); openPayment(false, false); }, 1500);
   };
@@ -5753,8 +5768,8 @@ function openAssignGuestSheet(gpid, gname, amount) {
             border:1px solid var(--border);cursor:pointer;text-align:left;transition:all .15s"
             class="goong-ac-item"
             >
-            <div class="av" style="background:${ac(uid)};width:36px;height:36px;font-size:12px;flex-shrink:0">${initials(name)}</div>
-            <span style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:600;color:var(--text)">${name}</span>
+            <div class="av" style="background:${ac(uid)};width:36px;height:36px;font-size:12px;flex-shrink:0">${esc(initials(name))}</div>
+            <span style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:600;color:var(--text)">${esc(name)}</span>
           </button>`;
       }).join('');
     });
@@ -5834,7 +5849,8 @@ async function unassignGuest(gpid) {
     const guestName = gp.session_guests?.name || 'Khách';
 
     // Hoàn quỹ (qua RPC, không cho client ghi đè trực tiếp)
-    const { data: newBal } = await fundAdjust(userId, guestAmt, curSession?.session?.id);
+    const { data: newBal, error: refundErr } = await fundAdjust(userId, guestAmt, curSession?.session?.id);
+    if (refundErr) { load(false); return; } // lỗi đã được báo; không bỏ gán nếu chưa hoàn được quỹ
 
     // Ghi fund_transaction hoàn quỹ
     await db.from('fund_transactions').insert({
@@ -6156,7 +6172,7 @@ async function loadFundPage() {
           <div style="background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:12px;
             padding:10px 14px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
             <div>
-              <div style="font-size:13px;font-weight:600">${p.sessions?.title||'?'}</div>
+              <div style="font-size:13px;font-weight:600">${esc(p.sessions?.title||'?')}</div>
               <div style="font-size:11px;color:var(--muted)">${p.sessions?.scheduled_at?fmtD(p.sessions.scheduled_at):''}</div>
             </div>
             <div style="font-size:14px;font-weight:700;color:var(--red)">-${fmt(p.amount)}</div>
@@ -6621,6 +6637,8 @@ async function confirmAdjustSC() {
 // ═══════════════════════════════════════════════
 // ADMIN: CỘNG TIỀN THỦ CÔNG + GÁN NGƯỜI MUA CẦU
 // ═══════════════════════════════════════════════
+function esc(v){ return _escTxt(v); }
+function escJs(v){ return _escTxt(String(v ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/[\r\n]+/g,' ')); }
 function _escTxt(v) {
   return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
@@ -6863,7 +6881,7 @@ function renderUseSCMemberList() {
           style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0"
           onchange="updateUseSCSummary()">
         <div class="av" style="background:${ac(m.user_id)};width:30px;height:30px;font-size:11px;flex-shrink:0">${initl}</div>
-        <span style="font-size:13px">${name}</span>
+        <span style="font-size:13px">${esc(name)}</span>
       </label>`;
   });
   (guests||[]).forEach(g => {
@@ -6873,7 +6891,7 @@ function renderUseSCMemberList() {
           style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0"
           onchange="updateUseSCSummary()">
         <div class="av" style="background:#555;width:30px;height:30px;font-size:11px;flex-shrink:0">KH</div>
-        <span style="font-size:13px">${g.name} <span style="color:var(--muted);font-size:11px">(khách)</span></span>
+        <span style="font-size:13px">${esc(g.name)} <span style="color:var(--muted);font-size:11px">(khách)</span></span>
       </label>`;
   });
 
@@ -7041,7 +7059,7 @@ function renderFundTxnList(txns, el, showUser) {
     if (isSCBuy) {
       try {
         const d = JSON.parse(t.description || '{}');
-        if (d.ordered_by_name) orderedByNote = `<div style="font-size:11px;color:var(--accent2);margin-top:2px">🧑 Người tạo: ${d.ordered_by_name}</div>`;
+        if (d.ordered_by_name) orderedByNote = `<div style="font-size:11px;color:var(--accent2);margin-top:2px">🧑 Người tạo: ${esc(d.ordered_by_name)}</div>`;
       } catch(e) {}
     }
     // Ghi chú điều chỉnh kho
@@ -7049,14 +7067,14 @@ function renderFundTxnList(txns, el, showUser) {
     if (isSCAdj) {
       try {
         const d = JSON.parse(t.description || '{}');
-        if (d.note) adjNote = `<div style="font-size:11px;color:var(--muted);margin-top:2px">${d.note}</div>`;
-        if (d.admin_name) adjNote += `<div style="font-size:11px;color:var(--purple);margin-top:1px">⚙️ Admin: ${d.admin_name}</div>`;
+        if (d.note) adjNote = `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(d.note)}</div>`;
+        if (d.admin_name) adjNote += `<div style="font-size:11px;color:var(--purple);margin-top:1px">⚙️ Admin: ${esc(d.admin_name)}</div>`;
       } catch(e) {}
     }
 
     const sessionName = t.sessions?.title
-      ? `<div style="font-size:11px;color:var(--accent2);margin-top:2px"><i class="ph ph-calendar-check"></i> ${t.sessions.title}</div>`
-      : (t.description && !isSCBuy && !isSCAdj ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${t.description}</div>` : '');
+      ? `<div style="font-size:11px;color:var(--accent2);margin-top:2px"><i class="ph ph-calendar-check"></i> ${esc(t.sessions.title)}</div>`
+      : (t.description && !isSCBuy && !isSCAdj ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(t.description)}</div>` : '');
     const receiptBtn = t.receipt_url
       ? `<button onclick="openLightbox('${t.receipt_url}')"
            style="background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;
@@ -7318,14 +7336,14 @@ function renderAdminPending(txns) {
     return `
       <div class="admin-member-card" style="border-color:rgba(251,191,36,.2)">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-          <div class="av" style="background:${ac(t.user_id)};width:36px;height:36px;font-size:12px">${initials(t.profiles?.name||'?')}</div>
+          <div class="av" style="background:${ac(t.user_id)};width:36px;height:36px;font-size:12px">${esc(initials(t.profiles?.name||'?'))}</div>
           <div style="flex:1">
-            <div style="font-size:14px;font-weight:700">${t.profiles?.name||'?'}</div>
+            <div style="font-size:14px;font-weight:700">${esc(t.profiles?.name||'?')}</div>
             <div style="font-size:12px;color:var(--muted)">${new Date(t.created_at).toLocaleString('vi-VN')}</div>
           </div>
           <div style="font-size:17px;font-weight:800;color:var(--green)">+${fmt(t.amount)}</div>
         </div>
-        ${t.description ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px">${t.description}</div>` : ''}
+        ${t.description ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px">${esc(t.description)}</div>` : ''}
         ${receipt}
         <div style="font-size:11px;color:var(--muted);margin:6px 0 8px">
           ⏳ Đang chờ SePay tự động khớp giao dịch ngân hàng và xác nhận.
@@ -7371,11 +7389,11 @@ function renderAdminMembers(profiles) {
   el.innerHTML = profiles.map(p => {
     const bal = p.fund_balance || 0;
     return `
-      <div class="admin-member-card" style="cursor:pointer" onclick="toggleAdminMemberTxn('${p.id}','${p.name}')">
+      <div class="admin-member-card" style="cursor:pointer" onclick="toggleAdminMemberTxn('${p.id}','${escJs(p.name)}')">
         <div style="display:flex;align-items:center;gap:10px">
-          <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px">${initials(p.name)}</div>
+          <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px">${esc(initials(p.name))}</div>
           <div style="flex:1">
-            <div style="font-size:14px;font-weight:700">${p.name}</div>
+            <div style="font-size:14px;font-weight:700">${esc(p.name)}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px">${bal < 0 ? '⚠️ Âm quỹ' : bal === 0 ? 'Quỹ trống' : '✓ Còn quỹ'}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
@@ -7429,7 +7447,7 @@ async function toggleAdminMemberTxn(userId, userName) {
             color:${isIn?'var(--green)':'var(--red)'}">${isIn?'↑':'↓'}</div>
           <div style="flex:1">
             <div style="font-size:12px;font-weight:600">${typeLabel}</div>
-            ${t.sessions?.title?`<div style="font-size:10px;color:var(--accent2);margin-top:1px"><i class="ph ph-calendar-check"></i> ${t.sessions.title}</div>`:''}
+            ${t.sessions?.title?`<div style="font-size:10px;color:var(--accent2);margin-top:1px"><i class="ph ph-calendar-check"></i> ${esc(t.sessions.title)}</div>`:''}
             <div style="font-size:10px;color:var(--muted)">${new Date(t.created_at).toLocaleString('vi-VN')} ${status}</div>
           </div>
           <div style="font-size:13px;font-weight:700;color:${isIn?'var(--green)':'var(--red)'}">
@@ -7453,8 +7471,8 @@ async function renderAdminHistory(txns) {
         <div style="flex:1">
           <div style="display:flex;justify-content:space-between">
             <div>
-              <div style="font-size:13px;font-weight:600">${t.profiles?.name||'?'} · ${typeLabel}</div>
-              ${t.sessions?.title ? `<div style="font-size:11px;color:var(--accent2);margin-top:1px"><i class="ph ph-calendar-check"></i> ${t.sessions.title}</div>` : ''}
+              <div style="font-size:13px;font-weight:600">${esc(t.profiles?.name||'?')} · ${typeLabel}</div>
+              ${t.sessions?.title ? `<div style="font-size:11px;color:var(--accent2);margin-top:1px"><i class="ph ph-calendar-check"></i> ${esc(t.sessions.title)}</div>` : ''}
               <div style="font-size:11px;color:var(--muted);margin-top:2px">${new Date(t.created_at).toLocaleDateString('vi-VN')} ${status}</div>
             </div>
             <div style="font-size:14px;font-weight:700;color:${isIn?'var(--green)':'var(--red)'}">
