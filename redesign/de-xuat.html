@@ -9,7 +9,7 @@
   --paper:#F4F2EC; --card:#FFFFFF; --sunk:#ECE9E1;
   --ink:#1C1E1B; --ink2:#5A5E57; --ink3:#8A8E85;
   --line:rgba(28,30,27,.10);
-  --court:#14573B; --court-soft:#E4EEE8;
+  --court:#106B3C; --court-soft:#E9F3EC;
   --owe:#B2432F; --owe-soft:#F6E5E0;
   --maple1:#DDB985; --maple2:#CFA46C;
   --r-ctl:10px; --r-card:16px;
@@ -144,7 +144,7 @@ h2{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
 
 <div class="board">
   <h1>Cầu lông ETD — đề xuất giao diện mới</h1>
-  <p class="sub">Thiết kế lại từ đầu, không giữ nền kính tối, ảnh nền, chữ neon và các màu tím, xanh, cam. Mọi bề mặt sáng và yên tĩnh. Một màu duy nhất là xanh sân. Phần giàu chi tiết nằm ở sơ đồ sân của buổi sắp tới và phiếu chia tiền.</p>
+  <p class="sub">Thiết kế lại từ đầu, không giữ nền kính tối, ảnh nền, chữ neon và các màu tím, xanh, cam. Mọi bề mặt sáng và yên tĩnh. Một màu nhấn duy nhất là xanh CC1 #106B3C. Phần giàu chi tiết nằm ở sơ đồ sân của buổi sắp tới và phiếu chia tiền.</p>
 
   <div class="row">
 
@@ -297,7 +297,7 @@ h2{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
       <div class="tb"><svg class="ic"><use href="#i-plus"/></svg>Tạo buổi</div>
     </div>
    </div>
-   <div class="cap"><b>Quỹ</b>Số dư là chữ lớn duy nhất. Kho cầu hiện đúng thứ nó đếm: một ống 12 trái, trái đã dùng mờ đi. Lịch sử giao dịch là bảng đơn giản, tiền vào màu xanh sân.</div>
+   <div class="cap"><b>Quỹ</b>Số dư là chữ lớn duy nhất. Kho cầu hiện đúng thứ nó đếm: một ống 12 trái, trái đã dùng mờ đi. Lịch sử giao dịch là bảng đơn giản, tiền vào màu xanh CC1.</div>
   </div>
 
   </div>
@@ -308,7 +308,7 @@ h2{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
     <div class="sw" style="background:#fff">Thẻ</div>
     <div class="sw" style="background:#ECE9E1">Lõm</div>
     <div class="sw" style="background:#1C1E1B;color:#ccc">Mực</div>
-    <div class="sw" style="background:#14573B;color:#fff">Xanh sân</div>
+    <div class="sw" style="background:#106B3C;color:#fff">Xanh CC1</div>
     <div class="sw" style="background:#B2432F;color:#fff">Chưa trả</div>
     <div class="sw" style="background:linear-gradient(#DDB985,#CFA46C)">Gỗ sân</div>
     <span style="font-size:13px;color:var(--ink2);margin-left:24px;line-height:1.6">Be Vietnam Pro 400 và 500, số dùng tabular-nums.<br>Viền 1px mực 10%, bo góc 10 cho nút, 16 cho thẻ. Không đổ bóng, không kính, không ảnh nền.</span>
@@ -336,7 +336,7 @@ h2{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
   s+=`<line x1="${cx}" y1="${y0-4}" x2="${cx}" y2="${y1+4}" stroke="#1C1E1B" stroke-opacity=".55" stroke-width="2.4"/>`;
   // players
   const pl=[['HL',70,38],['MT',110,100],['TA',60,98],['PV',112,40],['BN',258,38],['KL',212,96],['HY',262,100],['TS',208,42]];
-  pl.forEach(p=>{ s+=`<circle cx="${p[1]}" cy="${p[2]}" r="11.5" fill="#14573B" stroke="#fff" stroke-width="1.6"/><text x="${p[1]}" y="${p[2]+3.6}" text-anchor="middle" font-size="9.5" font-weight="500" fill="#fff" font-family="Be Vietnam Pro">${p[0]}</text>`;});
+  pl.forEach(p=>{ s+=`<circle cx="${p[1]}" cy="${p[2]}" r="11.5" fill="#106B3C" stroke="#fff" stroke-width="1.6"/><text x="${p[1]}" y="${p[2]+3.6}" text-anchor="middle" font-size="9.5" font-weight="500" fill="#fff" font-family="Be Vietnam Pro">${p[0]}</text>`;});
   [[160-0,0]].length;
   // empty slots (two) on the bench side
   s+=`<circle cx="${cx-14}" cy="${H/2-0}" r="0"/>`;
