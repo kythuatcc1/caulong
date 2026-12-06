@@ -2908,7 +2908,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
   <div class="sheet" onclick="event.stopPropagation()" style="max-height:80vh;overflow-y:auto">
     <div class="sheet-handle"></div>
     <div style="font-size:17px;font-weight:600;margin-bottom:4px">Chọn ngân hàng của bạn</div>
-    <div style="font-size:14px;color:var(--muted);margin-bottom:14px">App sẽ mở với số tiền và nội dung chuyển khoản điền sẵn</div>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:14px">App chỉ được mở ra. Hãy lưu ảnh QR trước, rồi quét ảnh đó trong app</div>
     <div id="dep-bank-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
     <button type="button" class="btn-ghost" onclick="closeBankPicker()" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;cursor:pointer;text-align:center;justify-content:center">Đóng</button>
   </div>
@@ -2955,15 +2955,14 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
 
       <!-- Nút thao tác nhanh trên điện thoại -->
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <button type="button" id="dep-open-bank" class="btn" onclick="toggleBankPicker()" style="display:flex;align-items:center;justify-content:center;gap:8px">
-          <i class="ph ph-bank"></i> Mở app ngân hàng để chuyển
+        <button type="button" class="btn" onclick="downloadDepQr()" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <i class="ph ph-download-simple"></i> 1. Lưu ảnh QR về máy
         </button>
-
-        <div style="display:flex;gap:8px">
-          <button type="button" class="btn-ghost" onclick="downloadDepQr()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-download-simple"></i> Lưu ảnh QR</button>
-          <button type="button" class="btn-ghost" onclick="copyDepAccount()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-copy"></i> Chép số TK</button>
-        </div>
-        <div style="font-size:12px;color:var(--muted);text-align:center">Dùng MoMo hoặc app khác: bấm Lưu ảnh QR rồi chọn ảnh trong mục quét QR của app đó</div>
+        <button type="button" id="dep-open-bank" class="btn-ghost" onclick="toggleBankPicker()" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:12px;cursor:pointer">
+          <i class="ph ph-bank"></i> 2. Mở app ngân hàng
+        </button>
+        <div style="font-size:14px;color:var(--muted);text-align:center;line-height:1.5">3. Trong app chọn <b>Quét QR</b>, bấm biểu tượng ảnh và chọn ảnh vừa lưu. Số tiền và nội dung sẽ tự điền, chỉ cần xác nhận.<br>MoMo và các app khác làm tương tự.</div>
+        <button type="button" class="btn-ghost" onclick="copyDepAccount()" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-copy"></i> Hoặc chép số tài khoản để nhập tay</button>
       </div>
 
       <!-- Thông tin ngân hàng -->
@@ -7268,7 +7267,7 @@ function openBankApp(app) {
   try { localStorage.setItem('cvDepBank', app); } catch (e) {}
   // Chép sẵn nội dung CK phòng khi app ngân hàng không điền sẵn
   try { navigator.clipboard?.writeText(depContentTxt); } catch (e) {}
-  toast('Đã chép nội dung CK. Đang mở app ngân hàng…');
+  toast('Đang mở app ngân hàng. Chọn Quét QR rồi chọn ảnh QR đã lưu');
   closeBankPicker();
   window.location.href = depBankLink(app);
 }
