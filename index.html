@@ -2944,6 +2944,18 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
         <img id="dep-qr-img" src="" alt="QR Code" style="width:100%;max-width:260px;height:auto;border-radius:8px;display:block;margin:0 auto">
       </div>
 
+      <!-- Nút thao tác nhanh trên điện thoại -->
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <a id="dep-open-bank" class="btn" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+          <i class="ph ph-bank"></i> Mở app ngân hàng để chuyển
+        </a>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn-ghost" onclick="downloadDepQr()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-download-simple"></i> Lưu ảnh QR</button>
+          <button type="button" class="btn-ghost" onclick="copyDepAccount()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-copy"></i> Chép số TK</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);text-align:center">Dùng MoMo hoặc app khác: bấm Lưu ảnh QR rồi chọn ảnh trong mục quét QR của app đó</div>
+      </div>
+
       <!-- Thông tin ngân hàng -->
       <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px">
         <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;font-weight:600">Thông tin chuyển khoản</div>
@@ -7211,11 +7223,35 @@ async function startDeposit() {
   document.getElementById('dep-account-no').textContent   = BANK_ACCOUNT;
   document.getElementById('dep-account-name').textContent = BANK_NAME;
   document.getElementById('dep-transfer-content').textContent = content;
+  depQrUrl = qrUrl; depContentTxt = content;
+  // Liên kết sâu VietQR: điện thoại hiện danh sách app ngân hàng đã cài, app mở sẵn số TK, số tiền, nội dung
+  document.getElementById('dep-open-bank').href = 'https://dl.vietqr.io/pay?ba=' + encodeURIComponent(BANK_ACCOUNT + '@' + BANK_ID.toLowerCase())
+    + '&am=' + Math.round(amount) + '&tn=' + encodeURIComponent(content) + '&bn=' + encodeURIComponent(BANK_NAME);
 
   // Lắng nghe realtime + poll 500ms song song — xác nhận ngay khi admin duyệt
   clearInterval(depPollTimer);
   depPollTimer = setInterval(() => pollDepositConfirmed(txn.id, amount), 500);
   startDepositRealtime(txn.id, amount);
+}
+
+let depQrUrl = '', depContentTxt = '';
+function copyDepAccount() {
+  const done = () => toast('Đã chép số tài khoản', 'ok');
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(BANK_ACCOUNT).then(done, () => toast(BANK_ACCOUNT));
+  else toast(BANK_ACCOUNT);
+}
+async function downloadDepQr() {
+  if (!depQrUrl) return;
+  try {
+    const blob = await (await fetch(depQrUrl)).blob();
+    const file = new File([blob], 'qr-nap-quy.png', { type: blob.type || 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'QR nạp quỹ' }); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = 'qr-nap-quy.png';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Đã lưu ảnh QR', 'ok');
+  } catch (e) {
+    if (e?.name !== 'AbortError') window.open(depQrUrl, '_blank');
+  }
 }
 
 // Realtime channel riêng cho giao dịch đang chờ
