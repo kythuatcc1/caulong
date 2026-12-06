@@ -2904,6 +2904,15 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
 <!-- ══════════════════════════════
      BOTTOM SHEET: ĐÓNG QUỸ
 ══════════════════════════════ -->
+<div class="sheet-bg" id="bank-pick-bg" style="z-index:1200" onclick="closeBankPicker()">
+  <div class="sheet" onclick="event.stopPropagation()" style="max-height:80vh;overflow-y:auto">
+    <div class="sheet-handle"></div>
+    <div style="font-size:17px;font-weight:600;margin-bottom:4px">Chọn ngân hàng của bạn</div>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:14px">App sẽ mở với số tiền và nội dung chuyển khoản điền sẵn</div>
+    <div id="dep-bank-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+    <button type="button" class="btn-ghost" onclick="closeBankPicker()" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;cursor:pointer;text-align:center;justify-content:center">Đóng</button>
+  </div>
+</div>
 <div class="sheet-bg" id="deposit-sheet-bg" onclick="closeDepositSheet(event)">
   <div class="sheet" onclick="event.stopPropagation()" style="max-height:96vh;overflow-y:auto">
     <div class="sheet-handle"></div>
@@ -2949,7 +2958,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
         <button type="button" id="dep-open-bank" class="btn" onclick="toggleBankPicker()" style="display:flex;align-items:center;justify-content:center;gap:8px">
           <i class="ph ph-bank"></i> Mở app ngân hàng để chuyển
         </button>
-        <div id="dep-bank-grid" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+
         <div style="display:flex;gap:8px">
           <button type="button" class="btn-ghost" onclick="downloadDepQr()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-download-simple"></i> Lưu ảnh QR</button>
           <button type="button" class="btn-ghost" onclick="copyDepAccount()" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-copy"></i> Chép số TK</button>
@@ -7226,7 +7235,7 @@ async function startDeposit() {
   document.getElementById('dep-transfer-content').textContent = content;
   depQrUrl = qrUrl; depContentTxt = content;
   depAmountNum = Math.round(amount);
-  document.getElementById('dep-bank-grid').style.display = 'none';
+  closeBankPicker();
 
   // Lắng nghe realtime + poll 500ms song song — xác nhận ngay khi admin duyệt
   clearInterval(depPollTimer);
@@ -7248,20 +7257,19 @@ function depBankLink(app) {
 }
 function toggleBankPicker() {
   const g = document.getElementById('dep-bank-grid');
-  if (g.style.display === 'none') {
-    const last = localStorage.getItem('cvDepBank');
-    const list = DEP_BANK_APPS.slice().sort((x, y) => (y[0] === last) - (x[0] === last));
-    g.innerHTML = list.map(([code, name]) =>
-      `<button type="button" class="btn-ghost" onclick="openBankApp('${code}')" style="padding:12px 4px;border-radius:12px;font-size:14px;cursor:pointer;text-align:center;justify-content:center">${esc(name)}</button>`).join('');
-    g.style.display = 'grid';
-    g.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  } else g.style.display = 'none';
+  const last = localStorage.getItem('cvDepBank');
+  const list = DEP_BANK_APPS.slice().sort((x, y) => (y[0] === last) - (x[0] === last));
+  g.innerHTML = list.map(([code, name]) =>
+    `<button type="button" class="btn-ghost" onclick="openBankApp('${code}')" style="padding:12px 4px;border-radius:12px;font-size:14px;cursor:pointer;text-align:center;justify-content:center">${esc(name)}</button>`).join('');
+  document.getElementById('bank-pick-bg').classList.add('show');
 }
+function closeBankPicker() { document.getElementById('bank-pick-bg').classList.remove('show'); }
 function openBankApp(app) {
   try { localStorage.setItem('cvDepBank', app); } catch (e) {}
   // Chép sẵn nội dung CK phòng khi app ngân hàng không điền sẵn
   try { navigator.clipboard?.writeText(depContentTxt); } catch (e) {}
   toast('Đã chép nội dung CK. Đang mở app ngân hàng…');
+  closeBankPicker();
   window.location.href = depBankLink(app);
 }
 function copyDepAccount() {
