@@ -2904,15 +2904,6 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
 <!-- ══════════════════════════════
      BOTTOM SHEET: ĐÓNG QUỸ
 ══════════════════════════════ -->
-<div class="sheet-bg" id="bank-pick-bg" style="z-index:1200" onclick="closeBankPicker()">
-  <div class="sheet" onclick="event.stopPropagation()" style="max-height:80vh;overflow-y:auto">
-    <div class="sheet-handle"></div>
-    <div style="font-size:17px;font-weight:600;margin-bottom:4px">Chọn ngân hàng của bạn</div>
-    <div style="font-size:14px;color:var(--muted);margin-bottom:14px">App chỉ được mở ra. Hãy lưu ảnh QR trước, rồi quét ảnh đó trong app</div>
-    <div id="dep-bank-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
-    <button type="button" class="btn-ghost" onclick="closeBankPicker()" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;cursor:pointer;text-align:center;justify-content:center">Đóng</button>
-  </div>
-</div>
 <div class="sheet-bg" id="deposit-sheet-bg" onclick="closeDepositSheet(event)">
   <div class="sheet" onclick="event.stopPropagation()" style="max-height:96vh;overflow-y:auto">
     <div class="sheet-handle"></div>
@@ -2951,18 +2942,6 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
       <!-- QR Code -->
       <div style="background:#fff;border-radius:16px;padding:12px;margin-bottom:14px;text-align:center">
         <img id="dep-qr-img" src="" alt="QR Code" style="width:100%;max-width:260px;height:auto;border-radius:8px;display:block;margin:0 auto">
-      </div>
-
-      <!-- Nút thao tác nhanh trên điện thoại -->
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <button type="button" class="btn" onclick="downloadDepQr()" style="display:flex;align-items:center;justify-content:center;gap:8px">
-          <i class="ph ph-download-simple"></i> 1. Lưu ảnh QR về máy
-        </button>
-        <button type="button" id="dep-open-bank" class="btn-ghost" onclick="toggleBankPicker()" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:12px;cursor:pointer">
-          <i class="ph ph-bank"></i> 2. Mở app ngân hàng
-        </button>
-        <div style="font-size:14px;color:var(--muted);text-align:center;line-height:1.5">3. Trong app chọn <b>Quét QR</b>, bấm biểu tượng ảnh và chọn ảnh vừa lưu. Số tiền và nội dung sẽ tự điền, chỉ cần xác nhận.<br>MoMo và các app khác làm tương tự.</div>
-        <button type="button" class="btn-ghost" onclick="copyDepAccount()" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:12px;cursor:pointer"><i class="ph ph-copy"></i> Hoặc chép số tài khoản để nhập tay</button>
       </div>
 
       <!-- Thông tin ngân hàng -->
@@ -7232,62 +7211,11 @@ async function startDeposit() {
   document.getElementById('dep-account-no').textContent   = BANK_ACCOUNT;
   document.getElementById('dep-account-name').textContent = BANK_NAME;
   document.getElementById('dep-transfer-content').textContent = content;
-  depQrUrl = qrUrl; depContentTxt = content;
-  depAmountNum = Math.round(amount);
-  closeBankPicker();
 
   // Lắng nghe realtime + poll 500ms song song — xác nhận ngay khi admin duyệt
   clearInterval(depPollTimer);
   depPollTimer = setInterval(() => pollDepositConfirmed(txn.id, amount), 500);
   startDepositRealtime(txn.id, amount);
-}
-
-let depQrUrl = '', depContentTxt = '';
-let depAmountNum = 0;
-// Mã app theo VietQR (dl.vietqr.io/pay?app=...). Đã thử mở được với các mã này.
-const DEP_BANK_APPS = [
-  ['vcb','Vietcombank'],['icb','VietinBank'],['bidv','BIDV'],['mb','MB Bank'],['tcb','Techcombank'],['acb','ACB'],
-  ['vpb','VPBank'],['tpb','TPBank'],['vba','Agribank'],['ocb','OCB'],['shb','SHB'],['hdb','HDBank'],
-  ['lpb','LPBank'],['eib','Eximbank'],['scb','SCB']
-];
-function depBankLink(app) {
-  return 'https://dl.vietqr.io/pay?app=' + app + '&ba=' + encodeURIComponent(BANK_ACCOUNT + '@' + BANK_ID.toLowerCase())
-    + '&am=' + depAmountNum + '&tn=' + encodeURIComponent(depContentTxt) + '&bn=' + encodeURIComponent(BANK_NAME);
-}
-function toggleBankPicker() {
-  const g = document.getElementById('dep-bank-grid');
-  const last = localStorage.getItem('cvDepBank');
-  const list = DEP_BANK_APPS.slice().sort((x, y) => (y[0] === last) - (x[0] === last));
-  g.innerHTML = list.map(([code, name]) =>
-    `<button type="button" class="btn-ghost" onclick="openBankApp('${code}')" style="padding:12px 4px;border-radius:12px;font-size:14px;cursor:pointer;text-align:center;justify-content:center">${esc(name)}</button>`).join('');
-  document.getElementById('bank-pick-bg').classList.add('show');
-}
-function closeBankPicker() { document.getElementById('bank-pick-bg').classList.remove('show'); }
-function openBankApp(app) {
-  try { localStorage.setItem('cvDepBank', app); } catch (e) {}
-  // Chép sẵn nội dung CK phòng khi app ngân hàng không điền sẵn
-  try { navigator.clipboard?.writeText(depContentTxt); } catch (e) {}
-  toast('Đang mở app ngân hàng. Chọn Quét QR rồi chọn ảnh QR đã lưu');
-  closeBankPicker();
-  window.location.href = depBankLink(app);
-}
-function copyDepAccount() {
-  const done = () => toast('Đã chép số tài khoản', 'ok');
-  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(BANK_ACCOUNT).then(done, () => toast(BANK_ACCOUNT));
-  else toast(BANK_ACCOUNT);
-}
-async function downloadDepQr() {
-  if (!depQrUrl) return;
-  try {
-    const blob = await (await fetch(depQrUrl)).blob();
-    const file = new File([blob], 'qr-nap-quy.png', { type: blob.type || 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'QR nạp quỹ' }); return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = 'qr-nap-quy.png';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    toast('Đã lưu ảnh QR', 'ok');
-  } catch (e) {
-    if (e?.name !== 'AbortError') window.open(depQrUrl, '_blank');
-  }
 }
 
 // Realtime channel riêng cho giao dịch đang chờ
