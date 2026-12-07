@@ -2173,15 +2173,6 @@ body::before {
       <button class="snav-item" onclick="openDiscountSettings();closeMobileSidebar()">
         <i class="ph-bold ph-sliders snav-icon"></i> Cài đặt ưu đãi
       </button>
-      <button onclick="triggerBgPicker();closeMobileSidebar()" class="snav-item" id="mob-bgpicker">
-        <i class="ph-bold ph-image snav-icon"></i> Đổi hình nền
-      </button>
-      <button onclick="openBgAdjust();closeMobileSidebar()" class="snav-item">
-        <i class="ph-bold ph-crop snav-icon"></i> Chỉnh vị trí hình nền
-      </button>
-      <button onclick="removeBgImage();closeMobileSidebar()" class="snav-item danger-soft">
-        <i class="ph-bold ph-trash snav-icon"></i> Xoá hình nền
-      </button>
     </div>
     <div style="padding:12px 24px 6px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">Tài khoản</div>
     <button onclick="doExit()" class="snav-item" style="color:var(--muted)">
@@ -2259,24 +2250,6 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
   </div>
 
   <div id="sidebar-user">
-    <!-- Accordion: Nâng cao (chỉ admin) -->
-    <div id="snav-bg-admin" style="display:none">
-      <div class="snav-accordion-header" onclick="toggleSnavAccordion()" id="snav-accordion-hdr">
-        <span><i class="ph-bold ph-sliders" style="margin-right:6px"></i>Nâng cao</span>
-        <span class="snav-accordion-arrow" id="snav-accordion-arrow">▾</span>
-      </div>
-      <div class="snav-accordion-body" id="snav-accordion-body">
-        <button onclick="triggerBgPicker()" class="snav-item" id="snav-bgpicker">
-          <i class="ph-bold ph-image snav-icon"></i> Đổi hình nền
-        </button>
-        <button onclick="setSnavActive('bgadjust');openBgAdjust()" class="snav-item" id="snav-bgadjust">
-          <i class="ph-bold ph-magnifying-glass snav-icon"></i> Chỉnh vị trí
-        </button>
-        <button onclick="removeBgImage()" class="snav-item" id="snav-bgremove" style="font-size:12px">
-          <i class="ph-bold ph-trash snav-icon"></i> Xoá hình nền
-        </button>
-      </div>
-    </div>
     <button onclick="doExit()" class="snav-item" style="color:var(--muted)">
       <i class="ph-bold ph-sign-out snav-icon"></i> Đổi SĐT
     </button>
@@ -2378,7 +2351,6 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
       <div class="logo" style="font-size:22px;padding-bottom:2px">Cầu <span>Lông</span> <span class="kth-mark"><b>ETD</b></span></div>
       <div style="color:var(--text3);font-size:11px;margin-top:1px">Xin chào, <span id="home-name" style="color:var(--accent);font-weight:700"></span></div>
     </div>
-    <button id="home-bg-btn" onclick="triggerBgPicker()" class="btn-ghost secondary-header-action" style="display:none;padding:7px 10px;font-size:18px;margin-right:4px" title="Đổi hình nền"><i class="ph-bold ph-image"></i></button>
     <button class="btn-ghost secondary-header-action" onclick="doExit()" style="padding:7px 12px;font-size:12px;margin-left:4px">Đổi SĐT</button>
     <button class="hamburger-btn" onclick="openMobileSidebar()" style="margin-left:8px" title="Menu">
       <i class="ph-bold ph-list"></i>
@@ -3394,7 +3366,6 @@ function initDesktopLayout() {
   if (me) {
     document.getElementById('sidebar-username').textContent = me.name;
     document.getElementById('snav-admin-group').style.display = me.is_admin ? '' : 'none';
-    document.getElementById('snav-bg-admin').style.display = me.is_admin ? '' : 'none';
     const _homeBgBtn = document.getElementById('home-bg-btn');
     if (_homeBgBtn) _homeBgBtn.style.display = me.is_admin ? '' : 'none';
     const _gnavAdmin = document.getElementById('gnav-admin');
@@ -8093,9 +8064,7 @@ function openMobileSidebar() {
   if (t) { t.textContent = tot; t.style.color = document.getElementById('home-total-fund')?.style?.color || '#bf9eff'; }
   // Show admin group if admin
   const adminG = document.getElementById('mob-admin-group');
-  const bgP    = document.getElementById('mob-bgpicker');
   if (adminG) adminG.style.display = me?.is_admin ? '' : 'none';
-  if (bgP)    bgP.style.display    = me?.is_admin ? '' : 'none';
 }
 function closeMobileSidebar() {
   document.getElementById('mobile-sidebar-overlay').classList.remove('show');
