@@ -7102,7 +7102,9 @@ function openDepositSheet() {
 
 function closeDepositSheet(e) {
   if (!e || !e.target || e.target === document.getElementById('deposit-sheet-bg')) {
-    // Bấm ra ngoài → huỷ giao dịch pending nếu đang ở bước 2
+    // Bước 2 (đang có QR/giao dịch chờ): bấm ra ngoài KHÔNG đóng — chỉ nút Huỷ mới đóng
+    const step2 = document.getElementById('dep-step-2');
+    if (depTxnId && step2 && step2.style.display !== 'none') return;
     cancelDepositIfPending();
   }
 }
