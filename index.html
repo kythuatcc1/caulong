@@ -12,8 +12,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="Cầu Lông">
 <meta name="application-name" content="Cầu Lông ETD">
-<meta name="theme-color" content="#06120f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#06120f">
+<meta name="theme-color" content="#101513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#101513">
 <meta name="msapplication-TileColor" content="#0d0f14">
 <meta name="msapplication-navbutton-color" content="#0d0f14">
 <meta name="description" content="App bình chọn & chia tiền đánh cầu lông">
@@ -32,11 +32,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -2119,6 +2119,109 @@ body::before {
   color: #ffffff;
 }
 
+
+/* ═════════════════════════════════════════════════
+   THEME V3 — nền tối, nhiều màu theo nghĩa (đè lên mọi lớp trên)
+   Xanh sân = chính/đã trả · San hô = chưa trả/cảnh báo · Xanh trời = thông tin · Vàng bơ = tiến độ/kho
+   ═════════════════════════════════════════════════ */
+:root{
+  --accent:#7FD6A8 !important; --accent2:#86C0F5 !important; --accent3:#F6CB6B !important;
+  --cc1:#1F6F52 !important; --cc1-hover:#278263 !important; --cc1-light:#7FD6A8 !important;
+  --green:#7FD6A8 !important; --red:#FF9680 !important; --yellow:#F6CB6B !important; --purple:#79DCD2 !important;
+  --text:#EEF2EC !important; --text2:#A9B3AC !important; --text3:#8C9790 !important; --muted:#8C9790 !important;
+  --bg:#101513 !important; --bg2:#192019 !important; --bg3:#202823 !important;
+  --border:rgba(255,255,255,.09) !important; --glass-border:rgba(255,255,255,.09) !important; --glass-border-hi:rgba(255,255,255,.16) !important;
+  --font-sans:'Be Vietnam Pro',-apple-system,sans-serif !important;
+  --font-num:'IBM Plex Mono',ui-monospace,monospace !important;
+  --t-surface:#192019; --t-surface2:#202823; --t-line:rgba(255,255,255,.09);
+  --t-g:#1F6F52; --t-gt:rgba(93,200,150,.18); --t-ct:rgba(240,110,84,.20); --t-st:rgba(70,150,225,.22); --t-bt:rgba(242,183,61,.19); --t-tl:rgba(70,195,185,.20);
+}
+html,body{background:#101513 !important;background-image:none !important;color:var(--text) !important;font-family:var(--font-sans) !important}
+#bg-layer{display:none !important}
+body::before,body::after{display:none !important}
+.pay-amt,.fund-bal,.sc-count,.dash-stat-val,.chip-val,.code-big,#dep-qr-amount,#lf-amount,.holo-ring-num{font-family:var(--font-num) !important;font-weight:500 !important}
+
+/* Thanh trên */
+.hdr{background:#101513 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:1px solid var(--t-line) !important;box-shadow:none !important}
+.hdr-title{font-weight:500 !important;letter-spacing:0 !important}
+.logo{font-weight:500 !important}
+.logo span:first-of-type{color:var(--accent) !important;text-shadow:none !important}
+.hamburger-btn{background:var(--t-surface) !important;border:1px solid var(--t-line) !important;border-radius:12px !important;box-shadow:none !important}
+
+/* Nút */
+.btn,.btn-ghost,.btn-sm,.sc-use-btn{border-radius:14px !important;box-shadow:none !important;text-shadow:none !important}
+.btn{background:var(--t-g) !important;color:#fff !important;border:0 !important;font-weight:500 !important}
+.btn:hover{background:var(--cc1-hover) !important}
+.btn-ghost{background:var(--t-surface) !important;color:var(--text) !important;border:1px solid rgba(255,255,255,.16) !important;font-weight:500 !important}
+.btn-sm,.sc-use-btn{background:var(--t-gt) !important;color:var(--accent) !important;border:0 !important;font-weight:500 !important}
+
+/* Ô nhập */
+.fi{background:var(--t-surface) !important;border:1px solid rgba(255,255,255,.14) !important;border-radius:12px !important;color:var(--text) !important}
+.fi:focus{border-color:var(--accent) !important;box-shadow:0 0 0 4px rgba(127,214,168,.18) !important}
+.fl{text-transform:none !important;letter-spacing:0 !important;color:var(--text2) !important;font-weight:500 !important}
+
+/* Thẻ */
+.dashboard-glass,.hero-card,.card,.quick-card,.fund-collapse,.holo-slate-card,.admin-member-card,.empty-glass-card,.mi{
+  background:var(--t-surface) !important;border:1px solid var(--t-line) !important;border-radius:16px !important;
+  box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.holo-slate-card.holo-joined{border-left:3px solid var(--accent) !important}
+.holo-corner-tl,.holo-corner-br{display:none !important}
+.dashboard-glass::before{content:none !important}
+.fund-hero,.sc-hero,.pay-hero{background:var(--t-g) !important;border:0 !important;border-radius:16px !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;color:#fff !important}
+.fund-bal,.pay-amt{color:#fff !important}
+.dash-stat{border-radius:14px !important;border:0 !important}
+.dash-stat:nth-child(1){background:var(--t-st) !important}
+.dash-stat:nth-child(2){background:var(--t-bt) !important}
+.dash-stat:nth-child(3){background:var(--t-gt) !important}
+.dash-stat-lbl{color:var(--text2) !important}
+
+/* Tab */
+.tabs{background:var(--t-surface) !important;border:1px solid var(--t-line) !important;border-radius:14px !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.tab{border-radius:10px !important;color:var(--text2) !important;font-weight:500 !important}
+.tab.active{background:var(--t-g) !important;color:#fff !important;box-shadow:none !important}
+
+/* Thanh dưới */
+.bnav{left:0 !important;transform:none !important;bottom:0 !important;width:100% !important;max-width:none !important;border-radius:0 !important;
+  background:#0D110F !important;border:0 !important;border-top:1px solid var(--t-line) !important;box-shadow:none !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:8px 16px calc(8px + env(safe-area-inset-bottom)) !important}
+.ni{border-radius:14px !important;color:var(--text3) !important;font-weight:500 !important}
+.ni.active{background:var(--t-gt) !important;color:var(--accent) !important}
+
+/* Nhãn trạng thái */
+.badge{text-transform:none !important;letter-spacing:0 !important;font-size:12px !important;font-weight:500 !important;padding:4px 10px !important;border-radius:12px !important;backdrop-filter:none !important;border:0 !important}
+.bv{background:var(--t-gt) !important;color:var(--accent) !important}
+.bc{background:rgba(255,255,255,.08) !important;color:var(--text2) !important}
+.bp{background:var(--t-gt) !important;color:var(--accent) !important}
+.bu{background:var(--t-ct) !important;color:var(--red) !important}
+.holo-status-pill{border-radius:12px !important;box-shadow:none !important;text-transform:none !important;letter-spacing:0 !important}
+.holo-st-open{background:var(--t-gt) !important;color:var(--accent) !important;border:0 !important}
+.holo-st-voted{background:var(--t-st) !important;color:var(--accent2) !important;border:0 !important}
+.holo-st-cancel{background:var(--t-ct) !important;color:var(--red) !important;border:0 !important}
+.holo-pulse-dot{animation:none !important;box-shadow:none !important}
+
+/* Avatar nhiều màu */
+.av{background:var(--avc,var(--t-surface2)) !important;border:0 !important;color:var(--text) !important;box-shadow:none !important;font-weight:500 !important}
+
+/* Khung nổi, lớp phủ */
+.sheet,.mobile-sidebar-panel{background:var(--t-surface) !important;border:1px solid var(--t-line) !important;box-shadow:none !important}
+#desktop-sidebar{background:#0D110F !important;border-color:var(--t-line) !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.snav-item.active{background:var(--t-gt) !important;color:var(--accent) !important}
+.overlay,.sheet-bg,.mobile-sidebar-overlay.show{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(0,0,0,.62) !important}
+
+/* Màu cũ hard-code trong inline style: neon lục và tím → màu mới */
+[style*="color:#c8ff47"],[style*="color:#b9ff3d"],[style*="color: #c8ff47"]{color:var(--accent) !important;text-shadow:none !important}
+[style*="color:#bf5af2"],[style*="color:#bf9eff"],[style*="color:#a78bfa"]{color:var(--purple) !important;text-shadow:none !important}
+*{text-shadow:none !important}
+
+/* Màn đăng nhập */
+.auth-court{height:260px;overflow:hidden}
+.auth-court svg{display:block;width:100%;height:100%}
+#pg-auth .auth-wrap{min-height:0;justify-content:flex-start;padding-top:28px}
+#pg-auth .logo{font-size:32px !important;font-weight:500 !important;text-transform:none !important}
+.kth-mark{background:var(--t-gt) !important;border:0 !important;box-shadow:none !important}
+.kth-mark b{background:transparent !important;color:var(--accent) !important;font-weight:500 !important}
+#quick-login-card{background:var(--t-surface) !important;border:1px solid var(--t-line) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-radius:16px !important}
+#quick-login-card button[onclick="quickLogin()"]{background:var(--t-g) !important;color:#fff !important;font-weight:500 !important;border-radius:14px !important}
 </style>
 </head>
 <body>
@@ -2271,6 +2374,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
      TRANG: ĐĂNG NHẬP
 ══════════════════════════════ -->
 <div class="page" id="pg-auth">
+  <div class="auth-court" aria-hidden="true"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice"><rect width="390" height="300" fill="#2E7D5B"/><rect width="390" height="12" fill="#F2B73D"/><g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"><rect x="45" y="30" width="300" height="420"/><path d="M68 30V450M322 30V450M45 67H345M45 413H345M45 118H345M45 312H345M195 30V118M195 312V450"/><path d="M30 215H360" stroke-width="3"/></g><g transform="translate(262 140) rotate(28)"><path d="M-22 -4 L-9 -64 H9 L22 -4Z" fill="#fff" stroke="#E7DFCB" stroke-width="1.5"/><path d="M-11 -4 L-4 -64M0 -4V-64M11 -4 L4 -64" stroke="#E7DFCB" stroke-width="1.5"/><circle cx="0" cy="4" r="16" fill="#E8644A"/><circle cx="-5" cy="-1" r="4" fill="#F59A85"/></g></svg></div>
   <div class="auth-wrap">
     <div class="logo" style="margin-bottom:6px">Cầu <span>Lông</span> <span class="kth-mark"><b>ETD</b></span></div>
     <p style="color:var(--muted);font-size:14px;margin-bottom:32px;line-height:1.6">
@@ -3388,7 +3492,7 @@ function fmtD(iso) {
   return new Date(iso).toLocaleString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
 function initials(name) { return (name||'?').split(' ').map(w=>w[0]).slice(-2).join('').toUpperCase(); }
-const AVC = ['rgba(31,157,92,.2)','rgba(71,212,255,.2)','rgba(255,107,71,.2)','rgba(167,139,250,.2)','rgba(251,146,60,.2)','rgba(52,211,153,.2)'];
+const AVC = ['rgba(93,200,150,.30)','rgba(70,150,225,.32)','rgba(240,110,84,.30)','rgba(242,183,61,.28)','rgba(70,195,185,.30)'];
 function ac(str) { let h=0; for(let c of (str||'')) h=(h*31+c.charCodeAt(0))&0xffff; return AVC[h%AVC.length]; }
 function fmtPhoneInput(el) {
   // Chỉ giữ số
@@ -4134,7 +4238,7 @@ function renderSession() {
 
     return `
       <div class="mrow ${joined ? 'has-voted-border' : ''}">
-        <div class="av" style="background:${ac(uid)}">${esc(initials(name))}</div>
+        <div class="av" style="--avc:${ac(uid)}">${esc(initials(name))}</div>
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <span style="font-size:14px;font-weight:600">${esc(name)}</span>
@@ -4182,7 +4286,7 @@ function renderSession() {
 
   const memberRows2 = confirmed.map(m => `
         <div class="wrow done">
-          <div class="av" style="background:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${esc(initials(m.profiles?.name||'?'))}</div>
+          <div class="av" style="--avc:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${esc(initials(m.profiles?.name||'?'))}</div>
           <div style="flex:1">
             <div style="font-size:14px;font-weight:600">
               ${esc(m.profiles?.name||'?')}
@@ -4213,7 +4317,7 @@ function renderSession() {
   document.getElementById('not-voted-section').style.display = pending.length ? '' : 'none';
   document.getElementById('not-voted-list').innerHTML = pending.map(m => `
     <div class="wrow pending">
-      <div class="av" style="background:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${esc(initials(m.profiles?.name||'?'))}</div>
+      <div class="av" style="--avc:${ac(m.user_id)};width:38px;height:38px;font-size:13px">${esc(initials(m.profiles?.name||'?'))}</div>
       <div style="flex:1">
         <div style="font-size:14px;font-weight:600">${esc(m.profiles?.name||'?')}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px">Chưa xác nhận</div>
@@ -4444,7 +4548,7 @@ function renderAddMemberList(q) {
     return `
     <div style="display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border);
       ${picked ? 'background:rgba(31,157,92,.04);border-radius:10px;' : ''}">
-      <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.name))}</div>
+      <div class="av" style="--avc:${ac(p.id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.name))}</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:600">${esc(p.name)}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:2px">${p.phone||''}</div>
@@ -4760,7 +4864,7 @@ function renderExpSummary(expenses, members, session) {
     const extra = totals['m_'+m.user_id] || 0;
     const total = courtShare + extra;
     return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
-      <div class="av" style="background:${ac(m.user_id)};width:32px;height:32px;font-size:11px">${esc(initials(m.profiles?.name||'?'))}</div>
+      <div class="av" style="--avc:${ac(m.user_id)};width:32px;height:32px;font-size:11px">${esc(initials(m.profiles?.name||'?'))}</div>
       <div style="flex:1;font-size:13px;font-weight:600">${esc(m.profiles?.name||'?')}</div>
       <div style="text-align:right">
         <div style="font-size:14px;font-weight:700;color:var(--accent2)">${fmt(Math.round(total))}</div>
@@ -4857,7 +4961,7 @@ function renderMemberPicker() {
     } else {
       const val = expPersonal[uid] || '';
       return `<div class="mpick-row" style="cursor:default">
-        <div class="av" style="background:${ac(uid)};width:32px;height:32px;font-size:11px;flex-shrink:0">${esc(initials(name))}</div>
+        <div class="av" style="--avc:${ac(uid)};width:32px;height:32px;font-size:11px;flex-shrink:0">${esc(initials(name))}</div>
         <div style="flex:1;font-size:14px;font-weight:600">${esc(name)}</div>
         <input class="amount-mini" type="number" placeholder="0" value="${val}"
           oninput="expPersonal['${uid}']=parseFloat(this.value)||0" onclick="event.stopPropagation()">
@@ -5531,7 +5635,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
     return `
       <div class="card" style="cursor:default;${pendingConfirm ? 'border-color:rgba(251,191,36,.25)' : ''}">
         <div style="display:flex;align-items:flex-start;gap:10px">
-          <div class="av" style="background:${ac(p.user_id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.profiles?.name||'?'))}</div>
+          <div class="av" style="--avc:${ac(p.user_id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.profiles?.name||'?'))}</div>
           <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
               <span style="font-weight:600;font-size:14px">${esc(p.profiles?.name||'?')}</span>
@@ -5739,7 +5843,7 @@ function openAssignGuestSheet(gpid, gname, amount) {
             border:1px solid var(--border);cursor:pointer;text-align:left;transition:all .15s"
             class="goong-ac-item"
             >
-            <div class="av" style="background:${ac(uid)};width:36px;height:36px;font-size:12px;flex-shrink:0">${esc(initials(name))}</div>
+            <div class="av" style="--avc:${ac(uid)};width:36px;height:36px;font-size:12px;flex-shrink:0">${esc(initials(name))}</div>
             <span style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:600;color:var(--text)">${esc(name)}</span>
           </button>`;
       }).join('');
@@ -6851,7 +6955,7 @@ function renderUseSCMemberList() {
         <input type="checkbox" class="sc-payer-cb" data-uid="${m.user_id}" checked
           style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0"
           onchange="updateUseSCSummary()">
-        <div class="av" style="background:${ac(m.user_id)};width:30px;height:30px;font-size:11px;flex-shrink:0">${initl}</div>
+        <div class="av" style="--avc:${ac(m.user_id)};width:30px;height:30px;font-size:11px;flex-shrink:0">${initl}</div>
         <span style="font-size:13px">${esc(name)}</span>
       </label>`;
   });
@@ -7309,7 +7413,7 @@ function renderAdminPending(txns) {
     return `
       <div class="admin-member-card" style="border-color:rgba(251,191,36,.2)">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-          <div class="av" style="background:${ac(t.user_id)};width:36px;height:36px;font-size:12px">${esc(initials(t.profiles?.name||'?'))}</div>
+          <div class="av" style="--avc:${ac(t.user_id)};width:36px;height:36px;font-size:12px">${esc(initials(t.profiles?.name||'?'))}</div>
           <div style="flex:1">
             <div style="font-size:14px;font-weight:700">${esc(t.profiles?.name||'?')}</div>
             <div style="font-size:12px;color:var(--muted)">${new Date(t.created_at).toLocaleString('vi-VN')}</div>
@@ -7364,7 +7468,7 @@ function renderAdminMembers(profiles) {
     return `
       <div class="admin-member-card" style="cursor:pointer" onclick="toggleAdminMemberTxn('${p.id}','${escJs(p.name)}')">
         <div style="display:flex;align-items:center;gap:10px">
-          <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px">${esc(initials(p.name))}</div>
+          <div class="av" style="--avc:${ac(p.id)};width:38px;height:38px;font-size:13px">${esc(initials(p.name))}</div>
           <div style="flex:1">
             <div style="font-size:14px;font-weight:700">${esc(p.name)}</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px">${bal < 0 ? '⚠️ Âm quỹ' : bal === 0 ? 'Quỹ trống' : '✓ Còn quỹ'}</div>
