@@ -6322,7 +6322,8 @@ async function loadShuttlecockInventory() {
 
   batches.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  scState = { remaining, pricePerBird, batches,
+  const stockValue = inStockItems.reduce((s, i) => s + (i.price || 0), 0);
+  scState = { remaining, pricePerBird, stockValue, batches,
     totalBought: allItems.filter(i => i.action_type === 'buy').length,
     totalUsed: allItems.filter(i => i.status === 'used').length,
     totalAdj: 0, totalCost,
@@ -6394,8 +6395,8 @@ function renderShuttlecockCard() {
 }
 
 function updateScFundDisplay() {
-  const { remaining, pricePerBird, totalCost } = scState;
-  const unallocatedCost = Math.round(remaining * pricePerBird);
+  const { remaining, pricePerBird, totalCost, stockValue } = scState;
+  const unallocatedCost = Math.round(stockValue != null ? stockValue : remaining * pricePerBird);
   const hasUnalloc = remaining > 0 && unallocatedCost > 0;
   const valText = hasUnalloc ? `${remaining} trái · ${fmt(unallocatedCost)}` : '';
 
@@ -6791,8 +6792,9 @@ async function confirmBuyTube() {
   if (error) { load(false); toast(error.message, 'err'); return; }
 
   // 3) Insert từng trái vào shuttlecock_items (giá chia đều)
+  // Trái cuối nhận phần dư làm tròn để tổng giá các trái = đúng số tiền đã chi
   const rows = Array.from({ length: birds }, (_, i) => ({
-    transaction_id: buyTxId, price: pricePerBird,
+    transaction_id: buyTxId, price: i === birds - 1 ? total - pricePerBird * (birds - 1) : pricePerBird,
     action_type: 'buy', status: 'in_stock',
     adjusted_by_name: me.name || '', item_index: i + 1,
     tubes: tubeQty,
