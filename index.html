@@ -2119,6 +2119,10 @@ body::before {
   color: #ffffff;
 }
 
+/* Hiệu năng: di động bỏ backdrop-filter (rất nặng GPU) */
+@media (max-width: 820px) {
+  *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
 </style>
 </head>
 <body>
@@ -3487,8 +3491,13 @@ function isActive(pageId) {
 // Poll chỉ fetch 1 row cá nhân — nhẹ; quỹ tổng cache 10s
 let _lastTotalFetch = 0;
 
+let _refreshingFund = false;
 async function refreshAllFund() {
-  if (!me?.id || !db) return;
+  if (!me?.id || !db || _refreshingFund) return;
+  _refreshingFund = true;
+  try { await _refreshAllFundInner(); } finally { _refreshingFund = false; }
+}
+async function _refreshAllFundInner() {
 
   // Chỉ fetch 1 row — rất nhẹ
   const { data: p } = await db.from('profiles')
@@ -3506,7 +3515,7 @@ async function refreshAllFund() {
 
   // Quỹ tổng: fetch tối đa mỗi 10 giây
   const now = Date.now();
-  if (now - _lastTotalFetch > 9000) { // quỹ tổng: giữ ~10 giây/lần
+  if (now - _lastTotalFetch > 29000) { // quỹ tổng: ~30 giây/lần (đã có realtime)
     _lastTotalFetch = now;
     const { data: allProfs } = await db.from('profiles').select('fund_balance');
     if (allProfs) {
@@ -3535,6 +3544,13 @@ async function refreshTotalNow() {
   await refreshAllFund();
 }
 
+// Gộp nhiều sự kiện realtime dồn dập (2 kênh cùng bắn 1 giao dịch) thành 1 lần tải
+const _dbT = {};
+function debounceCall(key, fn, ms) { clearTimeout(_dbT[key]); _dbT[key] = setTimeout(fn, ms); }
+function debouncedRefreshTotal() {
+  return new Promise(res => debounceCall('total', async () => { await refreshTotalNow(); res(); }, 400));
+}
+
 // Alias tương thích
 async function refreshBalance() { await refreshAllFund(); }
 
@@ -3544,7 +3560,7 @@ function startBalancePoll() { /* gộp vào fundPollTimer */ }
 function startFundPoll() {
   if (fundPollTimer) clearInterval(fundPollTimer);
   // Số dư cá nhân: dò mỗi 5 giây (đã có realtime), bỏ qua khi tab đang ẩn
-  fundPollTimer = setInterval(() => { if (!document.hidden) refreshAllFund(); }, 5000);
+  fundPollTimer = setInterval(() => { if (!document.hidden) refreshAllFund(); }, 15000);
   if (!window._fundVisBound) {
     window._fundVisBound = true;
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAllFund(); });
@@ -3556,7 +3572,7 @@ function startAllRealtime() {
   if (homeCh) db.removeChannel(homeCh);
   homeCh = db.channel('rt-home')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions' }, (pl) => {
-      if (isActive('pg-home')) loadHome();
+      if (isActive('pg-home')) debounceCall('home', loadHome, 400);
       // 🔔 Thông báo trận mới được tạo
       if (pl?.eventType === 'INSERT' && pl?.new) {
       }
@@ -3567,7 +3583,7 @@ function startAllRealtime() {
   if (fundCh) db.removeChannel(fundCh);
   fundCh = db.channel('rt-fund')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'fund_transactions' }, async (pl) => {
-      await refreshTotalNow();
+      await debouncedRefreshTotal();
       // Nếu là giao dịch cầu → refresh kho
       if (pl?.new?.type === 'shuttlecock_buy' || pl?.new?.type === 'shuttlecock_use') {
         await loadShuttlecockInventory();
@@ -3584,14 +3600,14 @@ function startAllRealtime() {
   if (adminCh) db.removeChannel(adminCh);
   adminCh = db.channel('rt-admin')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'fund_transactions' }, async (pl) => {
-      await refreshTotalNow();
+      await debouncedRefreshTotal();
       if (isActive('pg-admin')) loadAdminPage();
       // 🔔 Thông báo biến động tiền (backup nếu fundCh miss)
       if (pl?.eventType === 'INSERT' && pl?.new) {
       }
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, async () => {
-      await refreshTotalNow();
+      await debouncedRefreshTotal();
       if (isActive('pg-admin')) loadAdminPage();
     })
     .subscribe();
@@ -3655,11 +3671,13 @@ async function loadHome() {
 
   if (homeTab === 'open') {
     // Lấy: (1) tất cả buổi đang voting + (2) buổi đã khóa mà mình đã vote
-    const [{ data: votingSessions }, { data: myVotedIds }] = await Promise.all([
+    const [{ data: votingSessions }, { data: myVotedIds }, { data: lv }] = await Promise.all([
       db.from('sessions').select('*, profiles!host_id(name)')
         .eq('status','voting').order('created_at',{ascending:false}),
       db.from('votes').select('session_id')
-        .eq('voter_id', me.id).eq('target_id', me.id)
+        .eq('voter_id', me.id).eq('target_id', me.id),
+      db.from('sessions').select('*, profiles!host_id(name)')
+        .eq('status', 'vote_closed').order('created_at',{ascending:false})
     ]);
 
     // Session IDs mà mình đã vote
@@ -3667,10 +3685,6 @@ async function loadHome() {
 
     // Tất cả thành viên đều thấy buổi vote_closed (chờ chia tiền)
     // Chỉ buổi closed/cancelled mới yêu cầu đã tham gia
-    const { data: lv } = await db.from('sessions')
-      .select('*, profiles!host_id(name)')
-      .eq('status', 'vote_closed')
-      .order('created_at',{ascending:false});
     const lockedVotedSessions = lv || [];
 
     // Gộp: buổi voting trước, buổi đã khóa sau
@@ -8735,12 +8749,31 @@ function closeMobileSidebar() {
       drawCageAndRings(spin);
       drawHeadSphere(spin);
 
-      if (!reduceMotion) requestAnimationFrame(frame);
+      if (!reduceMotion) scheduleNext();
     }
+
+    // Chỉ chạy khi canvas đang hiện trên màn hình + tab đang mở; giới hạn ~30fps
+    let running = false, onScreen = true, lastT = 0;
+    function scheduleNext(){
+      if (running || !onScreen || document.hidden) return;
+      running = true;
+      requestAnimationFrame(tick);
+    }
+    function tick(now){
+      running = false;
+      if (!onScreen || document.hidden) return;
+      if (now - lastT < 33) { scheduleNext(); return; }
+      lastT = now;
+      frame(now);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) scheduleNext(); }).observe(canvas);
+    }
+    document.addEventListener('visibilitychange', scheduleNext);
 
     resize();
     window.addEventListener('resize', resize, {passive:true});
-    requestAnimationFrame(frame);
+    if (reduceMotion) frame(1000); else scheduleNext();
   }
 
   if (document.readyState === 'loading') {
