@@ -2204,20 +2204,6 @@ body[data-dir="back"] .page.active { --px:-60%; }
   .page.leaving { display:none !important; }
   .page.active, .page.active .content > *, #home-list > *, .bnav .ni.active i { animation:none !important; }
 }
-
-/* Màu ô nền: xanh ngọc dịu (teal) — dễ nhìn, không chói. Đổi 2 biến để thử màu khác */
-:root { --row-a:#17576B; --row-b:#124758; --row-line:rgba(242,240,233,.13); --raise:#1B6279; }
-.mrow, .wrow, .exp-item, .ftx-row, .guest-row, .admin-member-card {
-  background:linear-gradient(135deg,var(--row-a),var(--row-b)) !important;
-  border:1px solid var(--row-line) !important; }
-.mrow.has-voted-border, .wrow.done, .ftx-row.confirmed-row {
-  background:linear-gradient(135deg,var(--raise),var(--row-a)) !important; }
-.card, .dash-stat, .fund-collapse, .fund-hero, .sc-hero, .hero-card, .pay-hero, .empty-glass-card {
-  background:linear-gradient(145deg,rgba(23,87,107,.82),rgba(14,66,84,.82)) !important;
-  border-color:var(--row-line) !important; }
-.bnav { background:rgba(10,52,68,.96) !important; border-color:var(--row-line) !important; }
-.ni.active { background:var(--raise) !important; }
-.av { background:#1B6279 !important; }
 </style>
 </head>
 <body>
