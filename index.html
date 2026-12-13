@@ -140,7 +140,7 @@ body::before {
 .hdr {
   padding: 54px 16px 12px;
   display: flex; align-items: center; gap: 10px;
-  background: rgba(10,12,20,0.55);
+  background: rgba(8,37,56,0.55);
   backdrop-filter: var(--blur-md) saturate(180%);
   -webkit-backdrop-filter: var(--blur-md) saturate(180%);
   border-bottom: 0.5px solid var(--glass-border);
@@ -160,7 +160,7 @@ body::before {
   left: 50%; transform: translateX(-50%);
   width: calc(100% - 32px);
   max-width: 420px;
-  background: rgba(18,20,30,0.72);
+  background: rgba(15,58,87,0.72);
   backdrop-filter: var(--blur-lg) saturate(200%);
   -webkit-backdrop-filter: var(--blur-lg) saturate(200%);
   border: 0.5px solid var(--glass-border-hi);
@@ -201,7 +201,7 @@ body::before {
 .sheet-bg.show { display:flex; }
 .sheet {
   width:100%; max-width:480px;
-  background: rgba(20,22,32,0.88);
+  background: rgba(15,58,87,0.88);
   backdrop-filter: var(--blur-lg) saturate(180%);
   -webkit-backdrop-filter: var(--blur-lg) saturate(180%);
   border-radius: var(--r-sheet) var(--r-sheet) 0 0;
@@ -239,7 +239,7 @@ body::before {
 .toast {
   position:fixed; bottom:92px; left:50%;
   transform: translateX(-50%) translateY(10px);
-  background: rgba(28,30,40,0.85);
+  background: rgba(15,58,87,0.85);
   backdrop-filter: var(--blur-md) saturate(180%);
   -webkit-backdrop-filter: var(--blur-md) saturate(180%);
   border: 0.5px solid var(--glass-border-hi);
@@ -258,7 +258,7 @@ body::before {
 .pac-container {
   z-index:99999!important; border-radius:16px;
   border:0.5px solid var(--glass-border-hi);
-  background: rgba(20,22,32,0.92);
+  background: rgba(15,58,87,0.92);
   backdrop-filter: var(--blur-md); -webkit-backdrop-filter: var(--blur-md);
   box-shadow:0 12px 40px rgba(0,0,0,.6);
   font-family:'Be Vietnam Pro',sans-serif; margin-top:6px;
@@ -274,13 +274,13 @@ body::before {
 
 /* ── DESKTOP ── */
 @media (min-width: 768px) {
-  body { background-color:#08090f; flex-direction:row; }
+  body { background-color:#082538; flex-direction:row; }
   #bg-layer { background-position: calc(var(--bg-pos-x,50%) + calc(var(--sidebar-w)/2)) var(--bg-pos-y,50%); }
   #desktop-layout { display:flex; width:100%; min-height:100vh; }
 
   #desktop-sidebar {
     width: var(--sidebar-w); min-height:100vh; flex-shrink:0;
-    background: rgba(12,14,22,0.75);
+    background: rgba(8,37,56,0.75);
     backdrop-filter: var(--blur-lg) saturate(180%);
     -webkit-backdrop-filter: var(--blur-lg) saturate(180%);
     border-right: 0.5px solid var(--glass-border);
@@ -774,7 +774,7 @@ body::before {
 /* ── Fee History Widget ── */
 .fee-history-widget {
   position: fixed; bottom: 24px; right: 24px; z-index: 40;
-  background: rgba(12,14,22,0.85);
+  background: rgba(8,37,56,0.85);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 0.5px solid rgba(255,255,255,0.14);
@@ -851,7 +851,7 @@ body::before {
 .mobile-sidebar-panel {
   position: fixed; top: 0; left: 0; bottom: 0; z-index: 201;
   width: 260px; max-width: 85vw;
-  background: rgba(10,12,20,0.96);
+  background: rgba(8,37,56,0.96);
   backdrop-filter: blur(32px) saturate(180%);
   -webkit-backdrop-filter: blur(32px) saturate(180%);
   border-right: 0.5px solid var(--glass-border);
@@ -1099,7 +1099,7 @@ body::before{
 .logo span[style*="#14507A"]{ color:#B9F12F!important; }
 .hdr{
   padding: max(18px, env(safe-area-inset-top)) 16px 12px;
-  background: linear-gradient(180deg,rgba(9,12,20,.74),rgba(9,12,20,.46));
+  background: linear-gradient(180deg,rgba(8,37,56,.74),rgba(8,37,56,.46));
   border-bottom:1px solid rgba(255,255,255,.09);
   box-shadow:0 10px 30px rgba(0,0,0,.20);
 }
@@ -1161,7 +1161,7 @@ body::before{
 .dash-stat-lbl{ color:rgba(242,240,233,.55)!important; font-size:11px!important; }
 .dash-stat-val{ font-size:16px!important; letter-spacing:-.2px; }
 .tabs{
-  background:rgba(9,12,20,.58)!important;
+  background:rgba(8,37,56,.58)!important;
   border:1px solid rgba(255,255,255,.10);
   border-radius:18px; padding:5px!important; gap:4px!important;
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
@@ -1177,7 +1177,7 @@ body::before{
 }
 .bnav{
   width:calc(100% - 28px); max-width:430px; padding:7px;
-  background:rgba(11,14,23,.82); border:1px solid rgba(255,255,255,.15);
+  background:rgba(8,37,56,.82); border:1px solid rgba(255,255,255,.15);
   box-shadow:0 18px 55px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10);
 }
 .ni{ border-radius:18px; }
@@ -1196,7 +1196,7 @@ body::before{
 .snav-item.danger-soft{ color:var(--red)!important; }
 .mobile-sidebar-overlay.show{ background:rgba(0,0,0,.52); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); }
 .mobile-sidebar-panel{
-  background:linear-gradient(180deg,rgba(16,19,30,.96),rgba(9,12,20,.94))!important;
+  background:linear-gradient(180deg,rgba(8,37,56,.96),rgba(8,37,56,.94))!important;
   border-right:1px solid rgba(255,255,255,.13)!important;
   box-shadow:18px 0 60px rgba(0,0,0,.45);
 }
@@ -1266,7 +1266,7 @@ body::before{
   --text3: #6b7280 !important;        /* Muted neutral gray */
   --muted: #6b7280 !important;
 
-  --bg: #050507 !important;           /* Pure Pitch Black */
+  --bg: #0B3048 !important;           /* Pure Pitch Black */
   --bg2: #0c0d12 !important;          /* Deep Matte Obsidian */
   --bg3: #14161f !important;          /* Neutral Dark Slate */
   --border: rgba(255, 255, 255, 0.08) !important;
@@ -1278,7 +1278,7 @@ body::before{
 }
 
 html, body {
-  background-color: #050507 !important;
+  background-color: #0B3048 !important;
   color: var(--text) !important;
   font-family: var(--font-sans) !important;
 }
@@ -1424,7 +1424,7 @@ body::before {
     top: calc(100% + 10px);
     right: 0;
     width: 220px;
-    background: #0f1117;
+    background: #0F3A57;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 16px;
     padding: 8px;
@@ -1885,29 +1885,29 @@ body::before {
 
 /* ── ROWS, INPUTS, BUTTONS & MODALS — MATTE BLACK + SELECTIVE CC1 GREEN ── */
 .mrow, .wrow, .exp-item, .ftx-row, .guest-row {
-  background: #0f1117 !important;
-  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  background: linear-gradient(135deg,#104263,#0F3A57) !important;
+  border: 1px solid rgba(242,240,233, 0.12) !important;
   border-radius: 14px !important;
   padding: 12px 15px !important;
   margin-bottom: 8px !important;
   box-shadow: none !important;
 }
 .mrow.has-voted-border, .wrow.done, .ftx-row.confirmed-row {
-  border-color: rgba(20,80,122, 0.55) !important;
-  border-left: 3px solid #14507A !important;
-  background: #11151c !important;
+  border-color: rgba(185,241,47, 0.28) !important;
+  border-left: 3px solid #B9F12F !important;
+  background: #134665 !important;
 }
 
 .av {
   border-radius: 50% !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: #181b24 !important;
+  background: #16506F !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
 
 .mi {
-  background: #0a0b0f;
+  background: #0A2E46;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   padding: 10px 12px;
@@ -1941,7 +1941,7 @@ body::before {
 
 /* Secondary / Ghost Buttons: Calm Dark Slate with Subtle Border */
 .btn-ghost, .sc-use-btn {
-  background: #141720 !important;
+  background: #134665 !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: var(--text) !important;
   border-radius: 12px !important;
@@ -2024,7 +2024,7 @@ body::before {
 #ui-preview-fab, #ui-preview-drawer { display: none !important; }
 #app-confirm-overlay { z-index: 10500; }
 .confirm-glass-box {
-  background: #0f1117;
+  background: #0F3A57;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-top: 2px solid #14507A;
   border-radius: 22px;
@@ -2098,7 +2098,7 @@ body::before {
   gap: 6px;
 }
 .uip-btn {
-  background: #141720;
+  background: #134665;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 8px 10px;
@@ -3121,7 +3121,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     </div>
 
     <div id="transfer-img-preview" style="display:none;margin-bottom:12px">
-      <img id="transfer-preview-img" style="width:100%;max-height:200px;object-fit:contain;border-radius:12px;background:#0a0c10;">
+      <img id="transfer-preview-img" style="width:100%;max-height:200px;object-fit:contain;border-radius:12px;background:#0A2E46;">
     </div>
 
     <div class="receipt-upload" onclick="triggerTransferReceipt()" id="transfer-upload-zone">
@@ -5498,7 +5498,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           ${bdHtml}
           ${myPay.receipt_url ? `
             <div style="margin-top:12px;cursor:pointer" onclick="openLightbox('${myPay.receipt_url}')">
-              <img src="${myPay.receipt_url}" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#0a0c10">
+              <img src="${myPay.receipt_url}" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#0A2E46">
               <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:4px">Bấm để xem hóa đơn</div>
             </div>` : ''}
         </div>`;
@@ -5514,7 +5514,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           </div>
           ${bdHtml}
           <div style="cursor:pointer;margin-top:4px" onclick="openLightbox('${myPay.receipt_url}')">
-            <img src="${myPay.receipt_url}" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#0a0c10">
+            <img src="${myPay.receipt_url}" style="width:100%;max-height:180px;object-fit:contain;border-radius:10px;background:#0A2E46">
             <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:4px">Hóa đơn của bạn · Bấm để xem</div>
           </div>
           <button onclick="cancelTransferReceipt('${myPay.id}')"
@@ -5599,7 +5599,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
 
     const receiptThumb = p.receipt_url
       ? `<div style="margin-top:8px;cursor:pointer" onclick="openLightbox('${p.receipt_url}')">
-          <img src="${p.receipt_url}" style="width:100%;max-height:120px;object-fit:contain;border-radius:8px;background:#0a0c10">
+          <img src="${p.receipt_url}" style="width:100%;max-height:120px;object-fit:contain;border-radius:8px;background:#0A2E46">
           <div style="font-size:10px;color:var(--muted);margin-top:3px;text-align:center"><i class="ph-bold ph-receipt"></i> Bấm để xem hóa đơn</div>
         </div>` : '';
 
@@ -8059,7 +8059,7 @@ function enableLazyAC(inputId) {
   var dropdown = document.createElement('div');
   dropdown.id = 'goong-dd-' + inputId;
   dropdown.style.cssText = [
-    'position:absolute','z-index:9999','background:#1a1e28',
+    'position:absolute','z-index:9999','background:#134665',
     'border:1px solid rgba(255,255,255,.15)','border-radius:10px',
     'width:100%','margin-top:4px','overflow:hidden','display:none',
     'box-shadow:0 8px 24px rgba(0,0,0,.5)','max-height:260px','overflow-y:auto'
