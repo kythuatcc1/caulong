@@ -3587,6 +3587,7 @@ function doExit() {
     db.rpc('logout_session', { p_id: me.id, p_token: me.session_token }).then(()=>{}).catch(()=>{});
   }
   me = null;
+  try { Object.keys(localStorage).filter(k => k.startsWith('cvHomeCache_')).forEach(k => localStorage.removeItem(k)); } catch(e) {}
   localStorage.removeItem('cvUser');
   sessionStorage.removeItem('cvUser');
   goPage('pg-auth');
@@ -3606,8 +3607,13 @@ function isActive(pageId) {
 // Poll chỉ fetch 1 row cá nhân — nhẹ; quỹ tổng cache 10s
 let _lastTotalFetch = 0;
 
+let _refreshingFund = false;
 async function refreshAllFund() {
-  if (!me?.id || !db) return;
+  if (!me?.id || !db || _refreshingFund) return;
+  _refreshingFund = true;
+  try { await _refreshAllFundInner(); } finally { _refreshingFund = false; }
+}
+async function _refreshAllFundInner() {
 
   // Chỉ fetch 1 row — rất nhẹ
   const { data: p } = await db.from('profiles')
@@ -3625,7 +3631,7 @@ async function refreshAllFund() {
 
   // Quỹ tổng: fetch tối đa mỗi 10 giây
   const now = Date.now();
-  if (now - _lastTotalFetch > 9000) { // quỹ tổng: giữ ~10 giây/lần
+  if (now - _lastTotalFetch > 29000) { // quỹ tổng: ~30 giây/lần (đã có realtime)
     _lastTotalFetch = now;
     const { data: allProfs } = await db.from('profiles').select('fund_balance');
     if (allProfs) {
@@ -3654,6 +3660,13 @@ async function refreshTotalNow() {
   await refreshAllFund();
 }
 
+// Gộp sự kiện realtime dồn dập thành 1 lần tải
+const _dbT = {};
+function debounceCall(key, fn, ms) { clearTimeout(_dbT[key]); _dbT[key] = setTimeout(fn, ms); }
+function debouncedRefreshTotal() {
+  return new Promise(res => debounceCall('total', async () => { await refreshTotalNow(); res(); }, 400));
+}
+
 // Alias tương thích
 async function refreshBalance() { await refreshAllFund(); }
 
@@ -3663,7 +3676,7 @@ function startBalancePoll() { /* gộp vào fundPollTimer */ }
 function startFundPoll() {
   if (fundPollTimer) clearInterval(fundPollTimer);
   // Số dư cá nhân: dò mỗi 5 giây (đã có realtime), bỏ qua khi tab đang ẩn
-  fundPollTimer = setInterval(() => { if (!document.hidden) refreshAllFund(); }, 5000);
+  fundPollTimer = setInterval(() => { if (!document.hidden) refreshAllFund(); }, 15000);
   if (!window._fundVisBound) {
     window._fundVisBound = true;
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAllFund(); });
@@ -3675,7 +3688,7 @@ function startAllRealtime() {
   if (homeCh) db.removeChannel(homeCh);
   homeCh = db.channel('rt-home')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sessions' }, (pl) => {
-      if (isActive('pg-home')) loadHome();
+      if (isActive('pg-home')) debounceCall('home', loadHome, 400);
       // 🔔 Thông báo trận mới được tạo
       if (pl?.eventType === 'INSERT' && pl?.new) {
       }
@@ -3686,7 +3699,7 @@ function startAllRealtime() {
   if (fundCh) db.removeChannel(fundCh);
   fundCh = db.channel('rt-fund')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'fund_transactions' }, async (pl) => {
-      await refreshTotalNow();
+      await debouncedRefreshTotal();
       // Nếu là giao dịch cầu → refresh kho
       if (pl?.new?.type === 'shuttlecock_buy' || pl?.new?.type === 'shuttlecock_use') {
         await loadShuttlecockInventory();
@@ -3703,14 +3716,14 @@ function startAllRealtime() {
   if (adminCh) db.removeChannel(adminCh);
   adminCh = db.channel('rt-admin')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'fund_transactions' }, async (pl) => {
-      await refreshTotalNow();
+      await debouncedRefreshTotal();
       if (isActive('pg-admin')) loadAdminPage();
       // 🔔 Thông báo biến động tiền (backup nếu fundCh miss)
       if (pl?.eventType === 'INSERT' && pl?.new) {
       }
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, async () => {
-      await refreshTotalNow();
+      await debouncedRefreshTotal();
       if (isActive('pg-admin')) loadAdminPage();
     })
     .subscribe();
@@ -3769,16 +3782,21 @@ async function loadHome() {
   const el = document.getElementById('home-list');
   // Hiển thị cache ngay nếu có, không chờ spinner
   if (!el.innerHTML || el.innerHTML.includes('spin')) {
-    el.innerHTML = '<div class="empty"><div class="spin" style="margin:0 auto 12px"></div></div>';
+    // Hiện ngay danh sách lần trước (nếu có) rồi cập nhật khi dữ liệu mới về
+    let cached = ''; try { cached = homeTab === 'open' ? (localStorage.getItem('cvHomeCache_' + me.id) || '') : ''; } catch(e) {}
+    el.innerHTML = cached || '<div class="empty"><div class="spin" style="margin:0 auto 12px"></div></div>';
   }
 
   if (homeTab === 'open') {
     // Lấy: (1) tất cả buổi đang voting + (2) buổi đã khóa mà mình đã vote
-    const [{ data: votingSessions }, { data: myVotedIds }] = await Promise.all([
+    // Lượt 1: cả 3 truy vấn chạy song song (trước đây chạy nối đuôi)
+    const [{ data: votingSessions }, { data: myVotedIds }, { data: lv }] = await Promise.all([
       db.from('sessions').select('*, profiles!host_id(name)')
         .eq('status','voting').order('created_at',{ascending:false}),
       db.from('votes').select('session_id')
-        .eq('voter_id', me.id).eq('target_id', me.id)
+        .eq('voter_id', me.id).eq('target_id', me.id),
+      db.from('sessions').select('*, profiles!host_id(name)')
+        .eq('status', 'vote_closed').order('created_at',{ascending:false})
     ]);
 
     // Session IDs mà mình đã vote
@@ -3786,10 +3804,6 @@ async function loadHome() {
 
     // Tất cả thành viên đều thấy buổi vote_closed (chờ chia tiền)
     // Chỉ buổi closed/cancelled mới yêu cầu đã tham gia
-    const { data: lv } = await db.from('sessions')
-      .select('*, profiles!host_id(name)')
-      .eq('status', 'vote_closed')
-      .order('created_at',{ascending:false});
     const lockedVotedSessions = lv || [];
 
     // Gộp: buổi voting trước, buổi đã khóa sau
@@ -3821,6 +3835,7 @@ async function loadHome() {
     (memberRows||[]).forEach(m => { memberMap[m.session_id] = (memberMap[m.session_id]||0)+1; });
     (guestRows||[]).forEach(g => { guestMap[g.session_id] = (guestMap[g.session_id]||0)+1; });
     el.innerHTML = sessions.map(s => renderSessionCard(s, confirmedMap[s.id]||0, memberMap[s.id]||0, iVotedMap[s.id]||false, guestMap[s.id]||0)).join('');
+    try { localStorage.setItem('cvHomeCache_' + me.id, el.innerHTML); } catch(e) {}
 
   } else if (homeTab === 'all' && me.is_admin) {
     // Admin: tất cả buổi mọi trạng thái, sắp xếp mới nhất trước
