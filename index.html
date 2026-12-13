@@ -12,10 +12,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="Cầu Lông">
 <meta name="application-name" content="Cầu Lông ETD">
-<meta name="theme-color" content="#06120f" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#06120f">
-<meta name="msapplication-TileColor" content="#0d0f14">
-<meta name="msapplication-navbutton-color" content="#0d0f14">
+<meta name="theme-color" content="#0B3048" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B3048">
+<meta name="msapplication-TileColor" content="#0B3048">
+<meta name="msapplication-navbutton-color" content="#0B3048">
 <meta name="description" content="App bình chọn & chia tiền đánh cầu lông">
 <!-- Icons: icon cầu lông neon đã cập nhật -->
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -43,12 +43,12 @@
 
 /* iPhone status-bar/safe-area fix */
 html{
-  background:#06120f;
+  background:#082538;
   min-height:100%;
 }
 @supports (-webkit-touch-callout: none) {
   html,body{
-    background-color:#06120f !important;
+    background-color:#082538 !important;
     min-height:100dvh;
   }
   /* Lấp phần trắng phía trên thanh trạng thái iPhone bằng nền tối cùng tông app */
@@ -57,7 +57,7 @@ html{
     position:fixed;
     top:-80px; left:0; right:0;
     height:calc(env(safe-area-inset-top) + 96px);
-    background:linear-gradient(180deg,#06120f 0%,#071610 52%,rgba(7,16,18,.94) 100%);
+    background:linear-gradient(180deg,#082538 0%,#071610 52%,rgba(7,16,18,.94) 100%);
     pointer-events:none;
     z-index:0;
   }
@@ -78,16 +78,16 @@ html{
   --glass-border-hi: rgba(255,255,255,0.22);
 
   /* Accents */
-  --accent:#c8ff47; --accent2:#47d4ff; --accent3:#ff6b47;
+  --accent:#B9F12F; --accent2:#F2F0E9; --accent3:#ff6b47;
   --green:#30d158; --red:#ff453a; --yellow:#ffd60a; --purple:#bf5af2;
 
   /* Text */
-  --text:#f5f5f7; --text2:rgba(245,245,247,0.62); --text3:rgba(245,245,247,0.38);
+  --text:#f5f5f7; --text2:rgba(242,240,233,0.62); --text3:rgba(242,240,233,0.38);
 
   /* Legacy compat */
-  --bg:rgba(13,15,20,0.75); --bg2:rgba(22,25,32,0.92); --bg3:rgba(30,34,44,0.88);
+  --bg:rgba(11,48,72,0.75); --bg2:rgba(14,58,86,0.92); --bg3:rgba(16,64,95,0.88);
   --card: rgba(255,255,255,0.07);
-  --muted:rgba(245,245,247,0.45);
+  --muted:rgba(242,240,233,0.45);
   --border: rgba(255,255,255,0.12);
 
   /* Radius */
@@ -111,13 +111,13 @@ body {
   font-family: 'Be Vietnam Pro', sans-serif;
   color: var(--text);
   min-height: 100vh;
-  background-color: #06120f;
+  background-color: #082538;
   -webkit-font-smoothing: antialiased;
 }
 
 #bg-layer {
   position: fixed; inset: 0; z-index: -1;
-  background-color: #060810;
+  background-color: #082538;
   background-image: var(--bg-image);
   background-size: var(--bg-size, cover);
   background-position: var(--bg-pos-x,50%) var(--bg-pos-y,50%);
@@ -267,9 +267,9 @@ body::before {
   padding:10px 14px; color:var(--text);
   border-top:0.5px solid rgba(255,255,255,.05); cursor:pointer; font-size:13px;
 }
-.pac-item:hover,.pac-item-selected { background:rgba(31,157,92,.08); }
-.pac-item-query { color:#c8ff47; font-weight:600; }
-.pac-matched { color:#47d4ff; }
+.pac-item:hover,.pac-item-selected { background:rgba(185,241,47,.08); }
+.pac-item-query { color:#B9F12F; font-weight:600; }
+.pac-matched { color:#F2F0E9; }
 .pac-icon { filter:invert(1) brightness(.6); }
 
 /* ── DESKTOP ── */
@@ -309,10 +309,10 @@ body::before {
     color: var(--text);
   }
   .snav-item.active {
-    background: rgba(31,157,92,0.12);
+    background: rgba(185,241,47,0.12);
     color: var(--accent);
     border-left: 2px solid var(--accent);
-    box-shadow: 0 2px 12px rgba(31,157,92,0.08);
+    box-shadow: 0 2px 12px rgba(185,241,47,0.08);
   }
   .snav-icon { font-size:18px; width:22px; text-align:center; }
   #sidebar-user {
@@ -382,9 +382,9 @@ body::before {
   backdrop-filter: blur(8px);
 }
 .fi:focus {
-  border-color: rgba(31,157,92,0.5);
+  border-color: rgba(185,241,47,0.5);
   background: rgba(255,255,255,0.09);
-  box-shadow: 0 0 0 3px rgba(31,157,92,0.08);
+  box-shadow: 0 0 0 3px rgba(185,241,47,0.08);
 }
 .fi::placeholder { color:var(--text3); }
 .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -396,7 +396,7 @@ body::before {
   font-family:'Be Vietnam Pro',sans-serif; font-size:15px; font-weight:700;
   cursor:pointer; transition:all .18s ease;
   display:flex; align-items:center; justify-content:center; gap:8px;
-  box-shadow: 0 2px 16px rgba(31,157,92,0.2);
+  box-shadow: 0 2px 16px rgba(185,241,47,0.2);
 }
 .btn:active { transform:scale(.97); box-shadow:none; }
 .btn:disabled { opacity:.4; cursor:not-allowed; }
@@ -422,9 +422,9 @@ body::before {
 }
 .btn-sm:active { transform:scale(.96); }
 .btn-sm.voted {
-  background: rgba(31,157,92,0.12);
+  background: rgba(185,241,47,0.12);
   color:var(--accent);
-  border:0.5px solid rgba(31,157,92,0.3);
+  border:0.5px solid rgba(185,241,47,0.3);
 }
 
 .back-btn {
@@ -467,7 +467,7 @@ body::before {
   border-radius:var(--r-pill); text-transform:uppercase; letter-spacing:.3px; white-space:nowrap;
   backdrop-filter: blur(8px);
 }
-.bv { background:rgba(31,157,92,0.15); color:var(--accent); border:0.5px solid rgba(31,157,92,0.25); }
+.bv { background:rgba(185,241,47,0.15); color:var(--accent); border:0.5px solid rgba(185,241,47,0.25); }
 .bc { background:rgba(255,255,255,0.08); color:var(--text2); border:0.5px solid var(--glass-border); }
 .bp { background:rgba(48,209,88,0.15); color:var(--green); border:0.5px solid rgba(48,209,88,0.25); }
 .bu { background:rgba(255,69,58,0.15); color:var(--red); border:0.5px solid rgba(255,69,58,0.25); }
@@ -491,10 +491,10 @@ body::before {
   letter-spacing: 0.1px;
 }
 .tab.active {
-  background: rgba(31,157,92,0.18);
+  background: rgba(185,241,47,0.18);
   color: var(--accent);
-  border: 0.5px solid rgba(31,157,92,0.35);
-  box-shadow: 0 1px 8px rgba(31,157,92,0.12);
+  border: 0.5px solid rgba(185,241,47,0.35);
+  box-shadow: 0 1px 8px rgba(185,241,47,0.12);
 }
 
 /* ── Member row ── */
@@ -506,7 +506,7 @@ body::before {
   border-radius:var(--r); padding:12px 14px; margin-bottom:8px;
   transition:all .15s;
 }
-.mrow.has-voted-border { border-color:rgba(31,157,92,0.28); background:rgba(31,157,92,0.04); }
+.mrow.has-voted-border { border-color:rgba(185,241,47,0.28); background:rgba(185,241,47,0.04); }
 .av {
   width:40px; height:40px; border-radius:50%; flex-shrink:0;
   display:flex; align-items:center; justify-content:center;
@@ -523,7 +523,7 @@ body::before {
   backdrop-filter: blur(16px);
   border-radius:var(--r); padding:11px 14px; margin-bottom:8px;
 }
-.wrow.done { border-color:rgba(31,157,92,0.22); background:rgba(31,157,92,0.04); }
+.wrow.done { border-color:rgba(185,241,47,0.22); background:rgba(185,241,47,0.04); }
 .wrow.pending { border-color:rgba(255,255,255,0.06); opacity:.6; }
 
 /* ── Meta grid ── */
@@ -534,8 +534,8 @@ body::before {
 
 /* ── Share box ── */
 .sharebox {
-  background: rgba(31,157,92,0.06);
-  border: 0.5px solid rgba(31,157,92,0.22);
+  background: rgba(185,241,47,0.06);
+  border: 0.5px solid rgba(185,241,47,0.22);
   backdrop-filter: blur(16px);
   border-radius:20px; padding:16px; margin-bottom:16px;
 }
@@ -543,9 +543,9 @@ body::before {
 
 /* ── Pay ── */
 .pay-hero {
-  background: rgba(71,212,255,0.05);
+  background: rgba(242,240,233,0.05);
   backdrop-filter: blur(24px) saturate(140%);
-  border: 0.5px solid rgba(71,212,255,0.22);
+  border: 0.5px solid rgba(242,240,233,0.22);
   border-radius:22px; padding:20px; margin-bottom:16px;
 }
 .pay-amt { font-family:'Be Vietnam Pro',sans-serif; font-size:36px; font-weight:800; color:var(--accent2); }
@@ -583,8 +583,8 @@ body::before {
 .exp-item.exp-all  { border-left:2px solid var(--accent); }
 .exp-item.exp-sel  { border-left:2px solid var(--accent2); }
 .exp-item.exp-pers { border-left:2px solid var(--purple); }
-.exp-badge-all  { background:rgba(31,157,92,0.12); color:var(--accent); }
-.exp-badge-sel  { background:rgba(71,212,255,0.12); color:var(--accent2); }
+.exp-badge-all  { background:rgba(185,241,47,0.12); color:var(--accent); }
+.exp-badge-sel  { background:rgba(242,240,233,0.12); color:var(--accent2); }
 .exp-badge-pers { background:rgba(191,90,242,0.12); color:var(--purple); }
 
 /* ── Split type selector ── */
@@ -597,8 +597,8 @@ body::before {
   font-size:12px; font-weight:600; cursor:pointer; transition:all .18s;
 }
 .split-opt.active {
-  background:rgba(31,157,92,0.1);
-  border-color:rgba(31,157,92,0.35);
+  background:rgba(185,241,47,0.1);
+  border-color:rgba(185,241,47,0.35);
   color:var(--accent);
 }
 
@@ -612,7 +612,7 @@ body::before {
   border-radius:12px; padding:9px 12px;
   cursor:pointer; transition:all .15s;
 }
-.mpick-row.picked { border-color:rgba(31,157,92,0.35); background:rgba(31,157,92,0.06); }
+.mpick-row.picked { border-color:rgba(185,241,47,0.35); background:rgba(185,241,47,0.06); }
 .mpick-check {
   width:20px; height:20px; border-radius:50%;
   border: 1.5px solid var(--glass-border-hi);
@@ -668,10 +668,10 @@ body::before {
   border: none; border-radius: var(--r-pill);
   font-family: 'Be Vietnam Pro', sans-serif;
   font-size: 14px; font-weight: 700; cursor: pointer;
-  box-shadow: 0 2px 16px rgba(31,157,92,0.25);
+  box-shadow: 0 2px 16px rgba(185,241,47,0.25);
   transition: all .18s ease;
 }
-.empty-glass-card .empty-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 24px rgba(31,157,92,0.35); }
+.empty-glass-card .empty-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 24px rgba(185,241,47,0.35); }
 
 /* ── Quick Dashboard Card ── */
 .dashboard-glass {
@@ -701,8 +701,8 @@ body::before {
   isolation: isolate;
   perspective: 900px;
   background:
-    radial-gradient(circle at 50% 50%, rgba(31,157,92,0.24) 0%, rgba(31,157,92,0.12) 34%, rgba(71,212,255,0.07) 54%, rgba(0,0,0,0) 76%);
-  filter: drop-shadow(0 0 12px rgba(31,157,92,0.42)) drop-shadow(0 0 24px rgba(71,212,255,0.20));
+    radial-gradient(circle at 50% 50%, rgba(185,241,47,0.24) 0%, rgba(185,241,47,0.12) 34%, rgba(242,240,233,0.07) 54%, rgba(0,0,0,0) 76%);
+  filter: drop-shadow(0 0 12px rgba(185,241,47,0.42)) drop-shadow(0 0 24px rgba(242,240,233,0.20));
 }
 .dashboard-glass .dash-chart-placeholder::before {
   content: '';
@@ -711,9 +711,9 @@ body::before {
   border-radius: 50%;
   background:
     conic-gradient(from 0deg,
-      rgba(31,157,92,0), rgba(31,157,92,0.48), rgba(71,212,255,0.08), rgba(31,157,92,0));
+      rgba(185,241,47,0), rgba(185,241,47,0.48), rgba(242,240,233,0.08), rgba(185,241,47,0));
   opacity: .58;
-  filter: blur(.4px) drop-shadow(0 0 10px rgba(31,157,92,.42));
+  filter: blur(.4px) drop-shadow(0 0 10px rgba(185,241,47,.42));
   -webkit-mask: radial-gradient(circle, transparent 53%, #000 55%, #000 58%, transparent 61%);
   mask: radial-gradient(circle, transparent 53%, #000 55%, #000 58%, transparent 61%);
   animation: shuttleEnergyRing 5.2s linear infinite;
@@ -723,12 +723,12 @@ body::before {
   content: '';
   position: absolute;
   width: 122px; height: 42px;
-  border: 1px solid rgba(31,157,92,.32);
+  border: 1px solid rgba(185,241,47,.32);
   border-left-color: transparent;
   border-right-color: transparent;
   border-radius: 50%;
   transform: rotateX(67deg) rotateZ(-18deg);
-  box-shadow: 0 0 14px rgba(31,157,92,.26), inset 0 0 10px rgba(71,212,255,.10);
+  box-shadow: 0 0 14px rgba(185,241,47,.26), inset 0 0 10px rgba(242,240,233,.10);
   animation: shuttleOrbit3D 3.8s linear infinite;
   z-index: 1;
   pointer-events: none;
@@ -743,7 +743,7 @@ body::before {
   mix-blend-mode: screen;
   transform: translateZ(0);
   will-change: filter;
-  filter: drop-shadow(0 0 10px rgba(31,157,92,.40)) drop-shadow(0 0 18px rgba(31,157,92,.18));
+  filter: drop-shadow(0 0 10px rgba(185,241,47,.40)) drop-shadow(0 0 18px rgba(185,241,47,.18));
 }
 @keyframes shuttleEnergyRing {
   0%   { transform: rotate(0deg) scale(1); opacity: .45; }
@@ -783,7 +783,7 @@ body::before {
   box-shadow: 0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
   transition: all .2s ease;
 }
-.fee-history-widget:hover { border-color: rgba(31,157,92,0.25); }
+.fee-history-widget:hover { border-color: rgba(185,241,47,0.25); }
 .fee-history-title {
   font-size: 12px; font-weight: 700; color: var(--text2);
   display: flex; align-items: center; gap: 6px; margin-bottom: 10px;
@@ -795,7 +795,7 @@ body::before {
 }
 .fee-bar {
   flex: 1; border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, var(--accent) 0%, rgba(31,157,92,0.4) 100%);
+  background: linear-gradient(180deg, var(--accent) 0%, rgba(185,241,47,0.4) 100%);
   transition: opacity .2s;
 }
 .fee-bar:hover { opacity: 0.8; }
@@ -869,25 +869,25 @@ body::before {
 }
 .receipt-img { width:100%; display:block; max-height:340px; object-fit:contain; background:rgba(0,0,0,0.4); cursor:zoom-in; }
 .receipt-upload {
-  border:1.5px dashed rgba(31,157,92,0.22); border-radius:18px;
+  border:1.5px dashed rgba(185,241,47,0.22); border-radius:18px;
   padding:28px 20px; text-align:center; margin-bottom:16px; cursor:pointer;
-  transition:border-color .2s; background:rgba(31,157,92,0.02);
+  transition:border-color .2s; background:rgba(185,241,47,0.02);
   backdrop-filter: blur(8px);
 }
-.receipt-upload:hover { border-color:rgba(31,157,92,0.45); }
+.receipt-upload:hover { border-color:rgba(185,241,47,0.45); }
 .receipt-upload input { display:none; }
 
 /* ── Fund ── */
 .fund-hero {
-  background: rgba(167,139,250,0.08);
+  background: rgba(185,241,47,0.08);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 0.5px solid rgba(167,139,250,0.22);
+  border: 0.5px solid rgba(185,241,47,0.22);
   border-radius:22px; padding:22px; margin-bottom:16px;
   position:relative; overflow:hidden;
   box-shadow: 0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
 }
-.fund-bal { font-family:'Be Vietnam Pro',sans-serif; font-size:38px; font-weight:800; color:#bf9eff; }
+.fund-bal { font-family:'Be Vietnam Pro',sans-serif; font-size:38px; font-weight:800; color:#F2F0E9; }
 .fund-bal.low { color:var(--red); }
 
 .ftx-row {
@@ -914,8 +914,8 @@ body::before {
   backdrop-filter: blur(12px);
   color:var(--text2); font-size:12px; font-weight:600; cursor:pointer; transition:all .18s;
 }
-.method-btn.active-transfer { background:rgba(71,212,255,0.1); border-color:rgba(71,212,255,0.35); color:var(--accent2); }
-.method-btn.active-fund { background:rgba(167,139,250,0.1); border-color:rgba(167,139,250,0.35); color:#bf9eff; }
+.method-btn.active-transfer { background:rgba(242,240,233,0.1); border-color:rgba(242,240,233,0.35); color:var(--accent2); }
+.method-btn.active-fund { background:rgba(185,241,47,0.1); border-color:rgba(185,241,47,0.35); color:#F2F0E9; }
 
 /* ── Guest rows ── */
 .guest-row {
@@ -942,8 +942,8 @@ body::before {
 
 /* ── Kho Cầu ── */
 .sc-hero {
-  background: linear-gradient(135deg,rgba(31,157,92,0.08),rgba(71,212,255,0.06));
-  border: 0.5px solid rgba(31,157,92,0.22);
+  background: linear-gradient(135deg,rgba(185,241,47,0.08),rgba(242,240,233,0.06));
+  border: 0.5px solid rgba(185,241,47,0.22);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-radius:20px; padding:16px; margin-bottom:14px;
@@ -952,12 +952,12 @@ body::before {
 .sc-count.empty { color:var(--red); }
 .sc-count.low   { color:var(--yellow); }
 .sc-use-btn {
-  background:rgba(31,157,92,0.12); border:0.5px solid rgba(31,157,92,0.32);
+  background:rgba(185,241,47,0.12); border:0.5px solid rgba(185,241,47,0.32);
   color:var(--accent); border-radius:var(--r-pill); padding:8px 16px;
   font-family:'Be Vietnam Pro',sans-serif; font-size:13px; font-weight:700;
   cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all .18s;
 }
-.sc-use-btn:hover { background:rgba(31,157,92,0.2); }
+.sc-use-btn:hover { background:rgba(185,241,47,0.2); }
 .sc-use-btn:disabled { opacity:.35; cursor:not-allowed; }
 .sc-batch-row {
   display:flex; align-items:center; justify-content:space-between;
@@ -1082,21 +1082,21 @@ body::before {
 }
 body{
   background:
-    radial-gradient(circle at 20% 0%, rgba(185,255,61,.14), transparent 28%),
+    radial-gradient(circle at 20% 0%, rgba(185,241,47,.14), transparent 28%),
     radial-gradient(circle at 90% 18%, rgba(69,213,255,.12), transparent 30%),
     linear-gradient(180deg,#070a12 0%,#0b1119 45%,#070910 100%);
 }
 body::before{
   background:
     linear-gradient(180deg, rgba(3,6,12,.35) 0%, rgba(3,6,12,.72) 72%, rgba(3,6,12,.88) 100%),
-    radial-gradient(circle at 50% 0%, rgba(185,255,61,.08), transparent 42%);
+    radial-gradient(circle at 50% 0%, rgba(185,241,47,.08), transparent 42%);
   backdrop-filter: blur(3px) saturate(120%);
   -webkit-backdrop-filter: blur(3px) saturate(120%);
 }
 #bg-layer{ filter:saturate(1.08) contrast(1.03); opacity:.9; }
 .logo{ letter-spacing:-.8px; }
-.logo span:first-of-type{ color:var(--accent); text-shadow:0 0 22px rgba(185,255,61,.24); }
-.logo span[style*="#106B3C"]{ color:#62f0a4!important; }
+.logo span:first-of-type{ color:var(--accent); text-shadow:0 0 22px rgba(185,241,47,.24); }
+.logo span[style*="#14507A"]{ color:#B9F12F!important; }
 .hdr{
   padding: max(18px, env(safe-area-inset-top)) 16px 12px;
   background: linear-gradient(180deg,rgba(9,12,20,.74),rgba(9,12,20,.46));
@@ -1131,7 +1131,7 @@ body::before{
   border:1px solid rgba(255,255,255,.13);
   border-radius:16px;
 }
-.fi:focus{ border-color:rgba(185,255,61,.58); box-shadow:0 0 0 4px rgba(185,255,61,.10); }
+.fi:focus{ border-color:rgba(185,241,47,.58); box-shadow:0 0 0 4px rgba(185,241,47,.10); }
 .dashboard-glass,.hero-card,.fund-hero,.sc-hero,.card,.quick-card,.fund-collapse{
   background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.045))!important;
   border:1px solid rgba(255,255,255,.13)!important;
@@ -1146,7 +1146,7 @@ body::before{
 }
 .dashboard-glass::before{
   content:'Sân cầu hôm nay'; position:absolute; left:18px; top:14px;
-  font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:rgba(245,245,247,.42);
+  font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:rgba(242,240,233,.42);
 }
 .dash-left{ padding-top:18px; }
 .dash-chart-placeholder{ transform:scale(.86); transform-origin:center; }
@@ -1158,7 +1158,7 @@ body::before{
   padding:12px!important;
 }
 .dash-stat-icon{ font-size:21px!important; }
-.dash-stat-lbl{ color:rgba(245,245,247,.55)!important; font-size:11px!important; }
+.dash-stat-lbl{ color:rgba(242,240,233,.55)!important; font-size:11px!important; }
 .dash-stat-val{ font-size:16px!important; letter-spacing:-.2px; }
 .tabs{
   background:rgba(9,12,20,.58)!important;
@@ -1168,10 +1168,10 @@ body::before{
 }
 .tab{
   border-radius:14px!important; padding:10px 8px!important;
-  color:rgba(245,245,247,.58)!important;
+  color:rgba(242,240,233,.58)!important;
 }
 .tab.active{
-  background:rgba(185,255,61,.13)!important;
+  background:rgba(185,241,47,.13)!important;
   color:var(--accent)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
 }
@@ -1181,7 +1181,7 @@ body::before{
   box-shadow:0 18px 55px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10);
 }
 .ni{ border-radius:18px; }
-.ni.active{ background:linear-gradient(135deg,rgba(185,255,61,.18),rgba(69,213,255,.09)); color:var(--accent); }
+.ni.active{ background:linear-gradient(135deg,rgba(185,241,47,.18),rgba(69,213,255,.09)); color:var(--accent); }
 #desktop-sidebar{
   background:linear-gradient(180deg,rgba(8,11,18,.86),rgba(8,11,18,.66))!important;
   border-right:1px solid rgba(255,255,255,.10)!important;
@@ -1190,7 +1190,7 @@ body::before{
 #sidebar-logo{ border-bottom:1px solid rgba(255,255,255,.08)!important; }
 .snav-item{ border-radius:16px!important; margin:4px 12px!important; width:calc(100% - 24px)!important; }
 .snav-item.active{
-  background:linear-gradient(135deg,rgba(185,255,61,.16),rgba(69,213,255,.08))!important;
+  background:linear-gradient(135deg,rgba(185,241,47,.16),rgba(69,213,255,.08))!important;
   border-left-color:transparent!important; color:var(--accent)!important;
 }
 .snav-item.danger-soft{ color:var(--red)!important; }
@@ -1203,7 +1203,7 @@ body::before{
 .mobile-menu-note{
   margin:8px 16px 10px; padding:12px 13px; border-radius:16px;
   background:rgba(69,213,255,.08); border:1px solid rgba(69,213,255,.18);
-  color:rgba(245,245,247,.72); font-size:12px; line-height:1.45;
+  color:rgba(242,240,233,.72); font-size:12px; line-height:1.45;
   display:flex; gap:8px; align-items:flex-start;
 }
 .mobile-menu-note i{ color:var(--accent2); font-size:17px; margin-top:1px; }
@@ -1243,20 +1243,20 @@ body::before{
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   PURE BLACK SCI-FI GLASS UI WITH SELECTIVE CC1 GREEN (#106B3C) ACCENTS
-   90% Pure Black & Neutral Charcoal Surfaces · 10% Focal CC1 Green (#106B3C)
+   PURE BLACK SCI-FI GLASS UI WITH SELECTIVE CC1 GREEN (#14507A) ACCENTS
+   90% Pure Black & Neutral Charcoal Surfaces · 10% Focal CC1 Green (#14507A)
    Zero Glare · High Contrast · Easy on the Eyes
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   --sidebar-w: 0px !important;
-  --cc1: #106B3C !important;          /* Core Brand Color: CC1 Holly Green */
-  --cc1-hover: #15854b !important;    /* Hover state for CC1 buttons */
-  --cc1-light: #28b468 !important;    /* Legible green text/icon accent on pure black */
+  --cc1: #14507A !important;          /* Core Brand Color: CC1 Holly Green */
+  --cc1-hover: #1A6496 !important;    /* Hover state for CC1 buttons */
+  --cc1-light: #B9F12F !important;    /* Legible green text/icon accent on pure black */
 
-  --accent: #28b468 !important;       /* Used sparingly for key focal highlights */
+  --accent: #B9F12F !important;       /* Used sparingly for key focal highlights */
   --accent2: #e2e8f0 !important;      /* Neutral Crisp Silver-White for secondary values */
   --accent3: #f97316 !important;      /* Warm Amber-Orange for guest/inventory tags */
-  --green: #28b468 !important;        /* Confirmed status */
+  --green: #B9F12F !important;        /* Confirmed status */
   --red: #ef4444 !important;          /* Danger / Cancel */
   --yellow: #eab308 !important;       /* Warning / Pending */
   --purple: #cbd5e1 !important;       /* Neutralized from purple to clean silver */
@@ -1271,7 +1271,7 @@ body::before{
   --bg3: #14161f !important;          /* Neutral Dark Slate */
   --border: rgba(255, 255, 255, 0.08) !important;
   --glass-border: rgba(255, 255, 255, 0.09) !important;
-  --glass-border-hi: rgba(16, 107, 60, 0.65) !important;
+  --glass-border-hi: rgba(20,80,122, 0.65) !important;
 
   --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, sans-serif;
   --font-num: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
@@ -1286,7 +1286,7 @@ html, body {
 /* Pure Black Background with Ultra-Subtle Dark Grid & Soft Top Vignette (Zero Glare) */
 body {
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(16, 107, 60, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 0%, rgba(20,80,122, 0.12) 0%, transparent 50%),
     linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(180deg, #030305 0%, #07080c 50%, #030305 100%) !important;
@@ -1301,13 +1301,13 @@ body {
 }
 
 body::before {
-  background: radial-gradient(circle at 50% 0%, rgba(16, 107, 60, 0.06), transparent 60%) !important;
+  background: radial-gradient(circle at 50% 0%, rgba(20,80,122, 0.06), transparent 60%) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* Neutralize hardcoded inline purple (#bf9eff / #a78bfa) to crisp white/silver so screen isn't rainbow-cluttered */
-[style*="#bf9eff"], [style*="#a78bfa"], [style*="#c4b5fd"] {
+/* Neutralize hardcoded inline purple (#F2F0E9 / #B9F12F) to crisp white/silver so screen isn't rainbow-cluttered */
+[style*="#F2F0E9"], [style*="#B9F12F"], [style*="#F2F0E9"] {
   color: #f3f4f6 !important;
   text-shadow: none !important;
 }
@@ -1337,7 +1337,7 @@ body::before {
     flex-direction: row !important;
     align-items: center !important;
     padding: 0 18px !important;
-    background: rgba(12, 13, 18, 0.92) !important;
+    background: rgba(8,37,56, 0.92) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -1380,13 +1380,13 @@ body::before {
     background: rgba(255, 255, 255, 0.06) !important;
     color: #ffffff !important;
   }
-  /* Active Nav Item: Selective CC1 Green (#106B3C) */
+  /* Active Nav Item: Selective CC1 Green (#14507A) */
   .snav-item.active {
-    background: #106B3C !important;
+    background: #14507A !important;
     border: 1px solid rgba(40, 180, 104, 0.5) !important;
     color: #ffffff !important;
     font-weight: 700 !important;
-    box-shadow: 0 4px 14px rgba(16, 107, 60, 0.4) !important;
+    box-shadow: 0 4px 14px rgba(20,80,122, 0.4) !important;
   }
 
   /* Chỉ ép flex khi JS KHÔNG ẩn nhóm này (người không phải admin bị gán display:none) */
@@ -1446,7 +1446,7 @@ body::before {
 
   .hdr {
     padding: 14px 18px !important;
-    background: rgba(14, 16, 22, 0.85) !important;
+    background: rgba(11,48,72, 0.85) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 18px !important;
     margin-bottom: 14px;
@@ -1467,19 +1467,19 @@ body::before {
   text-shadow: none !important;
 }
 .kth-mark {
-  background: rgba(16, 107, 60, 0.2) !important;
-  border: 1px solid #106B3C !important;
+  background: rgba(20,80,122, 0.2) !important;
+  border: 1px solid #14507A !important;
   box-shadow: none !important;
 }
 .kth-mark b {
-  background: #106B3C !important;
+  background: #14507A !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
 
 /* ── NEUTRAL MATTE-BLACK CARDS & PANELS (NO GREEN GLARE ON SURFACES) ── */
 .dashboard-glass, .hero-card, .fund-hero, .sc-hero, .card, .fund-collapse, .pay-hero, .admin-member-card, .empty-glass-card {
-  background: rgba(14, 16, 22, 0.90) !important;
+  background: rgba(11,48,72, 0.90) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -1492,13 +1492,13 @@ body::before {
 
 .card:hover, .admin-member-card:hover {
   transform: translateY(-2px);
-  border-color: #106B3C !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(16, 107, 60, 0.4) !important;
+  border-color: #14507A !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(20,80,122, 0.4) !important;
 }
 
 /* ── HOME DASHBOARD (#home-quick-dashboard) — MATTE BLACK WITH SELECTIVE CC1 ACCENT ── */
 .dashboard-glass {
-  background: linear-gradient(145deg, #0d0f14 0%, #090a0f 100%) !important;
+  background: linear-gradient(145deg, #0B3048 0%, #082538 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   padding: 22px 20px 18px !important;
   margin: 6px 0 18px !important;
@@ -1515,17 +1515,17 @@ body::before {
 
 /* Subtle Dark Ring around 3D Shuttlecock (No Blinding Glow) */
 .dashboard-glass .dash-chart-placeholder {
-  background: radial-gradient(circle at 50% 50%, rgba(16, 107, 60, 0.18) 0%, transparent 70%) !important;
+  background: radial-gradient(circle at 50% 50%, rgba(20,80,122, 0.18) 0%, transparent 70%) !important;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 50% !important;
   box-shadow: none !important;
   filter: none !important;
 }
 .dashboard-glass .dash-chart-placeholder::before {
-  background: conic-gradient(from 0deg, transparent, rgba(16, 107, 60, 0.55), transparent) !important;
+  background: conic-gradient(from 0deg, transparent, rgba(20,80,122, 0.55), transparent) !important;
 }
 .dashboard-glass .dash-chart-placeholder::after {
-  border-color: rgba(16, 107, 60, 0.35) transparent !important;
+  border-color: rgba(20,80,122, 0.35) transparent !important;
   box-shadow: none !important;
 }
 .dash-shuttle-3d {
@@ -1545,7 +1545,7 @@ body::before {
 }
 
 .dash-stat {
-  background: #12141c !important;
+  background: #103C5A !important;
   border: 1px solid rgba(255, 255, 255, 0.07) !important;
   border-radius: 16px !important;
   padding: 14px 16px !important;
@@ -1553,14 +1553,14 @@ body::before {
   position: relative;
 }
 .dash-stat:first-child {
-  border-left: 3px solid #106B3C !important;
+  border-left: 3px solid #14507A !important;
 }
 .dash-stat-icon {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(16, 107, 60, 0.15);
-  border: 1px solid rgba(16, 107, 60, 0.35);
+  background: rgba(20,80,122, 0.15);
+  border: 1px solid rgba(20,80,122, 0.35);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1581,7 +1581,7 @@ body::before {
 
 /* ── SEGMENTED TABS (.tabs / .tab) — DARK CHARCOAL + CC1 GREEN ACTIVE PILL ── */
 .tabs {
-  background: #0d0f14 !important;
+  background: #0B3048 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 14px !important;
   padding: 4px !important;
@@ -1602,11 +1602,11 @@ body::before {
   background: rgba(255, 255, 255, 0.04) !important;
 }
 .tab.active {
-  background: #106B3C !important;
+  background: #14507A !important;
   color: #ffffff !important;
   font-weight: 700 !important;
   border: 1px solid rgba(40, 180, 104, 0.45) !important;
-  box-shadow: 0 2px 10px rgba(16, 107, 60, 0.35) !important;
+  box-shadow: 0 2px 10px rgba(20,80,122, 0.35) !important;
 }
 
 /* ── MULTI-COLUMN SESSION GRID (#home-list) ── */
@@ -1633,7 +1633,7 @@ body::before {
 }
 /* Active joined session card gets a clean left accent bar in CC1 Green */
 .holo-slate-card.holo-joined {
-  border-left: 3px solid #106B3C !important;
+  border-left: 3px solid #14507A !important;
 }
 
 /* Subtle Corner Reticles (Only visible on hover or active card, never glaring) */
@@ -1648,15 +1648,15 @@ body::before {
 .holo-corner-tl {
   top: 0;
   left: 0;
-  border-top: 2px solid #106B3C;
-  border-left: 2px solid #106B3C;
+  border-top: 2px solid #14507A;
+  border-left: 2px solid #14507A;
   border-top-left-radius: 20px;
 }
 .holo-corner-br {
   bottom: 0;
   right: 0;
-  border-bottom: 2px solid #106B3C;
-  border-right: 2px solid #106B3C;
+  border-bottom: 2px solid #14507A;
+  border-right: 2px solid #14507A;
   border-bottom-right-radius: 20px;
 }
 
@@ -1682,12 +1682,12 @@ body::before {
 }
 .holo-st-open {
   color: #ffffff;
-  background: rgba(16, 107, 60, 0.25);
-  border-color: #106B3C;
+  background: rgba(20,80,122, 0.25);
+  border-color: #14507A;
 }
 .holo-st-voted {
   color: #ffffff;
-  background: #106B3C;
+  background: #14507A;
   border-color: rgba(40, 180, 104, 0.5);
 }
 .holo-st-cancel {
@@ -1738,8 +1738,8 @@ body::before {
   font-weight: 700;
   padding: 2px 9px;
   border-radius: 6px;
-  background: rgba(16, 107, 60, 0.22);
-  border: 1px solid #106B3C;
+  background: rgba(20,80,122, 0.22);
+  border: 1px solid #14507A;
   color: #4ade80;
 }
 .holo-loc-wrap {
@@ -1762,7 +1762,7 @@ body::before {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #090a0f;
+  background: #082538;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   padding: 8px 12px;
@@ -1893,8 +1893,8 @@ body::before {
   box-shadow: none !important;
 }
 .mrow.has-voted-border, .wrow.done, .ftx-row.confirmed-row {
-  border-color: rgba(16, 107, 60, 0.55) !important;
-  border-left: 3px solid #106B3C !important;
+  border-color: rgba(20,80,122, 0.55) !important;
+  border-left: 3px solid #14507A !important;
   background: #11151c !important;
 }
 
@@ -1914,25 +1914,25 @@ body::before {
 }
 
 .fi {
-  background: #090a0f !important;
+  background: #082538 !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 12px !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
 .fi:focus {
-  border-color: #106B3C !important;
-  box-shadow: 0 0 0 3px rgba(16, 107, 60, 0.25) !important;
+  border-color: #14507A !important;
+  box-shadow: 0 0 0 3px rgba(20,80,122, 0.25) !important;
 }
 
-/* Primary Action Button: Solid CC1 Green (#106B3C) */
+/* Primary Action Button: Solid CC1 Green (#14507A) */
 .btn, .btn-sm {
-  background: #106B3C !important;
+  background: #14507A !important;
   color: #ffffff !important;
   border: 1px solid rgba(40, 180, 104, 0.4) !important;
   border-radius: 14px !important;
   font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(16, 107, 60, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(20,80,122, 0.35) !important;
 }
 .btn:hover:not(:disabled), .btn-sm:hover:not(:disabled) {
   background: #148047 !important;
@@ -1948,7 +1948,7 @@ body::before {
   box-shadow: none !important;
 }
 .btn-ghost:hover, .sc-use-btn:hover {
-  border-color: #106B3C !important;
+  border-color: #14507A !important;
   color: #ffffff !important;
 }
 .secondary-header-action, #admin-panel-btn {
@@ -1966,7 +1966,7 @@ body::before {
   min-width: 54px;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #12141c;
+  background: #103C5A;
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text2);
   font-family: var(--font-sans);
@@ -1976,8 +1976,8 @@ body::before {
   transition: all 0.15s;
 }
 .preset-pill:hover {
-  background: #106B3C;
-  border-color: #106B3C;
+  background: #14507A;
+  border-color: #14507A;
   color: #ffffff;
 }
 
@@ -1994,8 +1994,8 @@ body::before {
   }
 }
 .sheet {
-  background: #0d0f14 !important;
-  border-top: 2px solid #106B3C !important;
+  background: #0B3048 !important;
+  border-top: 2px solid #14507A !important;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9) !important;
 }
 .sheet-handle {
@@ -2007,12 +2007,12 @@ body::before {
 
 /* Mobile Bottom Nav */
 .bnav {
-  background: rgba(12, 13, 18, 0.96) !important;
+  background: rgba(8,37,56, 0.96) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 .ni.active {
-  background: #106B3C !important;
-  color: #ffffff !important;
+  background: #14507A !important;
+  color: #B9F12F !important;
 }
 
 /* Hide Fee History Widget completely */
@@ -2026,7 +2026,7 @@ body::before {
 .confirm-glass-box {
   background: #0f1117;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top: 2px solid #106B3C;
+  border-top: 2px solid #14507A;
   border-radius: 22px;
   padding: 26px 24px 22px;
   max-width: 380px;
@@ -2041,7 +2041,7 @@ body::before {
   bottom: 22px;
   right: 22px;
   z-index: 9500;
-  background: #106B3C;
+  background: #14507A;
   border: 1px solid rgba(40, 180, 104, 0.45);
   border-radius: 999px;
   color: #ffffff;
@@ -2070,7 +2070,7 @@ body::before {
   max-width: calc(100vw - 28px);
   max-height: calc(100vh - 140px);
   overflow-y: auto;
-  background: #0d0f14;
+  background: #0B3048;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
   padding: 16px;
@@ -2114,8 +2114,8 @@ body::before {
   transition: all 0.15s;
 }
 .uip-btn:hover {
-  background: #106B3C;
-  border-color: #106B3C;
+  background: #14507A;
+  border-color: #14507A;
   color: #ffffff;
 }
 
@@ -2135,6 +2135,67 @@ body::before {
 }
 @media (min-width: 768px) {
   .dashboard-glass { padding: 40px 20px 20px !important; }
+}
+
+/* ═══════════ THEME NAVY · CREAM · LIME ═══════════
+   #0B3048 xanh dương chủ đạo · #F2F0E9 kem · #B9F12F xanh chuối nhấn */
+:root {
+  --navy:#0B3048; --navy-deep:#082538; --navy-mid:#103C5A; --navy-hi:#14507A;
+  --cream:#F2F0E9; --lime:#B9F12F;
+  --cc1:#14507A !important; --cc1-hover:#1A6496 !important; --cc1-light:#B9F12F !important;
+  --accent:#B9F12F !important; --accent2:#F2F0E9 !important; --accent3:#F2F0E9 !important;
+  --text:#F2F0E9 !important; --text2:rgba(242,240,233,.70) !important; --text3:rgba(242,240,233,.45) !important;
+  --muted:rgba(242,240,233,.55) !important;
+  --bg:rgba(11,48,72,.80) !important; --bg2:rgba(14,58,86,.94) !important; --bg3:rgba(16,64,95,.92) !important;
+  --card:rgba(242,240,233,.06) !important; --border:rgba(242,240,233,.13) !important;
+  --glass-1:rgba(242,240,233,.06); --glass-2:rgba(242,240,233,.10); --glass-3:rgba(242,240,233,.15);
+  --glass-border:rgba(242,240,233,.14); --glass-border-hi:rgba(242,240,233,.24);
+  --bg-overlay:rgba(8,37,56,.55) !important;
+  --purple:#F2F0E9 !important;
+}
+html, body, body[class] { background:#0B3048 !important; background-color:#0B3048 !important; }
+body { background-image:radial-gradient(900px 520px at 85% -8%, rgba(20,80,122,.75), transparent 62%),
+                        radial-gradient(700px 480px at -10% 105%, rgba(185,241,47,.07), transparent 60%),
+                        linear-gradient(180deg,#0B3048 0%,#082538 100%) !important;
+       background-attachment:fixed !important; color:var(--cream); }
+#bg-layer { opacity:.05 !important; }
+.btn { background:var(--lime) !important; color:#0B3048 !important; box-shadow:0 8px 22px rgba(185,241,47,.22) !important; }
+.btn:hover { filter:brightness(1.06); }
+button.btn[style]:not(#gqr-paid-btn), button.btn[style]:not(#gqr-paid-btn) i { color:#0B3048 !important; }
+button.btn[style]:not(#gqr-paid-btn) { background:var(--lime) !important; border:0 !important; }
+.btn-ghost { background:rgba(242,240,233,.08) !important; color:var(--cream) !important; border:1px solid rgba(242,240,233,.16) !important; }
+.tab.active { background:var(--lime) !important; color:#0B3048 !important; box-shadow:0 6px 18px rgba(185,241,47,.22) !important; }
+.tab.active i { color:#0B3048 !important; }
+.logo span { color:var(--lime) !important; text-shadow:none !important; }
+.fi:focus { border-color:rgba(185,241,47,.7) !important; box-shadow:0 0 0 4px rgba(185,241,47,.14) !important; }
+.dash-stat-val, .dash-stat-val[style] { color:var(--cream) !important; }
+.dash-stat-icon { color:var(--lime) !important; background:rgba(185,241,47,.12) !important; border-color:rgba(185,241,47,.35) !important; }
+.dash-stat:first-child { border-left-color:var(--lime) !important; }
+[style*="#F2F0E9"], [style*="#B9F12F"], [style*="#F2F0E9"] { color:var(--cream) !important; }
+.bnav .ni.active { color:var(--lime) !important; }
+
+/* ═══════════ HIỆU ỨNG CHUYỂN TRANG ═══════════ */
+@keyframes pgIn      { from{opacity:0; transform:translate3d(var(--px,28px),0,0) scale(.985)} to{opacity:1; transform:none} }
+@keyframes riseIn    { from{opacity:0; transform:translate3d(0,16px,0)} to{opacity:1; transform:none} }
+@keyframes navPop    { 0%{transform:scale(.82)} 60%{transform:scale(1.12)} 100%{transform:scale(1)} }
+.page.active { animation:pgIn .42s cubic-bezier(.22,1,.36,1) both; will-change:transform,opacity; }
+body[data-dir="back"] .page.active { --px:-28px; }
+.page.active .content > *, .page.active .hdr + * > * { animation:riseIn .5s cubic-bezier(.22,1,.36,1) both; }
+.page.active .content > *:nth-child(1){animation-delay:.04s}
+.page.active .content > *:nth-child(2){animation-delay:.09s}
+.page.active .content > *:nth-child(3){animation-delay:.14s}
+.page.active .content > *:nth-child(4){animation-delay:.19s}
+.page.active .content > *:nth-child(5){animation-delay:.24s}
+.page.active .content > *:nth-child(n+6){animation-delay:.28s}
+#home-list > * { animation:riseIn .45s cubic-bezier(.22,1,.36,1) both; }
+#home-list > *:nth-child(2){animation-delay:.06s} #home-list > *:nth-child(3){animation-delay:.12s}
+#home-list > *:nth-child(4){animation-delay:.18s} #home-list > *:nth-child(n+5){animation-delay:.22s}
+.bnav .ni.active i { animation:navPop .38s ease-out; }
+.btn, .btn-ghost, .tab, .dash-stat { transition:transform .18s ease, filter .18s ease, background .2s ease, box-shadow .2s ease; }
+.btn:active, .btn-ghost:active, .tab:active { transform:scale(.96); }
+@media (hover:hover) { .dash-stat:hover { transform:translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .page.active, .page.active .content > *, #home-list > *, .bnav .ni.active i { animation:none !important; }
 }
 </style>
 </head>
@@ -2172,11 +2233,11 @@ body::before {
     <div style="margin-top:8px;display:flex;gap:8px">
       <div style="flex:1;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:6px 10px">
         <div style="font-size:9px;color:var(--muted)">Quỹ tôi</div>
-        <div id="mob-sidebar-balance" style="font-size:14px;font-weight:800;color:#bf9eff">—</div>
+        <div id="mob-sidebar-balance" style="font-size:14px;font-weight:800;color:#F2F0E9">—</div>
       </div>
       <div style="flex:1;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:6px 10px">
         <div style="font-size:9px;color:var(--muted)">Quỹ tổng</div>
-        <div id="mob-sidebar-total" style="font-size:14px;font-weight:800;color:#bf9eff">—</div>
+        <div id="mob-sidebar-total" style="font-size:14px;font-weight:800;color:#F2F0E9">—</div>
       </div>
     </div>
   </div>
@@ -2230,11 +2291,11 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap">
       <div style="display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:6px 10px;flex:1">
         <span style="font-size:10px;color:var(--muted)">Quỹ của tôi</span>
-        <span id="sidebar-balance" style="font-size:15px;font-weight:800;color:#bf9eff">—</span>
+        <span id="sidebar-balance" style="font-size:15px;font-weight:800;color:#F2F0E9">—</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:6px 10px;flex:1">
         <span style="font-size:10px;color:var(--muted)">Quỹ tổng</span>
-        <span id="sidebar-total-fund" style="font-size:15px;font-weight:800;color:#bf9eff">—</span>
+        <span id="sidebar-total-fund" style="font-size:15px;font-weight:800;color:#F2F0E9">—</span>
       </div>
     </div>
     <div id="sidebar-sc-spend" style="display:none;margin-top:6px;align-items:center;gap:4px;flex-wrap:wrap">
@@ -2280,7 +2341,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
      TRANG: LOADING SPLASH
 ══════════════════════════════ -->
 <div class="page active" id="pg-splash" style="background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:16px">
-  <svg viewBox="0 0 48 48" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.9"><circle cx="24" cy="36" r="7" fill="#c8ff47" opacity=".9"/><line x1="24" y1="29" x2="24" y2="10" stroke="#c8ff47" stroke-width="2.5" stroke-linecap="round"/><line x1="24" y1="10" x2="14" y2="4" stroke="#c8ff47" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="19" y2="3" stroke="#c8ff47" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="24" y2="2" stroke="#c8ff47" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="29" y2="3" stroke="#c8ff47" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="34" y2="4" stroke="#c8ff47" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+  <svg viewBox="0 0 48 48" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.9"><circle cx="24" cy="36" r="7" fill="#B9F12F" opacity=".9"/><line x1="24" y1="29" x2="24" y2="10" stroke="#B9F12F" stroke-width="2.5" stroke-linecap="round"/><line x1="24" y1="10" x2="14" y2="4" stroke="#B9F12F" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="19" y2="3" stroke="#B9F12F" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="24" y2="2" stroke="#B9F12F" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="29" y2="3" stroke="#B9F12F" stroke-width="2" stroke-linecap="round" opacity=".7"/><line x1="24" y1="10" x2="34" y2="4" stroke="#B9F12F" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
   <div class="spin"></div>
 </div>
 
@@ -2300,7 +2361,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     </div>
 
     <!-- Quick login card (hiện khi có tài khoản đã lưu) -->
-    <div id="quick-login-card" style="display:none;background:rgba(31,157,92,.06);border:0.5px solid rgba(31,157,92,.22);border-radius:20px;backdrop-filter:blur(20px);padding:16px;margin-bottom:20px">
+    <div id="quick-login-card" style="display:none;background:rgba(185,241,47,.06);border:0.5px solid rgba(185,241,47,.22);border-radius:20px;backdrop-filter:blur(20px);padding:16px;margin-bottom:20px">
       <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Tài khoản gần đây</div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
         <div id="ql-avatar" class="av" style="width:44px;height:44px;font-size:16px;flex-shrink:0"></div>
@@ -2348,8 +2409,8 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
           <input type="checkbox" id="remember-me" checked
             style="position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0">
           <div id="remember-box"
-            style="width:20px;height:20px;border-radius:6px;border:2px solid rgba(31,157,92,.5);
-            background:rgba(31,157,92,.12);display:flex;align-items:center;justify-content:center;
+            style="width:20px;height:20px;border-radius:6px;border:2px solid rgba(185,241,47,.5);
+            background:rgba(185,241,47,.12);display:flex;align-items:center;justify-content:center;
             transition:all .15s;font-size:12px;color:var(--accent)">✓</div>
         </div>
         <span style="font-size:13px;color:var(--text2)">Ghi nhớ đăng nhập trên thiết bị này</span>
@@ -2385,10 +2446,10 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
       <!-- Cột phải: Số liệu dạng list -->
       <div class="dash-stats">
         <div class="dash-stat">
-          <i class="ph-bold ph-bank dash-stat-icon" style="color:#bf9eff"></i>
+          <i class="ph-bold ph-bank dash-stat-icon" style="color:#F2F0E9"></i>
           <div class="dash-stat-text">
             <span class="dash-stat-lbl">Quỹ tôi</span>
-            <span class="dash-stat-val" id="home-balance" style="color:#bf9eff">—</span>
+            <span class="dash-stat-val" id="home-balance" style="color:#F2F0E9">—</span>
           </div>
         </div>
         <div class="dash-stat">
@@ -2408,7 +2469,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
       </div>
     </div>
     <!-- Tabs: Đang mở / Của tôi -->
-    <div class="tabs" style="margin-bottom:16px;position:sticky;top:0;z-index:10;background:rgba(13,15,20,0.80);backdrop-filter:blur(10px);padding:8px 0 4px;margin-top:-8px">
+    <div class="tabs" style="margin-bottom:16px;position:sticky;top:0;z-index:10;background:rgba(11,48,72,0.80);backdrop-filter:blur(10px);padding:8px 0 4px;margin-top:-8px">
       <button class="tab active" id="tab-open" onclick="switchHomeTab('open')"><i class="ph-bold ph-calendar-check"></i> Đang mở</button>
       <button class="tab" id="tab-mine" onclick="switchHomeTab('mine')"><i class="ph-bold ph-bookmark-simple"></i> Của tôi</button>
       <button class="tab" id="tab-all" onclick="switchHomeTab('all')" style="display:none"><i class="ph-bold ph-folder-open"></i> Tất cả</button>
@@ -2481,8 +2542,8 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
         <button class="btn-ghost" style="padding:7px 12px;font-size:12px" onclick="openEditSheet()"><i class="ph-bold ph-pencil-simple"></i> Sửa</button>
       </div>
       <div id="host-close-btn" style="display:none;display:flex;gap:6px">
-        <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:var(--accent2);border-color:rgba(71,212,255,.35)" onclick="doCloseBinhChon()"><i class="ph-bold ph-lock-simple"></i> Khóa BC</button>
-        <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:var(--accent);border-color:rgba(31,157,92,.35)" onclick="doClose()"><i class="ph-bold ph-money"></i> Chia tiền</button>
+        <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:var(--accent2);border-color:rgba(242,240,233,.35)" onclick="doCloseBinhChon()"><i class="ph-bold ph-lock-simple"></i> Khóa BC</button>
+        <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:var(--accent);border-color:rgba(185,241,47,.35)" onclick="doClose()"><i class="ph-bold ph-money"></i> Chia tiền</button>
       </div>
       <div id="host-cancel-btn" style="display:none">
         <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:var(--red);border-color:rgba(239,68,68,.3)" onclick="openCancelModal()"><i class="ph-bold ph-trash"></i> Huỷ</button>
@@ -2510,7 +2571,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     <!-- Tabs: Bình chọn / Đã xác nhận / Chi phí -->
     <div class="tabs" id="session-tabs" style="display:grid;grid-template-columns:1fr 1fr 1fr">
       <button class="tab active" id="stab-vote" onclick="switchSessionTab('vote')"><i class="ph-bold ph-check-square"></i> Bình chọn</button>
-      <button class="tab" id="stab-voted" onclick="switchSessionTab('voted')"><i class="ph-bold ph-check-circle"></i> Đã vote <span id="voted-count-badge" style="background:rgba(31,157,92,.2);color:var(--accent);border-radius:10px;padding:1px 6px;font-size:10px;margin-left:2px"></span></button>
+      <button class="tab" id="stab-voted" onclick="switchSessionTab('voted')"><i class="ph-bold ph-check-circle"></i> Đã vote <span id="voted-count-badge" style="background:rgba(185,241,47,.2);color:var(--accent);border-radius:10px;padding:1px 6px;font-size:10px;margin-left:2px"></span></button>
       <button class="tab" id="stab-exp" onclick="switchSessionTab('exp')"><i class="ph-bold ph-coins"></i> Chi phí</button>
     </div>
 
@@ -2560,7 +2621,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     <div id="tab-pane-exp" style="display:none">
       <div id="exp-host-add" style="display:none;margin-bottom:14px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" onclick="openExpenseSheet()" style="flex:1;background:rgba(31,157,92,.10);border:0.5px solid rgba(31,157,92,.28);color:var(--accent);border-radius:var(--r-pill)">
+          <button class="btn" onclick="openExpenseSheet()" style="flex:1;background:rgba(185,241,47,.10);border:0.5px solid rgba(185,241,47,.28);color:var(--accent);border-radius:var(--r-pill)">
             + Thêm khoản chi phí
           </button>
           <button class="sc-use-btn" id="sc-session-btn" onclick="openUseShuttlecockSheet()" title="Ghi số cầu đã dùng">
@@ -2770,7 +2831,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
   <div class="hdr">
     <div style="flex:1"><div class="hdr-title">Quỹ của tôi</div></div>
     <div id="admin-panel-btn" style="display:none">
-      <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:#bf9eff;border-color:rgba(167,139,250,.3)"
+      <button class="btn-ghost" style="padding:7px 12px;font-size:12px;color:#F2F0E9;border-color:rgba(185,241,47,.3)"
         onclick="goPage('pg-admin')"><i class="ph-bold ph-key"></i> Admin</button>
     </div>
   </div>
@@ -2782,7 +2843,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
       <div style="color:var(--muted);font-size:12px;margin-top:6px" id="fund-status-text"></div>
       <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between">
         <span style="color:var(--muted);font-size:12px"><i class="ph-bold ph-bank"></i> Tổng quỹ chung</span>
-        <span id="fund-total-all" style="font-size:14px;font-weight:700;color:#bf9eff">—</span>
+        <span id="fund-total-all" style="font-size:14px;font-weight:700;color:#F2F0E9">—</span>
       </div>
       <!-- Cầu tồn kho chưa phân bổ -->
       <div id="fund-sc-spend" style="display:none;margin-top:5px">
@@ -2790,13 +2851,13 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
           <span style="color:var(--accent2);font-size:11px"><i class="ph ph-archive"></i> Cầu tồn kho chưa phân bổ</span>
           <span id="fund-sc-unallocated-val" style="font-size:12px;font-weight:600;color:var(--accent2)">—</span>
         </div>
-        <div style="font-size:10px;color:rgba(71,212,255,0.5)">Tiền cầu còn trong kho · chưa tính vào buổi nào</div>
+        <div style="font-size:10px;color:rgba(242,240,233,0.5)">Tiền cầu còn trong kho · chưa tính vào buổi nào</div>
       </div>
     </div>
 
     <!-- Nút đóng quỹ -->
     <button class="btn" onclick="openDepositSheet()"
-      style="background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.35);color:#bf9eff;margin-bottom:16px">
+      style="background:rgba(185,241,47,.15);border:1px solid rgba(185,241,47,.35);color:#F2F0E9;margin-bottom:16px">
       + Đóng quỹ
     </button>
 
@@ -2862,7 +2923,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
   </div>
   <div class="content">
     <!-- Tổng quỹ -->
-    <div class="fund-hero" style="background:linear-gradient(135deg,#0e1a20,#081018);border-color:rgba(71,212,255,.2)">
+    <div class="fund-hero" style="background:linear-gradient(135deg,#0e1a20,#081018);border-color:rgba(242,240,233,.2)">
       <div style="color:var(--muted);font-size:12px;margin-bottom:4px">Tổng quỹ</div>
       <div class="fund-bal" id="admin-total-fund" style="color:var(--accent2)">—</div>
       <div style="color:var(--muted);font-size:12px;margin-top:4px" id="admin-fund-sub"></div>
@@ -2909,7 +2970,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
         <label class="fl">Ghi chú (tuỳ chọn)</label>
         <input class="fi" id="dep-note" type="text" placeholder="VD: Đóng quỹ tháng 3">
       </div>
-      <button class="btn" onclick="startDeposit()" style="background:#a78bfa;color:#0a0520">
+      <button class="btn" onclick="startDeposit()" style="background:#B9F12F;color:#0a0520">
         <i class="ph-bold ph-qr-code"></i> Tạo mã QR chuyển khoản
       </button>
     </div>
@@ -2925,7 +2986,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
       <!-- Số tiền -->
       <div style="text-align:center;margin-bottom:14px">
         <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Số tiền cần chuyển</div>
-        <div id="dep-qr-amount" style="font-size:28px;font-weight:800;color:#bf9eff"></div>
+        <div id="dep-qr-amount" style="font-size:28px;font-weight:800;color:#F2F0E9"></div>
       </div>
 
       <!-- QR Code -->
@@ -2987,10 +3048,10 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     <div class="sheet-handle"></div>
     <div style="font-size:17px;font-weight:800;margin-bottom:6px">Chọn cách thanh toán</div>
     <div style="color:var(--muted);font-size:13px;margin-bottom:6px">Số tiền của bạn: <strong id="method-amount" style="color:var(--accent2)">—</strong></div>
-    <div style="color:var(--muted);font-size:12px;margin-bottom:18px">Số dư quỹ: <strong id="method-balance" style="color:#bf9eff">—</strong></div>
+    <div style="color:var(--muted);font-size:12px;margin-bottom:18px">Số dư quỹ: <strong id="method-balance" style="color:#F2F0E9">—</strong></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button onclick="choosePayMethod('transfer')"
-        style="padding:16px;border-radius:14px;background:rgba(71,212,255,.1);border:1px solid rgba(71,212,255,.3);
+        style="padding:16px;border-radius:14px;background:rgba(242,240,233,.1);border:1px solid rgba(242,240,233,.3);
         color:var(--accent2);font-family:'Be Vietnam Pro',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
         display:flex;align-items:center;gap:10px">
         <i class="ph-bold ph-money-wavy" style="font-size:22px"></i>
@@ -3000,8 +3061,8 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
         </div>
       </button>
       <button id="fund-pay-btn" onclick="choosePayMethod('fund')"
-        style="padding:16px;border-radius:14px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);
-        color:#bf9eff;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
+        style="padding:16px;border-radius:14px;background:rgba(185,241,47,.1);border:1px solid rgba(185,241,47,.3);
+        color:#F2F0E9;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;font-weight:700;cursor:pointer;
         display:flex;align-items:center;gap:10px">
         <i class="ph-bold ph-bank" style="font-size:22px"></i>
         <div style="text-align:left">
@@ -3027,7 +3088,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
     <div id="lf-debt" style="font-size:12px;color:var(--muted);margin-bottom:24px"></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button onclick="closeLowFundModal();goPage('pg-fund');openDepositSheet()"
-        style="width:100%;padding:14px;border-radius:14px;background:#a78bfa;border:none;
+        style="width:100%;padding:14px;border-radius:14px;background:#B9F12F;border:none;
         color:#0a0520;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;font-weight:700;cursor:pointer">
         <i class="ph-bold ph-bank"></i> Đóng quỹ ngay
       </button>
@@ -3338,6 +3399,11 @@ function goPage(id) {
     toast('Chỉ admin mới được vào trang này', 'err');
     id = 'pg-home';
   }
+  // Hướng chuyển trang: tiến (từ phải) / lùi (từ trái) theo thứ tự thanh điều hướng
+  { const order = ['pg-home','pg-fund','pg-create','pg-admin'];
+    const cur = document.querySelector('.page.active')?.id;
+    const ci = order.indexOf(cur), ni = order.indexOf(id);
+    document.body.dataset.dir = (ci >= 0 && ni >= 0 && ni < ci) ? 'back' : 'fwd'; }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
@@ -3405,7 +3471,7 @@ function fmtD(iso) {
   return new Date(iso).toLocaleString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
 function initials(name) { return (name||'?').split(' ').map(w=>w[0]).slice(-2).join('').toUpperCase(); }
-const AVC = ['rgba(31,157,92,.2)','rgba(71,212,255,.2)','rgba(255,107,71,.2)','rgba(167,139,250,.2)','rgba(251,146,60,.2)','rgba(52,211,153,.2)'];
+const AVC = ['rgba(185,241,47,.2)','rgba(242,240,233,.2)','rgba(255,107,71,.2)','rgba(185,241,47,.2)','rgba(251,146,60,.2)','rgba(52,211,153,.2)'];
 function ac(str) { let h=0; for(let c of (str||'')) h=(h*31+c.charCodeAt(0))&0xffff; return AVC[h%AVC.length]; }
 function fmtPhoneInput(el) {
   // Chỉ giữ số
@@ -3534,7 +3600,7 @@ async function refreshAllFund() {
       // (cầu đã dùng thì thành viên đã bị trừ tiền rồi → không trừ nữa)
       const inventoryValue = (scState.inStockItems || []).reduce((s, i) => s + (i.price || 0), 0);
       const total = profileTotal - inventoryValue;
-      const color = total < 0 ? 'var(--red)' : '#bf9eff';
+      const color = total < 0 ? 'var(--red)' : '#F2F0E9';
       const text  = (total < 0 ? '-' : '') + fmt(Math.abs(total));
       ['sidebar-total-fund', 'home-total-fund', 'fund-total-all'].forEach(id => {
         const el = document.getElementById(id);
@@ -3788,9 +3854,9 @@ function renderSessionCard(s, confirmedCount=0, totalCount=0, iVoted=false, gues
   const isCancelled = s.status === 'cancelled';
   let statusClass = 'holo-st-locked', statusText = 'Đã khóa sổ', glowColor = '#64748b';
   if (iVoted && isVoting) {
-    statusClass = 'holo-st-voted'; statusText = '✓ Đã đăng ký'; glowColor = '#1f9d5c';
+    statusClass = 'holo-st-voted'; statusText = '✓ Đã đăng ký'; glowColor = '#B9F12F';
   } else if (isVoting) {
-    statusClass = 'holo-st-open'; statusText = 'Đang mở đăng ký'; glowColor = '#1f9d5c';
+    statusClass = 'holo-st-open'; statusText = 'Đang mở đăng ký'; glowColor = '#B9F12F';
   } else if (isCancelled) {
     statusClass = 'holo-st-cancel'; statusText = 'Đã huỷ buổi'; glowColor = '#ff3864';
   }
@@ -3799,7 +3865,7 @@ function renderSessionCard(s, confirmedCount=0, totalCount=0, iVoted=false, gues
   const totalPpl  = confirmedCount + guestCount;
   const pct       = Math.min(100, Math.round(totalPpl / maxP * 100));
   const remaining = maxP - totalPpl;
-  const ringColor = pct >= 90 ? '#ef4444' : pct >= 65 ? '#f59e0b' : '#1f9d5c';
+  const ringColor = pct >= 90 ? '#ef4444' : pct >= 65 ? '#f59e0b' : '#B9F12F';
   const remainText = isVoting && remaining > 0 ? `Còn ${remaining} chỗ trống` : isVoting && remaining <= 0 ? 'Đã đủ người' : 'Đã chốt sổ';
 
   // SVG Circular Hologram Ring Gauge (Sci-Fi Light Dial)
@@ -4013,7 +4079,7 @@ function renderSession() {
   const _slHref = locBuildHref(session.location);
   if (_slName && _slHref) {
     _slEl.innerHTML = `<a href="${_slHref}" target="_blank" rel="noopener"
-      style="color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(71,212,255,.4);cursor:pointer">
+      style="color:var(--accent2);text-decoration:none;border-bottom:1px dashed rgba(242,240,233,.4);cursor:pointer">
       <i class="ph-bold ph-map-pin"></i> ${_slName}</a>`;
   } else {
     _slEl.textContent = _slName || '—';
@@ -4075,7 +4141,7 @@ function renderSession() {
     reopenBtn = document.createElement('button');
     reopenBtn.id = 'btn-reopen-vote';
     reopenBtn.className = 'btn-ghost';
-    reopenBtn.style.cssText = 'padding:7px 12px;font-size:12px;color:var(--accent2);border-color:rgba(71,212,255,.35)';
+    reopenBtn.style.cssText = 'padding:7px 12px;font-size:12px;color:var(--accent2);border-color:rgba(242,240,233,.35)';
     reopenBtn.innerHTML = '<i class="ph-bold ph-lock-open"></i> Mở lại BC';
     reopenBtn.onclick = doReopenVote;
     document.getElementById('host-close-btn').appendChild(reopenBtn);
@@ -4139,7 +4205,7 @@ function renderSession() {
         <button onclick="adminToggleVote('${uid}')"
           style="padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
           ${joined
-            ? 'background:rgba(31,157,92,.12);border:1px solid rgba(31,157,92,.35);color:var(--accent)'
+            ? 'background:rgba(185,241,47,.12);border:1px solid rgba(185,241,47,.35);color:var(--accent)'
             : 'background:rgba(107,114,128,.08);border:1px solid rgba(107,114,128,.2);color:var(--muted)'}">
           ${joined ? '<i class="ph-bold ph-check"></i> Tham gia' : '<i class="ph-bold ph-circle"></i> Xác nhận'}
         </button>
@@ -4155,7 +4221,7 @@ function renderSession() {
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <span style="font-size:14px;font-weight:600">${esc(name)}</span>
-            ${isMe ? '<span style="background:rgba(71,212,255,.15);color:var(--accent2);font-size:10px;padding:1px 7px;border-radius:10px;font-weight:600">Bạn</span>' : ''}
+            ${isMe ? '<span style="background:rgba(242,240,233,.15);color:var(--accent2);font-size:10px;padding:1px 7px;border-radius:10px;font-weight:600">Bạn</span>' : ''}
           </div>
           <div style="font-size:12px;margin-top:3px;color:${joined ? 'var(--green)' : 'var(--muted)'}">
             ${joined ? '✓ Đã xác nhận tham gia' : '○ Chưa xác nhận'}
@@ -4177,7 +4243,7 @@ function renderSession() {
           <i class="ph-bold ph-lock-simple"></i> Đã đủ ${session.max_players}/${session.max_players} người — không thể thêm</div>`
       : `<button onclick="openAddMemberSheet()"
           style="margin-top:8px;width:100%;padding:11px;border-radius:12px;
-          background:rgba(71,212,255,.08);border:1px dashed rgba(71,212,255,.3);
+          background:rgba(242,240,233,.08);border:1px dashed rgba(242,240,233,.3);
           color:var(--accent2);font-family:'Be Vietnam Pro',sans-serif;font-size:13px;
           font-weight:700;cursor:pointer">+ Thêm thành viên (còn ${slotsLeft} chỗ)</button>`
   ) : '';
@@ -4203,7 +4269,7 @@ function renderSession() {
           <div style="flex:1">
             <div style="font-size:14px;font-weight:600">
               ${esc(m.profiles?.name||'?')}
-              ${m.user_id===me.id ? ' <span style="background:rgba(71,212,255,.15);color:var(--accent2);font-size:10px;padding:1px 6px;border-radius:8px">Bạn</span>' : ''}
+              ${m.user_id===me.id ? ' <span style="background:rgba(242,240,233,.15);color:var(--accent2);font-size:10px;padding:1px 6px;border-radius:8px">Bạn</span>' : ''}
             </div>
             <div style="font-size:11px;color:var(--green);margin-top:2px">✓ Xác nhận tham gia</div>
           </div>
@@ -4460,7 +4526,7 @@ function renderAddMemberList(q) {
     const picked = pendingAddIds.has(p.id);
     return `
     <div style="display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border);
-      ${picked ? 'background:rgba(31,157,92,.04);border-radius:10px;' : ''}">
+      ${picked ? 'background:rgba(185,241,47,.04);border-radius:10px;' : ''}">
       <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px;flex-shrink:0">${esc(initials(p.name))}</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:600">${esc(p.name)}</div>
@@ -4470,8 +4536,8 @@ function renderAddMemberList(q) {
         style="flex-shrink:0;padding:7px 14px;border-radius:10px;font-family:'Be Vietnam Pro',sans-serif;
         font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;white-space:nowrap;
         ${picked
-          ? 'background:rgba(31,157,92,.15);border:1px solid rgba(31,157,92,.45);color:var(--accent)'
-          : 'background:rgba(71,212,255,.12);border:1px solid rgba(71,212,255,.3);color:var(--accent2)'}">
+          ? 'background:rgba(185,241,47,.15);border:1px solid rgba(185,241,47,.45);color:var(--accent)'
+          : 'background:rgba(242,240,233,.12);border:1px solid rgba(242,240,233,.3);color:var(--accent2)'}">
         ${picked ? '✓ Đã chọn' : '+ Chọn'}
       </button>
     </div>`;
@@ -5397,7 +5463,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
             <span style="font-size:28px">✅</span>
             <div style="flex:1">
               <div style="font-size:15px;font-weight:700;color:var(--green)">Đã thanh toán
-                ${myPay.paid_method==='fund' ? '<span style="font-size:11px;background:rgba(167,139,250,.2);color:#bf9eff;border-radius:8px;padding:1px 7px;margin-left:6px">Quỹ</span>' : ''}
+                ${myPay.paid_method==='fund' ? '<span style="font-size:11px;background:rgba(185,241,47,.2);color:#F2F0E9;border-radius:8px;padding:1px 7px;margin-left:6px">Quỹ</span>' : ''}
               </div>
               <div style="font-size:12px;color:var(--muted);margin-top:1px">
                 ${myPay.amount < 0 ? 'Hoàn lại + ' + fmt(-myPay.amount) : fmt(myPay.amount)} · ${myPay.paid_at ? new Date(myPay.paid_at).toLocaleString('vi-VN') : ''}
@@ -5552,7 +5618,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
               <span style="font-weight:600;font-size:14px">${esc(p.profiles?.name||'?')}</span>
-              ${isMe ? '<span style="background:rgba(71,212,255,.15);color:var(--accent2);font-size:10px;padding:1px 6px;border-radius:8px">Bạn</span>' : ''}
+              ${isMe ? '<span style="background:rgba(242,240,233,.15);color:var(--accent2);font-size:10px;padding:1px 6px;border-radius:8px">Bạn</span>' : ''}
             </div>
             <div style="color:${p.amount < 0 ? 'var(--green)' : 'var(--accent2)'};font-size:14px;font-weight:700;margin-top:2px">${p.amount < 0 ? '+ ' + fmt(-p.amount) + ' (hoàn)' : fmt(p.amount)}</div>
             ${bdHtml}
@@ -5593,7 +5659,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
       const assignedMember = gp.profiles; // joined via assigned_to_user_id
       const assignedHtml = assignedMember
         ? `<div style="display:flex;align-items:center;gap:5px;margin-top:6px;
-              padding:5px 8px;background:rgba(71,212,255,.07);border:1px solid rgba(71,212,255,.2);border-radius:8px">
+              padding:5px 8px;background:rgba(242,240,233,.07);border:1px solid rgba(242,240,233,.2);border-radius:8px">
             <i class="ph-bold ph-user" style="font-size:11px"></i>
             <span style="font-size:11px;color:var(--accent2);font-weight:600">${esc(assignedMember.name)}</span>
             <span style="font-size:10px;color:var(--muted)">phụ trách thu</span>
@@ -5603,13 +5669,13 @@ async function openPayment(promptUpload = false, navigateTo = true) {
           </div>`
         : `<button onclick="openAssignGuestSheet('${gp.id}','${escJs(gname)}',${gp.amount})"
               style="margin-top:6px;width:100%;padding:6px 10px;border-radius:8px;
-              background:rgba(71,212,255,.07);border:1px solid rgba(71,212,255,.2);color:var(--accent2);
+              background:rgba(242,240,233,.07);border:1px solid rgba(242,240,233,.2);color:var(--accent2);
               font-family:'Be Vietnam Pro',sans-serif;font-size:11px;font-weight:600;cursor:pointer;text-align:left">
               <i class="ph-bold ph-user-check"></i> Gán cho thành viên bảo lãnh
           </button>`;
 
       return `
-        <div class="card guest-pay-row" style="cursor:default;${gp.assigned_to_user_id ? 'border-color:rgba(71,212,255,.2)' : ''}">
+        <div class="card guest-pay-row" style="cursor:default;${gp.assigned_to_user_id ? 'border-color:rgba(242,240,233,.2)' : ''}">
           <div style="display:flex;align-items:flex-start;gap:10px">
             <div style="width:38px;height:38px;border-radius:50%;background:rgba(255,107,71,.2);
               display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
@@ -5631,7 +5697,7 @@ async function openPayment(promptUpload = false, navigateTo = true) {
                     style="background:none;border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;
                     padding:5px 10px;font-size:11px;cursor:pointer;white-space:nowrap">✕ Huỷ</button>`
                 : `<button onclick="openGuestQrSheet('${gp.id}','${escJs(gname)}',${gp.amount})"
-                    style="background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);color:#bf9eff;border-radius:8px;
+                    style="background:rgba(185,241,47,.12);border:1px solid rgba(185,241,47,.35);color:#F2F0E9;border-radius:8px;
                     padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap"><i class="ph-bold ph-qr-code"></i> Tạo QR</button>
                    <button onclick="toggleGuestPaid('${gp.id}',false)"
                     style="background:none;border:1px solid rgba(34,197,94,.3);color:var(--green);border-radius:8px;
@@ -6047,7 +6113,7 @@ async function confirmTransfer() {
 // FUND PAGE (thành viên)
 // ─────────────────────────────────────
 function updateBalanceDisplay(bal) {
-  const color = bal < 0 ? 'var(--red)' : bal === 0 ? 'var(--muted)' : '#a78bfa';
+  const color = bal < 0 ? 'var(--red)' : bal === 0 ? 'var(--muted)' : '#B9F12F';
   const text  = (bal < 0 ? '-' : '') + fmt(Math.abs(bal));
   const sb = document.getElementById('sidebar-balance');
   const hb = document.getElementById('home-balance');
@@ -6119,7 +6185,7 @@ async function loadFundPage() {
   const totalEl = document.getElementById('fund-total-all');
   if (totalEl) {
     totalEl.textContent = (totalFund < 0 ? '-' : '') + fmt(Math.abs(totalFund));
-    totalEl.style.color = totalFund < 0 ? 'var(--red)' : '#bf9eff';
+    totalEl.style.color = totalFund < 0 ? 'var(--red)' : '#F2F0E9';
   }
   // Hiển thị tồn kho cầu chưa phân bổ (scState đã load ở trên)
   const scSpendEl = document.getElementById('fund-sc-spend');
@@ -6481,9 +6547,9 @@ function onAdjSCNewChange() {
   if (delta !== 0) {
     const sign = delta > 0 ? '+' : '';
     preview.textContent = `Thay đổi: ${sign}${delta} trái (${remaining} → ${newVal})`;
-    preview.style.background = delta > 0 ? 'rgba(31,157,92,0.10)' : 'rgba(255,69,58,0.10)';
+    preview.style.background = delta > 0 ? 'rgba(185,241,47,0.10)' : 'rgba(255,69,58,0.10)';
     preview.style.color = delta > 0 ? 'var(--accent)' : 'var(--red)';
-    preview.style.border = delta > 0 ? '0.5px solid rgba(31,157,92,0.25)' : '0.5px solid rgba(255,69,58,0.25)';
+    preview.style.border = delta > 0 ? '0.5px solid rgba(185,241,47,0.25)' : '0.5px solid rgba(255,69,58,0.25)';
     preview.style.display = '';
   } else {
     preview.style.display = 'none';
@@ -7073,7 +7139,7 @@ function renderFundTxnList(txns, el, showUser) {
            font-size:11px;color:var(--muted);cursor:pointer;margin-top:6px"><i class="ph-bold ph-image"></i> Xem hóa đơn</button>` : '';
     // Icon & color
     const iconHtml = isSCBuy
-      ? `<div class="ftx-icon" style="background:rgba(31,157,92,0.12)"><i class="ph-bold ph-shuttlecock" style="font-size:16px;color:var(--accent)"></i></div>`
+      ? `<div class="ftx-icon" style="background:rgba(185,241,47,0.12)"><i class="ph-bold ph-shuttlecock" style="font-size:16px;color:var(--accent)"></i></div>`
       : isSCAdj
       ? `<div class="ftx-icon" style="background:rgba(191,90,242,0.12)"><i class="ph-bold ph-sliders" style="font-size:16px;color:var(--purple)"></i></div>`
       : `<div class="ftx-icon ${isIn?'ftx-in':t.status==='pending'?'ftx-pend':'ftx-out'}">${isIn?'↑':'↓'}</div>`;
@@ -7395,7 +7461,7 @@ function renderAdminMembers(profiles) {
               style="padding:6px 10px;border-radius:10px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:var(--green);font-family:'Be Vietnam Pro',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">
               <i class="ph-bold ph-plus-minus"></i> Cộng / Trừ
             </button>
-            <div style="font-size:16px;font-weight:800;color:${bal<0?'var(--red)':bal===0?'var(--muted)':'#a78bfa'}">${fmt(bal)}</div>
+            <div style="font-size:16px;font-weight:800;color:${bal<0?'var(--red)':bal===0?'var(--muted)':'#B9F12F'}">${fmt(bal)}</div>
             <span id="arrow-${p.id}" style="color:var(--muted);font-size:12px;transition:transform .2s">▼</span>
           </div>
         </div>
@@ -7564,8 +7630,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const box = document.getElementById('remember-box');
   if (cb && box) {
     cb.addEventListener('change', () => {
-      box.style.background = cb.checked ? 'rgba(31,157,92,.12)' : 'transparent';
-      box.style.borderColor = cb.checked ? 'rgba(31,157,92,.5)' : 'rgba(255,255,255,.15)';
+      box.style.background = cb.checked ? 'rgba(185,241,47,.12)' : 'transparent';
+      box.style.borderColor = cb.checked ? 'rgba(185,241,47,.5)' : 'rgba(255,255,255,.15)';
       box.textContent = cb.checked ? '✓' : '';
     });
   }
@@ -7668,7 +7734,7 @@ function renderDiscountRows(rates) {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px';
     row.innerHTML = `
-      <div style="width:24px;height:24px;border-radius:50%;background:rgba(31,157,92,.12);
+      <div style="width:24px;height:24px;border-radius:50%;background:rgba(185,241,47,.12);
         color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;
         justify-content:center;flex-shrink:0">${i+1}</div>
       <input type="number" value="${r}" min="0" max="100" step="0.5"
@@ -8010,7 +8076,7 @@ async function fetchGoongAC(inputId, q, dropdown, input) {
         ' style="padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06)"' +
         ' class="goong-ac-item"' +
         ' >' +
-        '<div style="font-size:13px;color:#f0f2f7;font-weight:600"><i class="ph-bold ph-map-pin" style="color:#c8ff47"></i> ' + main + '</div>' +
+        '<div style="font-size:13px;color:#f0f2f7;font-weight:600"><i class="ph-bold ph-map-pin" style="color:#B9F12F"></i> ' + main + '</div>' +
         (sub ? '<div style="font-size:11px;color:#6b7280;margin-top:2px">' + sub + '</div>' : '') +
         '</div>';
     }).join('');
@@ -8083,8 +8149,8 @@ function openMobileSidebar() {
   const b = document.getElementById('mob-sidebar-balance');
   const t = document.getElementById('mob-sidebar-total');
   if (n) n.textContent = name;
-  if (b) { b.textContent = bal; b.style.color = document.getElementById('home-balance')?.style?.color || '#bf9eff'; }
-  if (t) { t.textContent = tot; t.style.color = document.getElementById('home-total-fund')?.style?.color || '#bf9eff'; }
+  if (b) { b.textContent = bal; b.style.color = document.getElementById('home-balance')?.style?.color || '#F2F0E9'; }
+  if (t) { t.textContent = tot; t.style.color = document.getElementById('home-total-fund')?.style?.color || '#F2F0E9'; }
   // Show admin group if admin
   const adminG = document.getElementById('mob-admin-group');
   if (adminG) adminG.style.display = me?.is_admin ? '' : 'none';
@@ -8101,7 +8167,7 @@ function closeMobileSidebar() {
 <!-- Panel chỉnh ảnh nền (zoom + pan) -->
 <div id="bg-adjust-panel" style="
   display:none; position:fixed; bottom:100px; left:50%; transform:translateX(-50%);
-  background:rgba(15,17,24,0.96); backdrop-filter:blur(20px);
+  background:rgba(11,48,72,0.96); backdrop-filter:blur(20px);
   border:1px solid rgba(255,255,255,0.12); border-radius:20px;
   padding:16px 20px; z-index:9999; min-width:320px; max-width:92vw;
   box-shadow:0 8px 40px rgba(0,0,0,0.6);">
@@ -8117,7 +8183,7 @@ function closeMobileSidebar() {
       <span>Thu nhỏ / Phóng to</span><span id="bg-zoom-val">100%</span>
     </div>
     <input type="range" id="bg-zoom" min="30" max="300" value="100" step="1"
-      style="width:100%;accent-color:#c8ff47;cursor:pointer" oninput="onBgZoom(this.value)">
+      style="width:100%;accent-color:#B9F12F;cursor:pointer" oninput="onBgZoom(this.value)">
   </div>
 
   <!-- Pan X -->
@@ -8126,7 +8192,7 @@ function closeMobileSidebar() {
       <span>◀ Trái / Phải ▶</span><span id="bg-x-val">50%</span>
     </div>
     <input type="range" id="bg-x" min="0" max="100" value="50" step="1"
-      style="width:100%;accent-color:#c8ff47;cursor:pointer" oninput="onBgX(this.value)">
+      style="width:100%;accent-color:#B9F12F;cursor:pointer" oninput="onBgX(this.value)">
   </div>
 
   <!-- Pan Y -->
@@ -8135,7 +8201,7 @@ function closeMobileSidebar() {
       <span>▲ Lên / Xuống ▼</span><span id="bg-y-val">50%</span>
     </div>
     <input type="range" id="bg-y" min="0" max="100" value="50" step="1"
-      style="width:100%;accent-color:#c8ff47;cursor:pointer" oninput="onBgY(this.value)">
+      style="width:100%;accent-color:#B9F12F;cursor:pointer" oninput="onBgY(this.value)">
   </div>
 
   <div style="display:flex;gap:8px">
@@ -8145,7 +8211,7 @@ function closeMobileSidebar() {
       ↺ Reset
     </button>
     <button onclick="saveBgAdjust()" style="flex:2;padding:10px;border-radius:12px;
-      background:#c8ff47;border:none;color:#080d00;
+      background:#B9F12F;border:none;color:#080d00;
       font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:700;cursor:pointer">
       ✓ Lưu cho tất cả
     </button>
@@ -8164,7 +8230,7 @@ function closeMobileSidebar() {
   display:none; position:fixed; inset:0; z-index:10000;
   background:rgba(0,0,0,0.7); backdrop-filter:blur(6px);
   align-items:center; justify-content:center; padding:16px">
-  <div style="background:rgba(15,17,24,0.98); backdrop-filter:blur(20px);
+  <div style="background:rgba(11,48,72,0.98); backdrop-filter:blur(20px);
     border:1px solid rgba(255,255,255,0.12); border-radius:20px;
     padding:20px; width:100%; max-width:400px; max-height:88vh; overflow-y:auto;
     box-shadow:0 12px 60px rgba(0,0,0,0.7)">
@@ -8203,7 +8269,7 @@ function closeMobileSidebar() {
       </div>
       <div id="ds-rates-container"></div>
       <button onclick="addDiscountRow()" style="width:100%;padding:8px;margin-top:4px;
-        background:rgba(31,157,92,.07);border:1px dashed rgba(31,157,92,.3);
+        background:rgba(185,241,47,.07);border:1px dashed rgba(185,241,47,.3);
         border-radius:10px;color:var(--accent);font-family:'Be Vietnam Pro',sans-serif;
         font-size:13px;cursor:pointer">+ Thêm vị trí</button>
     </div>
@@ -8374,7 +8440,7 @@ function closeMobileSidebar() {
     </div>
 
     <!-- Summary -->
-    <div id="tube-summary" style="background:rgba(31,157,92,0.07);border:0.5px solid rgba(31,157,92,0.22);
+    <div id="tube-summary" style="background:rgba(185,241,47,0.07);border:0.5px solid rgba(185,241,47,0.22);
       border-radius:12px;padding:12px 14px;margin-bottom:18px">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px">
         <span style="color:var(--muted);font-size:12px">Tổng số trái</span>
@@ -8443,8 +8509,8 @@ function closeMobileSidebar() {
             font-size:11px;color:var(--muted);cursor:pointer">Bỏ chọn</button>
         </div>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;background:rgba(71,212,255,0.07);
-        border:0.5px solid rgba(71,212,255,0.2);border-radius:8px;padding:7px 10px">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;background:rgba(242,240,233,0.07);
+        border:0.5px solid rgba(242,240,233,0.2);border-radius:8px;padding:7px 10px">
         <i class="ph ph-info"></i> Bỏ tick người không đánh cầu — họ vẫn tính tiền sân bình thường
       </div>
       <div id="use-sc-member-list" style="max-height:180px;overflow-y:auto"></div>
@@ -8556,7 +8622,7 @@ function closeMobileSidebar() {
       ctx.lineWidth = Math.max(0.55, width * DPR);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.shadowColor = 'rgba(31,157,92,.78)';
+      ctx.shadowColor = 'rgba(185,241,47,.78)';
       ctx.shadowBlur = blur * DPR;
       ctx.beginPath();
       points.forEach((p, idx) => {
@@ -8571,8 +8637,8 @@ function closeMobileSidebar() {
       if (points.length < 3) return;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = 'rgba(31,157,92,.16)';
-      ctx.shadowColor = 'rgba(31,157,92,.28)';
+      ctx.fillStyle = 'rgba(185,241,47,.16)';
+      ctx.shadowColor = 'rgba(185,241,47,.28)';
       ctx.shadowBlur = 6 * DPR;
       ctx.beginPath();
       points.forEach((p, idx) => {
@@ -8616,16 +8682,16 @@ function closeMobileSidebar() {
       const a = Math.max(.22, Math.min(.92, .36 + near * .34));
 
       fillPoly(left.concat(right.slice().reverse()), spin, a * .16);
-      polyline(left, spin, 'rgba(31,157,92,.94)', 1.05, a, 8);
-      polyline(right, spin, 'rgba(31,157,92,.88)', .95, a * .88, 6);
+      polyline(left, spin, 'rgba(185,241,47,.94)', 1.05, a, 8);
+      polyline(right, spin, 'rgba(185,241,47,.88)', .95, a * .88, 6);
       polyline(center, spin, 'rgba(229,231,235,.98)', 1.18, a * .95, 9);
 
       // Lưới nhỏ trên từng cánh để thấy từng chi tiết đang xoay thật.
       for (let k=2; k<=7; k+=2) {
-        polyline([left[k], right[Math.max(0, k-1)]], spin, 'rgba(16,107,60,.58)', .55, a * .55, 4);
+        polyline([left[k], right[Math.max(0, k-1)]], spin, 'rgba(20,80,122,.58)', .55, a * .55, 4);
       }
       for (let k=2; k<=7; k+=2) {
-        polyline([right[k], left[Math.max(0, k-1)]], spin, 'rgba(71,212,255,.36)', .45, a * .38, 3);
+        polyline([right[k], left[Math.max(0, k-1)]], spin, 'rgba(242,240,233,.36)', .45, a * .38, 3);
       }
     }
 
@@ -8643,7 +8709,7 @@ function closeMobileSidebar() {
           const r = .28 + .27*u;
           pts.push({x:Math.cos(a)*r, y:Math.sin(a)*r, z});
         }
-        polyline(pts, spin, 'rgba(31,157,92,.76)', .65, .62, 5);
+        polyline(pts, spin, 'rgba(185,241,47,.76)', .65, .62, 5);
       }
     }
 
@@ -8652,8 +8718,8 @@ function closeMobileSidebar() {
       // Bóng lõi phía sau để đầu cầu có khối, không phẳng.
       const center = project({x:0,y:0,z:zc}, spin);
       const grd = ctx.createRadialGradient(center.x - 10*DPR, center.y - 10*DPR, 2*DPR, center.x, center.y, 34*DPR);
-      grd.addColorStop(0, 'rgba(16,107,60,.34)');
-      grd.addColorStop(.45, 'rgba(16,107,60,.12)');
+      grd.addColorStop(0, 'rgba(20,80,122,.34)');
+      grd.addColorStop(.45, 'rgba(20,80,122,.12)');
       grd.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
@@ -8679,7 +8745,7 @@ function closeMobileSidebar() {
           const rr = Math.cos(phi) * R;
           pts.push({x:Math.cos(a)*rr, y:Math.sin(a)*rr, z:zc + Math.sin(phi)*R});
         }
-        polyline(pts, spin, 'rgba(31,157,92,.68)', .45, .44, 4);
+        polyline(pts, spin, 'rgba(185,241,47,.68)', .45, .44, 4);
       }
       // Đai cổ tối + viền xanh.
       circle3D(-0.42, .44, spin, .92, 1.45);
@@ -8696,8 +8762,8 @@ function closeMobileSidebar() {
         const y = H*.50 + Math.sin(a*.84) * (p.r*.52*DPR) + Math.cos(p.z + t*.001) * 4 * DPR;
         const radius = p.s * DPR;
         ctx.globalAlpha = .18 + .38 * ((Math.sin(t*.002 + p.ph)+1)/2);
-        ctx.fillStyle = i % 4 === 0 ? 'rgba(31,157,92,.95)' : 'rgba(31,157,92,.95)';
-        ctx.shadowColor = 'rgba(31,157,92,.85)';
+        ctx.fillStyle = i % 4 === 0 ? 'rgba(185,241,47,.95)' : 'rgba(185,241,47,.95)';
+        ctx.shadowColor = 'rgba(185,241,47,.85)';
         ctx.shadowBlur = 9 * DPR;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, Math.PI*2);
@@ -8715,8 +8781,8 @@ function closeMobileSidebar() {
         ctx.beginPath();
         ctx.globalAlpha = .18 + i*.08;
         ctx.lineWidth = (0.65 + i*.2) * DPR;
-        ctx.strokeStyle = i === 1 ? 'rgba(71,212,255,.38)' : 'rgba(31,157,92,.48)';
-        ctx.shadowColor = 'rgba(31,157,92,.55)';
+        ctx.strokeStyle = i === 1 ? 'rgba(242,240,233,.38)' : 'rgba(185,241,47,.48)';
+        ctx.shadowColor = 'rgba(185,241,47,.55)';
         ctx.shadowBlur = 10 * DPR;
         const rx = (42 + i*11 + Math.sin(t*.001 + i)*3) * DPR;
         const ry = (15 + i*5) * DPR;
@@ -8733,9 +8799,9 @@ function closeMobileSidebar() {
 
       // Vầng sáng nền.
       const bg = ctx.createRadialGradient(W*.50,H*.50,0,W*.50,H*.50,Math.min(W,H)*.54);
-      bg.addColorStop(0,'rgba(31,157,92,.22)');
-      bg.addColorStop(.38,'rgba(31,157,92,.08)');
-      bg.addColorStop(.70,'rgba(71,212,255,.035)');
+      bg.addColorStop(0,'rgba(185,241,47,.22)');
+      bg.addColorStop(.38,'rgba(185,241,47,.08)');
+      bg.addColorStop(.70,'rgba(242,240,233,.035)');
       bg.addColorStop(1,'rgba(0,0,0,0)');
       ctx.fillStyle = bg;
       ctx.fillRect(0,0,W,H);
