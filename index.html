@@ -2179,20 +2179,20 @@ button.btn[style]:not(#gqr-paid-btn) { background:var(--lime) !important; border
 @keyframes pgOut     { from{opacity:1; transform:none} to{opacity:0; transform:translate3d(var(--ox,-30%),0,0)} }
 .page.leaving { display:flex !important; position:fixed !important; left:0; right:0; margin:0 auto !important;
   height:100vh; overflow:hidden; pointer-events:none; z-index:2;
-  animation:pgOut .38s cubic-bezier(.22,1,.36,1) both !important; }
+  animation:pgOut .7s cubic-bezier(.4,0,.2,1) both !important; }
 body.sliding { overflow-x:hidden; }
 body[data-dir="back"] .page.leaving { --ox:30%; }
 @keyframes riseIn    { from{opacity:0; transform:translate3d(0,16px,0)} to{opacity:1; transform:none} }
 @keyframes navPop    { 0%{transform:scale(.82)} 60%{transform:scale(1.12)} 100%{transform:scale(1)} }
-.page.active { animation:pgIn .42s cubic-bezier(.22,1,.36,1) both; will-change:transform,opacity; }
+.page.active { animation:pgIn .75s cubic-bezier(.22,1,.36,1) both; will-change:transform,opacity; }
 body[data-dir="back"] .page.active { --px:-60%; }
-.page.active .content > *, .page.active .hdr + * > * { animation:riseIn .5s cubic-bezier(.22,1,.36,1) both; }
-.page.active .content > *:nth-child(1){animation-delay:.04s}
-.page.active .content > *:nth-child(2){animation-delay:.09s}
-.page.active .content > *:nth-child(3){animation-delay:.14s}
-.page.active .content > *:nth-child(4){animation-delay:.19s}
-.page.active .content > *:nth-child(5){animation-delay:.24s}
-.page.active .content > *:nth-child(n+6){animation-delay:.28s}
+.page.active .content > *, .page.active .hdr + * > * { animation:riseIn .7s cubic-bezier(.22,1,.36,1) both; }
+.page.active .content > *:nth-child(1){animation-delay:.15s}
+.page.active .content > *:nth-child(2){animation-delay:.22s}
+.page.active .content > *:nth-child(3){animation-delay:.29s}
+.page.active .content > *:nth-child(4){animation-delay:.36s}
+.page.active .content > *:nth-child(5){animation-delay:.43s}
+.page.active .content > *:nth-child(n+6){animation-delay:.5s}
 #home-list > * { animation:riseIn .45s cubic-bezier(.22,1,.36,1) both; }
 #home-list > *:nth-child(2){animation-delay:.06s} #home-list > *:nth-child(3){animation-delay:.12s}
 #home-list > *:nth-child(4){animation-delay:.18s} #home-list > *:nth-child(n+5){animation-delay:.22s}
@@ -3427,7 +3427,7 @@ function goPage(id) {
     window._slideT = setTimeout(() => {
       _old.classList.remove('leaving'); _old.style.top = '';
       document.body.classList.remove('sliding');
-    }, 420);
+    }, 760);
   }
   // Global bottom nav: ẩn trên auth/splash, hiện trên các trang khác
   const noNav = ['pg-auth','pg-splash'].includes(id);
