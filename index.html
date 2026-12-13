@@ -2119,6 +2119,23 @@ body::before {
   color: #ffffff;
 }
 
+/* Bảng điều khiển: chừa chỗ cho tiêu đề, số tiền không xuống dòng */
+.dashboard-glass { padding: 40px 16px 16px !important; }
+.dashboard-glass::before { z-index: 0; pointer-events: none; }
+.dash-stats, .dash-stat { position: relative; z-index: 1; }
+.dash-stat-val { white-space: nowrap !important; word-break: normal !important; }
+.dash-stat-text { min-width: 0; }
+.dash-stat-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767px) {
+  .dashboard-glass { grid-template-columns: 96px 1fr !important; gap: 8px !important; padding: 38px 12px 14px !important; }
+  .dash-chart-placeholder { margin-left: -18px; transform: scale(.66) !important; }
+  .dash-stat { padding: 9px 10px !important; gap: 8px !important; }
+  .dash-stat-icon { width: 32px !important; height: 32px !important; font-size: 16px !important; }
+  .dash-stat-val { font-size: 16px !important; }
+}
+@media (min-width: 768px) {
+  .dashboard-glass { padding: 40px 20px 20px !important; }
+}
 </style>
 </head>
 <body>
@@ -2384,7 +2401,7 @@ const BANK_NAME    = 'NGUYEN KIM KHANH';
         <div class="dash-stat" id="home-sc-spend" style="display:none">
           <i class="ph-bold ph-package dash-stat-icon" style="color:var(--accent3)"></i>
           <div class="dash-stat-text">
-            <span class="dash-stat-lbl">Tồn kho</span>
+            <span class="dash-stat-lbl" id="home-sc-unallocated-lbl">Tồn kho</span>
             <span class="dash-stat-val" id="home-sc-unallocated-val" style="color:var(--accent3)">—</span>
           </div>
         </div>
@@ -6421,7 +6438,9 @@ function updateScFundDisplay() {
   if (homeEl) {
     homeEl.style.display = hasUnalloc ? '' : 'none';
     const valEl = document.getElementById('home-sc-unallocated-val');
-    if (valEl) valEl.textContent = `${remaining} trái · ${fmt(unallocatedCost)}`;
+    if (valEl) valEl.textContent = fmt(unallocatedCost);
+    const lblEl = document.getElementById('home-sc-unallocated-lbl');
+    if (lblEl) lblEl.textContent = `Tồn kho · ${remaining} trái`;
   }
 }
 
