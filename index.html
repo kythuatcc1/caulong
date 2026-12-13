@@ -2175,11 +2175,17 @@ button.btn[style]:not(#gqr-paid-btn) { background:var(--lime) !important; border
 .bnav .ni.active { color:var(--lime) !important; }
 
 /* ═══════════ HIỆU ỨNG CHUYỂN TRANG ═══════════ */
-@keyframes pgIn      { from{opacity:0; transform:translate3d(var(--px,28px),0,0) scale(.985)} to{opacity:1; transform:none} }
+@keyframes pgIn      { from{opacity:0; transform:translate3d(var(--px,60%),0,0)} to{opacity:1; transform:none} }
+@keyframes pgOut     { from{opacity:1; transform:none} to{opacity:0; transform:translate3d(var(--ox,-30%),0,0)} }
+.page.leaving { display:flex !important; position:fixed !important; left:0; right:0; margin:0 auto !important;
+  height:100vh; overflow:hidden; pointer-events:none; z-index:2;
+  animation:pgOut .38s cubic-bezier(.22,1,.36,1) both !important; }
+body.sliding { overflow-x:hidden; }
+body[data-dir="back"] .page.leaving { --ox:30%; }
 @keyframes riseIn    { from{opacity:0; transform:translate3d(0,16px,0)} to{opacity:1; transform:none} }
 @keyframes navPop    { 0%{transform:scale(.82)} 60%{transform:scale(1.12)} 100%{transform:scale(1)} }
 .page.active { animation:pgIn .42s cubic-bezier(.22,1,.36,1) both; will-change:transform,opacity; }
-body[data-dir="back"] .page.active { --px:-28px; }
+body[data-dir="back"] .page.active { --px:-60%; }
 .page.active .content > *, .page.active .hdr + * > * { animation:riseIn .5s cubic-bezier(.22,1,.36,1) both; }
 .page.active .content > *:nth-child(1){animation-delay:.04s}
 .page.active .content > *:nth-child(2){animation-delay:.09s}
@@ -2195,6 +2201,7 @@ body[data-dir="back"] .page.active { --px:-28px; }
 .btn:active, .btn-ghost:active, .tab:active { transform:scale(.96); }
 @media (hover:hover) { .dash-stat:hover { transform:translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) {
+  .page.leaving { display:none !important; }
   .page.active, .page.active .content > *, #home-list > *, .bnav .ni.active i { animation:none !important; }
 }
 </style>
@@ -3404,9 +3411,24 @@ function goPage(id) {
     const cur = document.querySelector('.page.active')?.id;
     const ci = order.indexOf(cur), ni = order.indexOf(id);
     document.body.dataset.dir = (ci >= 0 && ni >= 0 && ni < ci) ? 'back' : 'fwd'; }
+  const _old = document.querySelector('.page.active');
+  const _sy = window.scrollY;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
+  // Trang cũ trượt ra trong khi trang mới trượt vào
+  if (_old && _old.id !== id && !['pg-auth','pg-splash'].includes(_old.id) && !['pg-auth','pg-splash'].includes(id)
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.page.leaving').forEach(p => p.classList.remove('leaving'));
+    _old.style.top = (-_sy) + 'px';
+    _old.classList.add('leaving');
+    document.body.classList.add('sliding');
+    clearTimeout(window._slideT);
+    window._slideT = setTimeout(() => {
+      _old.classList.remove('leaving'); _old.style.top = '';
+      document.body.classList.remove('sliding');
+    }, 420);
+  }
   // Global bottom nav: ẩn trên auth/splash, hiện trên các trang khác
   const noNav = ['pg-auth','pg-splash'].includes(id);
   const gbnav = document.getElementById('global-bnav');
