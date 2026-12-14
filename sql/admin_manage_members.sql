@@ -1,0 +1,4 @@
+-- Admin tạo / xoá / khoá tài khoản từ app (đã áp dụng lên Supabase qua migration admin_manage_members)
+-- admin_create_member(p_actor, p_token, p_phone, p_name, p_is_admin)
+-- admin_delete_member(p_actor, p_token, p_user_id)  -- chỉ xoá khi số dư = 0 và chưa có lịch sử
+-- admin_set_banned(p_actor, p_token, p_user_id, p_banned)

@@ -7377,7 +7377,7 @@ async function loadAdminPage() {
   if (!me?.is_admin) return toast('Không có quyền admin', 'err');
 
   // Tổng quỹ thực = tổng fund_balance − giá trị cầu còn tồn kho chưa dùng
-  const { data: profiles } = await db.from('profiles').select('id,name,fund_balance').order('name');
+  const { data: profiles } = await db.from('profiles').select('id,name,phone,is_banned,fund_balance').order('name');
   const profileTotalA = (profiles||[]).reduce((s,p) => s+(p.fund_balance||0), 0);
   await loadShuttlecockInventory();
   const inventoryValueA = (scState.inStockItems || []).reduce((s, i) => s + (i.price || 0), 0);
@@ -7408,7 +7408,7 @@ async function switchAdminTab(tab, cachedProfiles) {
       .eq('status','pending').order('created_at');
     renderAdminPending(txns||[]);
   } else if (tab === 'members') {
-    const profiles = cachedProfiles || (await db.from('profiles').select('id,name,fund_balance').order('name')).data;
+    const profiles = cachedProfiles || (await db.from('profiles').select('id,name,phone,is_banned,fund_balance').order('name')).data;
     renderAdminMembers(profiles||[]);
   } else {
     const { data: txns } = await db.from('fund_transactions')
@@ -7483,15 +7483,16 @@ let adminProfilesCache = [];
 function renderAdminMembers(profiles) {
   adminProfilesCache = profiles || [];
   const el = document.getElementById('admin-members-list');
-  el.innerHTML = profiles.map(p => {
+  const addBtn = `<button class="btn" onclick="openAddMemberSheet()" style="margin-bottom:12px"><i class="ph-bold ph-user-plus"></i> Thêm thành viên</button>`;
+  el.innerHTML = addBtn + profiles.map(p => {
     const bal = p.fund_balance || 0;
     return `
-      <div class="admin-member-card" style="cursor:pointer" onclick="toggleAdminMemberTxn('${p.id}','${escJs(p.name)}')">
+      <div class="admin-member-card" style="cursor:pointer;${p.is_banned?'opacity:.7':''}" onclick="toggleAdminMemberTxn('${p.id}','${escJs(p.name)}')">
         <div style="display:flex;align-items:center;gap:10px">
           <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px">${esc(initials(p.name))}</div>
           <div style="flex:1">
-            <div style="font-size:14px;font-weight:700">${esc(p.name)}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px">${bal < 0 ? '⚠️ Âm quỹ' : bal === 0 ? 'Quỹ trống' : '✓ Còn quỹ'}</div>
+            <div style="font-size:14px;font-weight:700">${esc(p.name)}${p.is_banned?' <span style="font-size:10px;color:var(--red);font-weight:700">· ĐÃ KHOÁ</span>':''}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">${p.phone?esc(p.phone)+' · ':''}${bal < 0 ? '⚠️ Âm quỹ' : bal === 0 ? 'Quỹ trống' : '✓ Còn quỹ'}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <button onclick="event.stopPropagation();openAdminCreditSheet('${p.id}')"
@@ -7502,11 +7503,65 @@ function renderAdminMembers(profiles) {
             <span id="arrow-${p.id}" style="color:var(--muted);font-size:12px;transition:transform .2s">▼</span>
           </div>
         </div>
+        <div id="mgr-${p.id}" style="display:none;margin-top:12px;gap:8px" onclick="event.stopPropagation()">
+          <button class="btn-ghost" style="flex:1;justify-content:center" onclick="adminToggleBan('${p.id}','${escJs(p.name)}',${p.is_banned?'false':'true'})">
+            <i class="ph-bold ${p.is_banned?'ph-lock-open':'ph-lock'}"></i> ${p.is_banned?'Mở khoá':'Khoá'}</button>
+          ${p.id===me?.id?'':`<button class="btn-ghost" style="flex:1;justify-content:center;color:var(--red)" onclick="adminDeleteMember('${p.id}','${escJs(p.name)}')">
+            <i class="ph-bold ph-trash"></i> Xoá tài khoản</button>`}
+        </div>
         <div id="txn-detail-${p.id}" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
           <div style="color:var(--muted);font-size:11px;margin-bottom:8px">Đang tải...</div>
         </div>
       </div>`;
   }).join('') || '<div class="empty" style="padding:28px"><div>Chưa có thành viên nào</div></div>';
+}
+
+// ── Admin: thêm / xoá / khoá tài khoản ──
+function openAddMemberSheet() {
+  if (!requireAdmin()) return;
+  ['am-name','am-phone'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('am-admin').checked = false;
+  document.getElementById('add-member-sheet-bg').classList.add('show');
+  setTimeout(() => document.getElementById('am-name').focus(), 100);
+}
+function closeAddMemberSheet(e) {
+  if (!e || e.target === document.getElementById('add-member-sheet-bg'))
+    document.getElementById('add-member-sheet-bg').classList.remove('show');
+}
+async function confirmAddMember() {
+  if (!requireAdmin()) return;
+  const name = document.getElementById('am-name').value.trim();
+  const phone = document.getElementById('am-phone').value.replace(/\s/g, '');
+  const isAdm = document.getElementById('am-admin').checked;
+  if (name.length < 2) return toast('Nhập tên thành viên', 'err');
+  if (!/^0\d{9}$/.test(phone)) return toast('SĐT phải bắt đầu bằng 0 và đủ 10 số', 'err');
+  const btn = document.getElementById('am-confirm-btn'); btn.disabled = true;
+  const { error } = await db.rpc('admin_create_member', { p_actor: me.id, p_token: me.session_token, p_phone: phone, p_name: name, p_is_admin: isAdm });
+  btn.disabled = false;
+  if (error) return toast(error.message, 'err');
+  toast('Đã tạo tài khoản ' + name, 'ok');
+  closeAddMemberSheet();
+  loadAdminPage();
+}
+async function adminDeleteMember(uid, name) {
+  if (!requireAdmin()) return;
+  const ok = await askConfirm(`Xoá vĩnh viễn tài khoản "${name}"?\nChỉ xoá được khi chưa có lịch sử và số dư bằng 0.`, 'Xoá tài khoản');
+  if (!ok) return;
+  const { error } = await db.rpc('admin_delete_member', { p_actor: me.id, p_token: me.session_token, p_user_id: uid });
+  if (error) {
+    if (/Khoá/.test(error.message) && await askConfirm(error.message + '.\nKhoá tài khoản này luôn?', 'Không xoá được')) return adminToggleBan(uid, name, true, true);
+    return toast(error.message, 'err');
+  }
+  toast('Đã xoá ' + name, 'ok');
+  loadAdminPage();
+}
+async function adminToggleBan(uid, name, ban, skipConfirm) {
+  if (!requireAdmin()) return;
+  if (!skipConfirm && !(await askConfirm(`${ban ? 'Khoá' : 'Mở khoá'} tài khoản "${name}"?`, ban ? 'Khoá tài khoản' : 'Mở khoá'))) return;
+  const { error } = await db.rpc('admin_set_banned', { p_actor: me.id, p_token: me.session_token, p_user_id: uid, p_banned: ban });
+  if (error) return toast(error.message, 'err');
+  toast(ban ? 'Đã khoá ' + name : 'Đã mở khoá ' + name, 'ok');
+  loadAdminPage();
 }
 
 // Map lưu trạng thái expand của từng member
@@ -7522,6 +7577,8 @@ async function toggleAdminMemberTxn(userId, userName) {
   adminMemberExpanded[userId] = !isOpen;
   arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
   detail.style.display  = isOpen ? 'none' : '';
+  const mgr = document.getElementById('mgr-'+userId);
+  if (mgr) mgr.style.display = isOpen ? 'none' : 'flex';
 
   if (!isOpen) {
     // Load giao dịch
@@ -8397,6 +8454,18 @@ function closeMobileSidebar() {
 <!-- ══════════════════════════════
      BOTTOM SHEET: ADMIN CỘNG TIỀN CHO THÀNH VIÊN
 ══════════════════════════════ -->
+<div class="sheet-bg" id="add-member-sheet-bg" onclick="closeAddMemberSheet(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <div style="font-size:17px;font-weight:800;margin-bottom:12px"><i class="ph-bold ph-user-plus" style="color:var(--accent)"></i> Thêm thành viên</div>
+    <div class="fg"><label class="fl">Họ tên</label><input class="fi" id="am-name" type="text" maxlength="60" placeholder="VD: Nguyễn Văn A"></div>
+    <div class="fg"><label class="fl">Số điện thoại</label><input class="fi" id="am-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="0912345678"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin:4px 0 14px;font-size:13px"><input type="checkbox" id="am-admin"> Cấp quyền admin</label>
+    <div style="color:var(--muted);font-size:11.5px;margin-bottom:14px;line-height:1.5">Thành viên tự đặt mật khẩu 4–6 số ở lần đăng nhập đầu tiên, nhập đúng họ tên và SĐT đã tạo.</div>
+    <button class="btn" id="am-confirm-btn" onclick="confirmAddMember()"><i class="ph-bold ph-check"></i> Tạo tài khoản</button>
+  </div>
+</div>
+
 <div class="sheet-bg" id="admin-credit-sheet-bg" onclick="closeAdminCreditSheet(event)">
   <div class="sheet" onclick="event.stopPropagation()" style="max-height:96vh;overflow-y:auto">
     <div class="sheet-handle"></div>
