@@ -7488,7 +7488,7 @@ let adminProfilesCache = [];
 function renderAdminMembers(profiles) {
   adminProfilesCache = profiles || [];
   const el = document.getElementById('admin-members-list');
-  const addBtn = `<button class="btn" onclick="openAddMemberSheet()" style="margin-bottom:12px"><i class="ph-bold ph-user-plus"></i> Thêm thành viên</button>`;
+  const addBtn = `<button class="btn" onclick="openAddAccountSheet()" style="margin-bottom:12px"><i class="ph-bold ph-user-plus"></i> Thêm tài khoản (tên + SĐT)</button>`;
   el.innerHTML = addBtn + profiles.map(p => {
     const bal = p.fund_balance || 0;
     return `
@@ -7522,18 +7522,18 @@ function renderAdminMembers(profiles) {
 }
 
 // ── Admin: thêm / xoá / khoá tài khoản ──
-function openAddMemberSheet() {
+function openAddAccountSheet() {
   if (!requireAdmin()) return;
   ['am-name','am-phone'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('am-admin').checked = false;
-  document.getElementById('add-member-sheet-bg').classList.add('show');
+  document.getElementById('add-account-sheet-bg').classList.add('show');
   setTimeout(() => document.getElementById('am-name').focus(), 100);
 }
-function closeAddMemberSheet(e) {
-  if (!e || e.target === document.getElementById('add-member-sheet-bg'))
-    document.getElementById('add-member-sheet-bg').classList.remove('show');
+function closeAddAccountSheet(e) {
+  if (!e || e.target === document.getElementById('add-account-sheet-bg'))
+    document.getElementById('add-account-sheet-bg').classList.remove('show');
 }
-async function confirmAddMember() {
+async function confirmAddAccount() {
   if (!requireAdmin()) return;
   const name = document.getElementById('am-name').value.trim();
   const phone = document.getElementById('am-phone').value.replace(/\s/g, '');
@@ -7545,7 +7545,7 @@ async function confirmAddMember() {
   btn.disabled = false;
   if (error) return toast(error.message, 'err');
   toast('Đã tạo tài khoản ' + name, 'ok');
-  closeAddMemberSheet();
+  closeAddAccountSheet();
   loadAdminPage();
 }
 async function adminDeleteMember(uid, name) {
@@ -8459,15 +8459,15 @@ function closeMobileSidebar() {
 <!-- ══════════════════════════════
      BOTTOM SHEET: ADMIN CỘNG TIỀN CHO THÀNH VIÊN
 ══════════════════════════════ -->
-<div class="sheet-bg" id="add-member-sheet-bg" onclick="closeAddMemberSheet(event)">
+<div class="sheet-bg" id="add-account-sheet-bg" onclick="closeAddAccountSheet(event)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div style="font-size:17px;font-weight:800;margin-bottom:12px"><i class="ph-bold ph-user-plus" style="color:var(--accent)"></i> Thêm thành viên</div>
+    <div style="font-size:17px;font-weight:800;margin-bottom:12px"><i class="ph-bold ph-user-plus" style="color:var(--accent)"></i> Thêm tài khoản mới</div>
     <div class="fg"><label class="fl">Họ tên</label><input class="fi" id="am-name" type="text" maxlength="60" placeholder="VD: Nguyễn Văn A"></div>
     <div class="fg"><label class="fl">Số điện thoại</label><input class="fi" id="am-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="0912345678"></div>
     <label style="display:flex;align-items:center;gap:8px;margin:4px 0 14px;font-size:13px"><input type="checkbox" id="am-admin"> Cấp quyền admin</label>
     <div style="color:var(--muted);font-size:11.5px;margin-bottom:14px;line-height:1.5">Thành viên tự đặt mật khẩu 4–6 số ở lần đăng nhập đầu tiên, nhập đúng họ tên và SĐT đã tạo.</div>
-    <button class="btn" id="am-confirm-btn" onclick="confirmAddMember()"><i class="ph-bold ph-check"></i> Tạo tài khoản</button>
+    <button class="btn" id="am-confirm-btn" onclick="confirmAddAccount()"><i class="ph-bold ph-check"></i> Tạo tài khoản</button>
   </div>
 </div>
 
