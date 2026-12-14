@@ -7382,7 +7382,7 @@ async function loadAdminPage() {
   if (!me?.is_admin) return toast('Không có quyền admin', 'err');
 
   // Tổng quỹ thực = tổng fund_balance − giá trị cầu còn tồn kho chưa dùng
-  const { data: profiles } = await db.from('profiles').select('id,name,phone,is_banned,fund_balance').order('name');
+  const { data: profiles } = await db.from('profiles').select('id,name,is_banned,fund_balance').order('name');
   const profileTotalA = (profiles||[]).reduce((s,p) => s+(p.fund_balance||0), 0);
   await loadShuttlecockInventory();
   const inventoryValueA = (scState.inStockItems || []).reduce((s, i) => s + (i.price || 0), 0);
@@ -7413,7 +7413,7 @@ async function switchAdminTab(tab, cachedProfiles) {
       .eq('status','pending').order('created_at');
     renderAdminPending(txns||[]);
   } else if (tab === 'members') {
-    const profiles = cachedProfiles || (await db.from('profiles').select('id,name,phone,is_banned,fund_balance').order('name')).data;
+    const profiles = cachedProfiles || (await db.from('profiles').select('id,name,is_banned,fund_balance').order('name')).data;
     renderAdminMembers(profiles||[]);
   } else {
     const { data: txns } = await db.from('fund_transactions')
@@ -7497,7 +7497,7 @@ function renderAdminMembers(profiles) {
           <div class="av" style="background:${ac(p.id)};width:38px;height:38px;font-size:13px">${esc(initials(p.name))}</div>
           <div style="flex:1">
             <div style="font-size:14px;font-weight:700">${esc(p.name)}${p.is_banned?' <span style="font-size:10px;color:var(--red);font-weight:700">· ĐÃ KHOÁ</span>':''}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:2px">${p.phone?esc(p.phone)+' · ':''}${bal < 0 ? '⚠️ Âm quỹ' : bal === 0 ? 'Quỹ trống' : '✓ Còn quỹ'}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">${bal < 0 ? '⚠️ Âm quỹ' : bal === 0 ? 'Quỹ trống' : '✓ Còn quỹ'}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             <button onclick="event.stopPropagation();openAdminCreditSheet('${p.id}')"
