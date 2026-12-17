@@ -2216,7 +2216,7 @@ html { background:#0B3048 !important; }
 /* ═══════════ TRANG CHỦ MÁY TÍNH: 2 CỘT BÊN (màn hình ≥ 1500px) ═══════════ */
 .hs-side { display:none; }
 @media (min-width:1500px) {
-  body:has(#pg-home.active) .hs-side { display:flex; flex-direction:column; gap:14px; position:fixed; top:96px; bottom:20px; z-index:3;
+  body:has(.page.active:not(#pg-auth):not(#pg-splash)) .hs-side { display:flex; flex-direction:column; gap:14px; position:fixed; top:96px; bottom:20px; z-index:3;
     width:min(340px, calc((100vw - 1160px)/2 - 36px)); overflow-y:auto; scrollbar-width:none; }
   .hs-side::-webkit-scrollbar { display:none; }
   #hs-left { left:18px; } #hs-right { right:18px; }
@@ -3522,7 +3522,8 @@ function goPage(id) {
     sidebar.style.display = noSidebar ? 'none' : '';
     document.getElementById('desktop-main').style.marginLeft = noSidebar ? '0' : '';
   }
-  if (id === 'pg-home') { showAdminTabIfNeeded(); loadHome(); if (window.hsRefresh) setTimeout(hsRefresh, 300); }
+  if (id !== 'pg-auth' && id !== 'pg-splash' && window.hsRefresh) setTimeout(hsRefresh, 300);
+  if (id === 'pg-home') { showAdminTabIfNeeded(); loadHome(); }
   if (id === 'pg-fund') loadFundPage();
   if (id === 'pg-admin') loadAdminPage();
 }
@@ -9102,7 +9103,7 @@ function closeMobileSidebar() {
 <script>
 // ═══ Cột bên trang chủ: ảnh team + thống kê (chỉ chạy khi màn hình ≥ 1500px) ═══
 (function(){
-  let photoTimer=null, cache=null, cacheAt=0, topMode='all', idx=0, photos=null;
+  let lastRendered=null, photoTimer=null, cache=null, cacheAt=0, topMode='all', idx=0, photos=null;
   const wide = () => window.innerWidth >= 1500;
   const fmtK = n => n>=1e6 ? (n/1e6).toFixed(1).replace('.0','')+'tr' : n>=1e3 ? Math.round(n/1e3)+'k' : String(n);
   const E = s => (typeof esc==='function'? esc(s) : String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
@@ -9112,9 +9113,11 @@ function closeMobileSidebar() {
     try { const { data } = await db.from('team_photos').select('id,data').order('created_at',{ascending:true}).limit(30); photos = data || []; } catch(e){ photos=[]; }
     return photos;
   }
-  async function renderPhotos(){
+  let photosRendered=false;
+  async function renderPhotos(force){
     const box=document.getElementById('hs-photo'), dots=document.getElementById('hs-dots'); if(!box) return;
-    const list=await loadPhotos();
+    if(photosRendered && !force) return;   // giữ nguyên ảnh đang chạy khi chuyển tab
+    const list=await loadPhotos(); photosRendered=true;
     clearInterval(photoTimer);
     if(!list.length){
       box.innerHTML='<div class="hs-ph"><i class="ph-bold ph-feather"></i><div>Ảnh team sẽ chạy ở đây'+((typeof me!=='undefined'&&me&&me.is_admin)?'<br>Bấm <b>Quản lý ảnh</b> để thêm':'')+'</div></div>'; dots.innerHTML=''; return;
@@ -9173,13 +9176,13 @@ function closeMobileSidebar() {
          '<text x="'+(x+bw)+'" y="124" text-anchor="middle" font-size="10" fill="rgba(242,240,233,.55)">'+m.l+'</text>'; });
     document.getElementById('hs-chart').innerHTML='<line x1="6" x2="294" y1="108" y2="108" stroke="rgba(242,240,233,.15)"/>'+g;
   }
-  window.hsReloadPhotos=function(){ photos=null; return renderPhotos(); };
+  window.hsReloadPhotos=function(){ photos=null; return renderPhotos(true); };
   window.hsSetTop=function(m){ topMode=m; document.getElementById('hs-t-all').classList.toggle('on',m==='all'); document.getElementById('hs-t-m').classList.toggle('on',m==='m'); if(cache) renderTop(cache); };
   window.hsRefresh=async function(){
     if(!wide()||typeof me==='undefined'||!me||typeof db==='undefined'||!db) return;
-    try { const pa=document.getElementById('hs-photo-admin'); if(pa) pa.style.display=me.is_admin?'':'none'; renderPhotos(); const c=await loadStats(); renderKpis(c); renderTop(c); renderChart(c); } catch(e){}
+    try { const pa=document.getElementById('hs-photo-admin'); if(pa) pa.style.display=me.is_admin?'':'none'; renderPhotos(); const c=await loadStats(); if(c!==lastRendered){ lastRendered=c; renderKpis(c); renderTop(c); renderChart(c); } } catch(e){}
   };
-  window.addEventListener('resize',()=>{ if(wide()&&document.getElementById('pg-home')?.classList.contains('active')) hsRefresh(); });
+  window.addEventListener('resize',()=>{ if(wide()) hsRefresh(); });
 })();
 </script>
 <script>
