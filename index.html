@@ -3326,7 +3326,8 @@ function init() {
   // ── Hiện trang NGAY từ cache — không chờ Supabase ──
   me = parsed;
   document.getElementById('home-name').textContent = me.name;
-  updateBalanceDisplay(me.fund_balance || 0);
+  // Không hiện số dư cũ lưu trong máy — chờ số liệu mới từ máy chủ
+  ['sidebar-balance','home-balance','mob-sidebar-balance'].forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '—'; el.style.color = 'var(--muted)'; } });
   if (document.getElementById('sidebar-username')) document.getElementById('sidebar-username').textContent = me.name;
   if (isDesktop()) initDesktopLayout();
   document.getElementById('admin-panel-btn').style.display = me.is_admin ? '' : 'none';
@@ -3336,6 +3337,7 @@ function init() {
   loadHome();
   if (window.hsRefresh) setTimeout(hsRefresh, 800);
   startAllRealtime();
+  refreshAllFund();   // tải ngay số dư + tổng quỹ + kho, không chờ nhịp poll đầu tiên
 
   // ── Verify + sync profile ở background ──
   db.rpc('get_session', { p_id: parsed.id, p_token: parsed.session_token }).single()
@@ -3848,8 +3850,7 @@ async function loadHome() {
   // Hiển thị cache ngay nếu có, không chờ spinner
   if (!el.innerHTML || el.innerHTML.includes('spin')) {
     // Hiện ngay danh sách lần trước (nếu có) rồi cập nhật khi dữ liệu mới về
-    let cached = ''; try { cached = homeTab === 'open' ? (localStorage.getItem('cvHomeCache_' + me.id) || '') : ''; } catch(e) {}
-    el.innerHTML = cached || '<div class="empty"><div class="spin" style="margin:0 auto 12px"></div></div>';
+    el.innerHTML = '<div class="empty"><div class="spin" style="margin:0 auto 12px"></div></div>';
   }
 
   if (homeTab === 'open') {
@@ -3900,7 +3901,6 @@ async function loadHome() {
     (memberRows||[]).forEach(m => { memberMap[m.session_id] = (memberMap[m.session_id]||0)+1; });
     (guestRows||[]).forEach(g => { guestMap[g.session_id] = (guestMap[g.session_id]||0)+1; });
     el.innerHTML = sessions.map(s => renderSessionCard(s, confirmedMap[s.id]||0, memberMap[s.id]||0, iVotedMap[s.id]||false, guestMap[s.id]||0)).join('');
-    try { localStorage.setItem('cvHomeCache_' + me.id, el.innerHTML); } catch(e) {}
 
   } else if (homeTab === 'all' && me.is_admin) {
     // Admin: tất cả buổi mọi trạng thái, sắp xếp mới nhất trước
@@ -7866,7 +7866,26 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ── Đăng ký Service Worker (PWA offline) ──
-if ('serviceWorker' in navigator) {
+// Bỏ service worker/bộ nhớ đệm cũ (nguồn gây hiện dữ liệu cũ) và tự tải lại khi có bản mới
+try { Object.keys(localStorage).filter(k => k.startsWith('cvHomeCache_')).forEach(k => localStorage.removeItem(k)); } catch(e) {}
+if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(()=>{}); }
+if (window.caches) { caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(()=>{}); }
+(async function checkNewVersion() {
+  try {
+    if (location.protocol === 'file:') return;
+    const r = await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const t = await r.text(); let h = 0;
+    for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    const prev = localStorage.getItem('cvBuild');
+    localStorage.setItem('cvBuild', String(h));
+    if (prev && prev !== String(h) && sessionStorage.getItem('cvReloaded') !== String(h)) {
+      sessionStorage.setItem('cvReloaded', String(h));
+      location.reload();
+    }
+  } catch(e) {}
+})();
+if (false && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js')
       .catch(err => console.warn('SW:', err));
