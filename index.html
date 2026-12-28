@@ -2272,9 +2272,10 @@ html { background:#0B3048 !important; }
 #intro-splash.out { opacity:0; visibility:hidden; }
 .is-flyx { position:absolute; left:50%; top:50%; width:0; height:0; animation:isX 1.15s linear both; }
 .is-flyy { animation:isY 1.15s cubic-bezier(.3,.1,.5,1) both; }
-.is-shuttle { width:156px; height:132px; margin:-66px 0 0 -90px; animation:isRot 1.15s ease-out both; filter:drop-shadow(0 0 16px rgba(185,241,47,.55)); }
+.is-shuttle { width:156px; height:132px; margin:-66px 0 0 -90px; animation:isRot 1.15s ease-out both, isHover 1.1s ease-in-out 1.15s infinite; filter:drop-shadow(0 0 16px rgba(185,241,47,.55)); }
 @keyframes isX   { from{transform:translateX(-62vw)} to{transform:translateX(0)} }
 @keyframes isY   { 0%{transform:translateY(-26vh)} 55%{transform:translateY(-34vh)} 100%{transform:translateY(0)} }
+@keyframes isHover { 0%,100%{transform:rotate(18deg) translateY(0)} 50%{transform:rotate(12deg) translateY(-9px)} }
 @keyframes isRot { from{transform:rotate(-35deg) scale(.5)} to{transform:rotate(18deg) scale(1)} }
 .is-trail { position:absolute; left:50%; top:50%; width:0; height:0; }
 .is-trail i { position:absolute; width:10px; height:10px; margin:-5px; border-radius:50%; background:#B9F12F; opacity:0; animation:isTrail 1.15s linear both; }
@@ -3359,10 +3360,10 @@ function init() {
   if (window.playIntro) playIntro();
   goPageDirect('pg-home');
   showAdminTabIfNeeded();
-  loadHome().finally(() => { window._homeDataReady = true; });
+  // Tải danh sách buổi + số dư/tổng quỹ/kho ngay trong lúc trái cầu đang bay
+  Promise.allSettled([loadHome(), refreshAllFund()]).then(() => { window._homeDataReady = true; });
   if (window.hsRefresh) setTimeout(hsRefresh, 800);
   startAllRealtime();
-  refreshAllFund();   // tải ngay số dư + tổng quỹ + kho, không chờ nhịp poll đầu tiên
 
   // ── Verify + sync profile ở background ──
   db.rpc('get_session', { p_id: parsed.id, p_token: parsed.session_token }).single()
@@ -9287,9 +9288,9 @@ function playIntro() {
   document.body.appendChild(el);
   const t0 = Date.now();
   const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 700); };
-  // Tối thiểu 2,3s để xem hết hiệu ứng; nếu dữ liệu về chậm thì giữ tối đa 4s
+  // Tối thiểu 2,3s để xem hết hiệu ứng; cầu lơ lửng chờ tới khi dữ liệu về (tối đa 6s)
   const check = () => {
-    const ready = window._homeDataReady || Date.now() - t0 > 4000;
+    const ready = window._homeDataReady || Date.now() - t0 > 6000;
     if (Date.now() - t0 >= 2300 && ready) close(); else setTimeout(check, 150);
   };
   setTimeout(check, 2300);
