@@ -2272,7 +2272,7 @@ html { background:#0B3048 !important; }
 #intro-splash.out { opacity:0; visibility:hidden; }
 .is-flyx { position:absolute; left:50%; top:50%; width:0; height:0; animation:isX 1.15s linear both; }
 .is-flyy { animation:isY 1.15s cubic-bezier(.3,.1,.5,1) both; }
-.is-shuttle { width:92px; height:92px; margin:-46px 0 0 -46px; animation:isRot 1.15s ease-out both; filter:drop-shadow(0 0 16px rgba(185,241,47,.55)); }
+.is-shuttle { width:156px; height:132px; margin:-66px 0 0 -90px; animation:isRot 1.15s ease-out both; filter:drop-shadow(0 0 16px rgba(185,241,47,.55)); }
 @keyframes isX   { from{transform:translateX(-62vw)} to{transform:translateX(0)} }
 @keyframes isY   { 0%{transform:translateY(-26vh)} 55%{transform:translateY(-34vh)} 100%{transform:translateY(0)} }
 @keyframes isRot { from{transform:rotate(-35deg) scale(.5)} to{transform:rotate(18deg) scale(1)} }
@@ -9249,19 +9249,39 @@ function closeMobileSidebar() {
 </script>
 <script>
 // ═══ Intro: trái cầu bay vào trước khi hiện dữ liệu trang chủ ═══
+// Trái cầu: 9 lông vũ xếp hình nón, 2 vòng chỉ, đế cork bo tròn
+function introShuttleSvg() {
+  const order = [-4, 4, -3, 3, -2, 2, -1, 1, 0];   // vẽ lông ngoài trước, lông giữa sau (tạo chiều sâu)
+  const feathers = order.map(i => {
+    const y0 = i * 2.6, y1 = i * 8.4, x1 = -52 + Math.abs(i) * 1.6;
+    const at = t => [10 + (x1 - 10) * t, y0 + (y1 - y0) * t];       // điểm trên sống lông
+    const len = Math.hypot(x1 - 10, y1 - y0), nx = -(y1 - y0) / len, ny = (x1 - 10) / len;
+    const P = (t, w) => { const q = at(t); return (q[0] + nx * w).toFixed(1) + ' ' + (q[1] + ny * w).toFixed(1); };
+    const vane = 'M' + P(.34, 0) + ' C' + P(.55, 4.5) + ' ' + P(.82, 7) + ' ' + P(.97, 5) +
+                 ' Q' + P(1.08, 0) + ' ' + P(.97, -5) + ' C' + P(.82, -7) + ' ' + P(.55, -4.5) + ' ' + P(.34, 0) + 'Z';
+    return '<path d="' + vane + '" fill="url(#isF)" stroke="#9FB6C4" stroke-width=".6" opacity="' + (1 - Math.abs(i) * .03) + '"/>' +
+           '<path d="M10 ' + y0 + ' L' + P(.98, 0) + '" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>';
+  }).join('');
+  const ring = (x, ry, c) => '<path d="M' + x + ' ' + (-ry) + ' Q' + (x + 7) + ' 0 ' + x + ' ' + ry + '" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round"/>';
+  return '<svg class="is-shuttle" viewBox="-60 -44 104 88">' +
+    '<defs>' +
+    '<linearGradient id="isF" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C9D8E0"/><stop offset=".55" stop-color="#F2F0E9"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>' +
+    '<radialGradient id="isC" cx=".62" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F2F0E9"/><stop offset="1" stop-color="#B7B29F"/></radialGradient>' +
+    '<linearGradient id="isB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4FF8A"/><stop offset=".5" stop-color="#B9F12F"/><stop offset="1" stop-color="#6E9A12"/></linearGradient>' +
+    '</defs>' + feathers +
+    ring(-19, 18, '#B9F12F') + ring(-5, 12, '#F2F0E9') +
+    '<path d="M15 -13 C33 -14 40 -7 40 0 C40 7 33 14 15 13 Z" fill="url(#isC)"/>' +
+    '<rect x="8" y="-13" width="9" height="26" rx="3" fill="url(#isB)"/>' +
+    '<path d="M22 -9 C29 -9.5 34 -6 35 -2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>' +
+    '</svg>';
+}
 function playIntro() {
   if (document.getElementById('intro-splash') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const el = document.createElement('div'); el.id = 'intro-splash';
   const trail = Array.from({length:9}, (_, k) => '<i style="animation-delay:'+(k*0.09)+'s;transform:translate('+(-62+k*6.9)+'vw,'+(-26-8*Math.sin(k/8*Math.PI))+'vh)"></i>').join('');
   el.innerHTML =
     '<div class="is-trail">'+trail+'</div>'+
-    '<div class="is-flyx"><div class="is-flyy"><svg class="is-shuttle" viewBox="0 0 92 92">'+
-      '<g transform="translate(46 46)">'+
-      '<path d="M-6 -3 L-44 -26 L-44 26 L-6 3 Z" fill="#F2F0E9" opacity=".95"/>'+
-      '<path d="M-6 -3 L-44 -26 M-6 -1 L-44 -9 M-6 1 L-44 9 M-6 3 L-44 26" stroke="#B9F12F" stroke-width="2" opacity=".7"/>'+
-      '<path d="M-14 -7 L-14 7" stroke="#0B3048" stroke-width="2.5" opacity=".6"/>'+
-      '<circle cx="8" cy="0" r="14" fill="#B9F12F"/><circle cx="4" cy="-4" r="4" fill="#F2F0E9" opacity=".6"/>'+
-      '</g></svg></div></div>'+
+    '<div class="is-flyx"><div class="is-flyy">'+introShuttleSvg()+'</div></div>'+
     '<div class="is-ring"></div><div class="is-ring r2"></div>'+
     '<div class="is-title">Cầu <span>Lông</span></div>';
   document.body.appendChild(el);
