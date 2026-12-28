@@ -29,9 +29,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
@@ -3362,7 +3362,7 @@ function init() {
   showAdminTabIfNeeded();
   // Tải danh sách buổi + số dư/tổng quỹ/kho ngay trong lúc trái cầu đang bay
   Promise.allSettled([loadHome(), refreshAllFund()]).then(() => { window._homeDataReady = true; });
-  if (window.hsRefresh) setTimeout(hsRefresh, 800);
+  if (window.hsRefresh) setTimeout(hsRefresh, 2000);
   startAllRealtime();
 
   // ── Verify + sync profile ở background ──
@@ -3707,10 +3707,14 @@ async function refreshAllFund() {
   try { await _refreshAllFundInner(); } finally { _refreshingFund = false; }
 }
 async function _refreshAllFundInner() {
-
-  // Chỉ fetch 1 row — rất nhẹ
-  const { data: p } = await db.from('profiles')
-    .select('fund_balance').eq('id', me.id).single();
+  const needTotal = Date.now() - _lastTotalFetch > 29000; // quỹ tổng: ~30 giây/lần (đã có realtime)
+  if (needTotal) _lastTotalFetch = Date.now();
+  // Chạy song song: số dư cá nhân + số dư mọi người + kho cầu
+  const [{ data: p }, allRes] = await Promise.all([
+    db.from('profiles').select('fund_balance').eq('id', me.id).single(),
+    needTotal ? db.from('profiles').select('fund_balance') : null,
+    needTotal ? loadShuttlecockInventory() : null
+  ]);
 
   if (p) {
     const newBal = p.fund_balance ?? 0;
@@ -3722,28 +3726,19 @@ async function _refreshAllFundInner() {
     updateBalanceDisplay(newBal);
   }
 
-  // Quỹ tổng: fetch tối đa mỗi 10 giây
-  const now = Date.now();
-  if (now - _lastTotalFetch > 29000) { // quỹ tổng: ~30 giây/lần (đã có realtime)
-    _lastTotalFetch = now;
-    const { data: allProfs } = await db.from('profiles').select('fund_balance');
-    if (allProfs) {
-      const profileTotal = allProfs.reduce((s, x) => s + (x.fund_balance || 0), 0);
-      // Load kho trước để lấy giá trị cầu CÒN TỒN KHO (chưa dùng)
-      await loadShuttlecockInventory();
-      // Quỹ thực = tổng số dư thành viên − giá trị cầu còn tồn kho chưa dùng
-      // (cầu đã dùng thì thành viên đã bị trừ tiền rồi → không trừ nữa)
-      const inventoryValue = (scState.inStockItems || []).reduce((s, i) => s + (i.price || 0), 0);
-      const total = profileTotal - inventoryValue;
-      const color = total < 0 ? 'var(--red)' : '#F2F0E9';
-      const text  = (total < 0 ? '-' : '') + fmt(Math.abs(total));
-      ['sidebar-total-fund', 'home-total-fund', 'fund-total-all'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { el.textContent = text; el.style.color = color; }
-      });
-      // scState đã load ở trên — chỉ cần gọi updateScFundDisplay
-      updateScFundDisplay();
-    }
+  const allProfs = allRes?.data;
+  if (allProfs) {
+    const profileTotal = allProfs.reduce((s, x) => s + (x.fund_balance || 0), 0);
+    // Quỹ thực = tổng số dư thành viên − giá trị cầu còn tồn kho chưa dùng
+    const inventoryValue = (scState.inStockItems || []).reduce((s, i) => s + (i.price || 0), 0);
+    const total = profileTotal - inventoryValue;
+    const color = total < 0 ? 'var(--red)' : '#F2F0E9';
+    const text  = (total < 0 ? '-' : '') + fmt(Math.abs(total));
+    ['sidebar-total-fund', 'home-total-fund', 'fund-total-all'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = text; el.style.color = color; }
+    });
+    updateScFundDisplay();
   }
 }
 
@@ -3881,25 +3876,13 @@ async function loadHome() {
 
   if (homeTab === 'open') {
     // Lấy: (1) tất cả buổi đang voting + (2) buổi đã khóa mà mình đã vote
-    // Lượt 1: cả 3 truy vấn chạy song song (trước đây chạy nối đuôi)
-    const [{ data: votingSessions }, { data: myVotedIds }, { data: lv }] = await Promise.all([
-      db.from('sessions').select('*, profiles!host_id(name)')
-        .eq('status','voting').order('created_at',{ascending:false}),
-      db.from('votes').select('session_id')
-        .eq('voter_id', me.id).eq('target_id', me.id),
-      db.from('sessions').select('*, profiles!host_id(name)')
-        .eq('status', 'vote_closed').order('created_at',{ascending:false})
-    ]);
-
-    // Session IDs mà mình đã vote
-    const myVotedSessionIds = (myVotedIds||[]).map(v => v.session_id);
-
-    // Tất cả thành viên đều thấy buổi vote_closed (chờ chia tiền)
-    // Chỉ buổi closed/cancelled mới yêu cầu đã tham gia
-    const lockedVotedSessions = lv || [];
-
-    // Gộp: buổi voting trước, buổi đã khóa sau
-    const sessions = [...(votingSessions||[]), ...lockedVotedSessions];
+    // 1 yêu cầu duy nhất: buổi + chủ sân + phiếu bầu + thành viên + khách
+    const { data: rows } = await db.from('sessions')
+      .select('*, profiles!host_id(name), votes(voter_id,target_id), session_members(user_id), session_guests(id)')
+      .in('status', ['voting','vote_closed'])
+      .order('created_at',{ascending:false});
+    // Buổi đang bình chọn trước, buổi đã khóa sau
+    const sessions = [...(rows||[]).filter(s => s.status === 'voting'), ...(rows||[]).filter(s => s.status === 'vote_closed')];
 
     if (!sessions.length) {
       el.innerHTML = `<div class="empty-glass-card">
@@ -3913,19 +3896,13 @@ async function loadHome() {
       </div>`;
       return;
     }
-    const sids = sessions.map(s => s.id);
-    const [{ data: voteRows }, { data: memberRows }, { data: guestRows }] = await Promise.all([
-      db.from('votes').select('session_id,voter_id,target_id').in('session_id', sids),
-      db.from('session_members').select('session_id').in('session_id', sids),
-      db.from('session_guests').select('session_id').in('session_id', sids)
-    ]);
     const confirmedMap = {}, memberMap = {}, iVotedMap = {}, guestMap = {};
-    (voteRows||[]).forEach(v => {
-      if (v.voter_id === v.target_id) confirmedMap[v.session_id] = (confirmedMap[v.session_id]||0)+1;
-      if (v.voter_id === me.id && v.target_id === me.id) iVotedMap[v.session_id] = true;
+    sessions.forEach(x => {
+      confirmedMap[x.id] = (x.votes||[]).filter(v => v.voter_id === v.target_id).length;
+      iVotedMap[x.id] = (x.votes||[]).some(v => v.voter_id === me.id && v.target_id === me.id);
+      memberMap[x.id] = (x.session_members||[]).length;
+      guestMap[x.id] = (x.session_guests||[]).length;
     });
-    (memberRows||[]).forEach(m => { memberMap[m.session_id] = (memberMap[m.session_id]||0)+1; });
-    (guestRows||[]).forEach(g => { guestMap[g.session_id] = (guestMap[g.session_id]||0)+1; });
     el.innerHTML = sessions.map(s => renderSessionCard(s, confirmedMap[s.id]||0, memberMap[s.id]||0, iVotedMap[s.id]||false, guestMap[s.id]||0)).join('');
 
   } else if (homeTab === 'all' && me.is_admin) {
@@ -7896,21 +7873,22 @@ document.addEventListener('DOMContentLoaded', () => {
 try { Object.keys(localStorage).filter(k => k.startsWith('cvHomeCache_')).forEach(k => localStorage.removeItem(k)); } catch(e) {}
 if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(()=>{}); }
 if (window.caches) { caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(()=>{}); }
-(async function checkNewVersion() {
+setTimeout(async function checkNewVersion() {
   try {
     if (location.protocol === 'file:') return;
-    const r = await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return;
-    const t = await r.text(); let h = 0;
-    for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
-    const prev = localStorage.getItem('cvBuild');
-    localStorage.setItem('cvBuild', String(h));
-    if (prev && prev !== String(h) && sessionStorage.getItem('cvReloaded') !== String(h)) {
-      sessionStorage.setItem('cvReloaded', String(h));
+    // Chỉ hỏi phiên bản (HEAD), không tải lại cả trang
+    const r = await fetch(location.pathname + '?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+    const tag = r.ok && (r.headers.get('etag') || r.headers.get('last-modified'));
+    if (!tag) return;
+    const prev = localStorage.getItem('cvTag');
+    localStorage.setItem('cvTag', tag);
+    if (prev && prev !== tag && sessionStorage.getItem('cvReloaded') !== tag) {
+      sessionStorage.setItem('cvReloaded', tag);
+      await fetch(location.pathname, { cache: 'reload' });   // làm mới bản trong bộ nhớ trình duyệt
       location.reload();
     }
   } catch(e) {}
-})();
+}, 3000);
 if (false && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js')
@@ -9288,12 +9266,12 @@ function playIntro() {
   document.body.appendChild(el);
   const t0 = Date.now();
   const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 700); };
-  // Tối thiểu 2,3s để xem hết hiệu ứng; cầu lơ lửng chờ tới khi dữ liệu về (tối đa 6s)
+  // Tối thiểu 1,35s để cầu bay tới giữa; cầu lơ lửng chờ tới khi dữ liệu về (tối đa 6s)
   const check = () => {
     const ready = window._homeDataReady || Date.now() - t0 > 6000;
-    if (Date.now() - t0 >= 2300 && ready) close(); else setTimeout(check, 150);
+    if (Date.now() - t0 >= 1350 && ready) close(); else setTimeout(check, 150);
   };
-  setTimeout(check, 2300);
+  setTimeout(check, 1350);
 }
 </script>
 <script>
