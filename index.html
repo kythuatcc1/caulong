@@ -2264,6 +2264,30 @@ html { background:#0B3048 !important; }
 .hs-chart rect { transition:height .9s cubic-bezier(.22,1,.36,1), y .9s cubic-bezier(.22,1,.36,1); }
 .hs-legend { display:flex; gap:12px; font-size:10.5px; color:var(--text2); margin-top:6px; }
 .hs-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; }
+
+/* ═══════════ INTRO: TRÁI CẦU BAY VÀO ═══════════ */
+#intro-splash { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; flex-direction:column;
+  background:radial-gradient(700px 500px at 70% 20%, rgba(20,80,122,.8), transparent 60%), linear-gradient(180deg,#0B3048,#082538);
+  transition:opacity .6s ease, visibility .6s; }
+#intro-splash.out { opacity:0; visibility:hidden; }
+.is-flyx { position:absolute; left:50%; top:50%; width:0; height:0; animation:isX 1.15s linear both; }
+.is-flyy { animation:isY 1.15s cubic-bezier(.3,.1,.5,1) both; }
+.is-shuttle { width:92px; height:92px; margin:-46px 0 0 -46px; animation:isRot 1.15s ease-out both; filter:drop-shadow(0 0 16px rgba(185,241,47,.55)); }
+@keyframes isX   { from{transform:translateX(-62vw)} to{transform:translateX(0)} }
+@keyframes isY   { 0%{transform:translateY(-26vh)} 55%{transform:translateY(-34vh)} 100%{transform:translateY(0)} }
+@keyframes isRot { from{transform:rotate(-35deg) scale(.5)} to{transform:rotate(18deg) scale(1)} }
+.is-trail { position:absolute; left:50%; top:50%; width:0; height:0; }
+.is-trail i { position:absolute; width:10px; height:10px; margin:-5px; border-radius:50%; background:#B9F12F; opacity:0; animation:isTrail 1.15s linear both; }
+@keyframes isTrail { 0%{opacity:0} 25%{opacity:.5} 100%{opacity:0; transform:scale(.2)} }
+.is-ring { position:absolute; left:50%; top:50%; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%;
+  border:2px solid #B9F12F; opacity:0; animation:isRing .9s ease-out 1.1s forwards; }
+.is-ring.r2 { animation-delay:1.25s; border-color:#F2F0E9; }
+@keyframes isRing { 0%{opacity:.9; transform:scale(.3)} 100%{opacity:0; transform:scale(3.2)} }
+.is-title { position:absolute; left:0; right:0; top:calc(50% + 70px); text-align:center; font-size:30px; font-weight:800; letter-spacing:-.5px;
+  color:#F2F0E9; opacity:0; animation:isTitle .7s cubic-bezier(.22,1,.36,1) 1.15s both; }
+.is-title span { color:#B9F12F; }
+@keyframes isTitle { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+@media (prefers-reduced-motion: reduce) { #intro-splash { display:none !important; } }
 </style>
 </head>
 <body>
@@ -3332,9 +3356,10 @@ function init() {
   if (isDesktop()) initDesktopLayout();
   document.getElementById('admin-panel-btn').style.display = me.is_admin ? '' : 'none';
   const _gnavAdmin = document.getElementById('gnav-admin'); if (_gnavAdmin) _gnavAdmin.style.display = me.is_admin ? 'flex' : 'none';
+  if (window.playIntro) playIntro();
   goPageDirect('pg-home');
   showAdminTabIfNeeded();
-  loadHome();
+  loadHome().finally(() => { window._homeDataReady = true; });
   if (window.hsRefresh) setTimeout(hsRefresh, 800);
   startAllRealtime();
   refreshAllFund();   // tải ngay số dư + tổng quỹ + kho, không chờ nhịp poll đầu tiên
@@ -9221,6 +9246,34 @@ function closeMobileSidebar() {
   };
   window.addEventListener('resize',()=>{ if(wide()) hsRefresh(); });
 })();
+</script>
+<script>
+// ═══ Intro: trái cầu bay vào trước khi hiện dữ liệu trang chủ ═══
+function playIntro() {
+  if (document.getElementById('intro-splash') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = document.createElement('div'); el.id = 'intro-splash';
+  const trail = Array.from({length:9}, (_, k) => '<i style="animation-delay:'+(k*0.09)+'s;transform:translate('+(-62+k*6.9)+'vw,'+(-26-8*Math.sin(k/8*Math.PI))+'vh)"></i>').join('');
+  el.innerHTML =
+    '<div class="is-trail">'+trail+'</div>'+
+    '<div class="is-flyx"><div class="is-flyy"><svg class="is-shuttle" viewBox="0 0 92 92">'+
+      '<g transform="translate(46 46)">'+
+      '<path d="M-6 -3 L-44 -26 L-44 26 L-6 3 Z" fill="#F2F0E9" opacity=".95"/>'+
+      '<path d="M-6 -3 L-44 -26 M-6 -1 L-44 -9 M-6 1 L-44 9 M-6 3 L-44 26" stroke="#B9F12F" stroke-width="2" opacity=".7"/>'+
+      '<path d="M-14 -7 L-14 7" stroke="#0B3048" stroke-width="2.5" opacity=".6"/>'+
+      '<circle cx="8" cy="0" r="14" fill="#B9F12F"/><circle cx="4" cy="-4" r="4" fill="#F2F0E9" opacity=".6"/>'+
+      '</g></svg></div></div>'+
+    '<div class="is-ring"></div><div class="is-ring r2"></div>'+
+    '<div class="is-title">Cầu <span>Lông</span></div>';
+  document.body.appendChild(el);
+  const t0 = Date.now();
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 700); };
+  // Tối thiểu 2,3s để xem hết hiệu ứng; nếu dữ liệu về chậm thì giữ tối đa 4s
+  const check = () => {
+    const ready = window._homeDataReady || Date.now() - t0 > 4000;
+    if (Date.now() - t0 >= 2300 && ready) close(); else setTimeout(check, 150);
+  };
+  setTimeout(check, 2300);
+}
 </script>
 <script>
 function askConfirm(message, title = 'Xác nhận') {
