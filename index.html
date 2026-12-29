@@ -2279,7 +2279,6 @@ html { background:#0B3048 !important; }
 .wait .is-shuttle { animation:isTurn .4s ease-in-out both, isJuggle .5s cubic-bezier(.2,.65,.45,1) .4s infinite alternate; }
 .is-racket { position:absolute; left:50%; top:50%; width:190px; height:32px; margin:36px 0 0 -70px; opacity:0; transition:opacity .3s ease; }
 .wait .is-racket { opacity:1; animation:isRacket 1s ease-in-out .4s infinite; }
-.nofly .is-flyx, .nofly .is-flyy, .nofly .is-title { animation-duration:.01s; animation-delay:0s; }
 @keyframes isTurn { from{transform:rotate(18deg)} to{transform:translate(12px,-24px) rotate(90deg)} }
 @keyframes isJuggle { from{transform:translate(12px,-24px) rotate(90deg)} to{transform:translate(12px,-110px) rotate(90deg)} }
 @keyframes isRacket { 0%,100%{transform:translateY(0)} 12%{transform:translateY(-5px)} 35%,80%{transform:translateY(3px)} }
@@ -2386,10 +2385,7 @@ function playIntro() {
   // Mỗi lần mở trang chỉ bay vào đúng 1 lần
   if (window._introPlayed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   window._introPlayed = true;
-  // Trang vừa tự tải lại để lấy bản mới: cầu đã bay rồi, vào thẳng trạng thái tâng cầu
-  let skipFly = false;
-  try { skipFly = !!sessionStorage.getItem('cvSkipFly'); sessionStorage.removeItem('cvSkipFly'); } catch(e) {}
-  const FLY_MS = skipFly ? 0 : 1350;
+  const FLY_MS = 1350;
   const el = document.createElement('div'); el.id = 'intro-splash';
   const trail = Array.from({length:9}, (_, k) => '<i style="animation-delay:'+(k*0.09)+'s;transform:translate('+(-62+k*6.9)+'vw,'+(-26-8*Math.sin(k/8*Math.PI))+'vh)"></i>').join('');
   const bat = c => '<svg class="is-bat '+c+'" viewBox="-70 -16 190 32"><ellipse rx="44" ry="13" fill="rgba(242,240,233,.10)" stroke="#B9F12F" stroke-width="3.5"/>'+
@@ -2398,15 +2394,14 @@ function playIntro() {
   el.innerHTML =
     bat('l') + bat('r') +
     '<svg class="is-net" viewBox="0 0 56 96"><path d="M28 2V96" stroke="#F2F0E9" stroke-width="3" stroke-linecap="round"/><path d="M14 8H42M14 20H42M14 32H42M14 44H42M16 4V48M22 4V48M34 4V48M40 4V48" stroke="#F2F0E9" stroke-width=".8" opacity=".45"/><path d="M13 4H43" stroke="#B9F12F" stroke-width="4" stroke-linecap="round"/></svg>'+
-    (skipFly ? '' : '<div class="is-trail">'+trail+'</div>')+
+    '<div class="is-trail">'+trail+'</div>'+
     '<svg class="is-racket" viewBox="-70 -16 190 32"><ellipse rx="62" ry="11" fill="rgba(242,240,233,.10)" stroke="#B9F12F" stroke-width="3.5"/>'+
       '<path d="M-40 -8V8M-20 -10V10M0 -11V11M20 -10V10M40 -8V8M-58 -4H58M-58 4H58" stroke="#F2F0E9" stroke-width=".8" opacity=".55"/>'+
       '<path d="M62 0H84" stroke="#F2F0E9" stroke-width="3.5"/><path d="M84 0H116" stroke="#B9F12F" stroke-width="7" stroke-linecap="round"/></svg>'+
     '<div class="is-flyx"><div class="is-flyy">'+introShuttleSvg()+'</div></div>'+
-    (skipFly ? '' : '<div class="is-ring"></div><div class="is-ring r2"></div>')+
+    '<div class="is-ring"></div><div class="is-ring r2"></div>'+
     '<div class="is-title">Cầu <span>Lông</span></div>'+
     '<div class="is-load">Đang tải dữ liệu<b>.</b><b>.</b><b>.</b></div>';
-  if (skipFly) el.className = 'nofly wait';
   document.body.appendChild(el);
   const t0 = Date.now();
   const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 700); };
@@ -8015,18 +8010,15 @@ if (window.caches) { caches.keys().then(ks => ks.forEach(k => caches.delete(k)))
 setTimeout(async function checkNewVersion() {
   try {
     if (location.protocol === 'file:') return;
-    // Chỉ hỏi phiên bản (HEAD), không tải lại cả trang
+    // So ngày của trang ĐANG CHẠY với ngày trên máy chủ (HEAD, không tải lại cả trang)
     const r = await fetch(location.pathname + '?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
-    const tag = r.ok && (r.headers.get('etag') || r.headers.get('last-modified'));
-    if (!tag) return;
-    const prev = localStorage.getItem('cvTag');
-    localStorage.setItem('cvTag', tag);
-    if (prev && prev !== tag && sessionStorage.getItem('cvReloaded') !== tag) {
-      sessionStorage.setItem('cvReloaded', tag);
-      await fetch(location.pathname, { cache: 'reload' });   // làm mới bản trong bộ nhớ trình duyệt
-      sessionStorage.setItem('cvSkipFly', '1');   // tải lại thì không bay lần nữa
-      location.reload();
-    }
+    const live = r.ok && Date.parse(r.headers.get('last-modified') || '');
+    const mine = Date.parse(document.lastModified);
+    if (!live || !mine || live <= mine + 2000) return;
+    // Không tự tải lại trang (sẽ chạy hiệu ứng mở đầu lần 2, mất dữ liệu đang nhập).
+    // Chỉ làm mới bản trong bộ nhớ trình duyệt để lần mở sau dùng bản mới.
+    await fetch(location.pathname, { cache: 'reload' });
+    toast('Đã có bản mới. Tải lại trang để cập nhật.', 'ok');
   } catch(e) {}
 }, 3000);
 if (false && 'serviceWorker' in navigator) {
