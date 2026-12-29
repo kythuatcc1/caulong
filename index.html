@@ -2295,6 +2295,61 @@ html { background:#0B3048 !important; }
   color:#F2F0E9; opacity:0; animation:isTitle .7s cubic-bezier(.22,1,.36,1) 1.15s both; }
 .is-title span { color:#B9F12F; }
 @keyframes isTitle { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+/* Màn 2: đôi công 2 vợt · Màn 3: lốp cầu qua lưới rồi đập */
+#intro-splash { --r:min(26vw,130px); }
+.is-bat, .is-net { position:absolute; left:50%; top:50%; opacity:0; pointer-events:none; }
+.is-bat { width:190px; height:32px; margin:-16px 0 0 -70px; }
+.is-net { width:56px; height:96px; margin:-26px 0 0 -28px; }
+.s2 .is-racket, .s3 .is-racket { opacity:0; animation:none; }
+.s2 .is-bat, .s3 .is-bat, .s3 .is-net { opacity:1; transition:opacity .25s; }
+.s2 .is-shuttle { animation:isRally 1.2s linear infinite; }
+.s2 .is-bat.l { animation:isHitL 1.2s ease-out infinite; }
+.s2 .is-bat.r { animation:isHitL 1.2s ease-out -.6s infinite reverse; }
+.s3 .is-shuttle { animation:isLob 1.6s linear infinite; }
+.s3 .is-bat.l { animation:isHitL 1.6s ease-out infinite; }
+.s3 .is-bat.r { animation:isSmash 1.6s ease-in infinite; }
+.is-bat.l { transform:translate(calc(var(--r) * -1 - 46px),0) rotate(90deg); }
+.is-bat.r { transform:translate(calc(var(--r) + 46px),0) rotate(90deg); }
+@keyframes isRally {
+  0%    { transform:translate(calc(12px - var(--r)),0) scale(.62) rotate(0deg); }
+  25%   { transform:translate(12px,-70px) scale(.62) rotate(0deg); }
+  49%   { transform:translate(calc(12px + var(--r)),0) scale(.62) rotate(0deg); }
+  51%   { transform:translate(calc(12px + var(--r)),0) scale(.62) rotate(-180deg); }
+  75%   { transform:translate(12px,-70px) scale(.62) rotate(-180deg); }
+  99%   { transform:translate(calc(12px - var(--r)),0) scale(.62) rotate(-180deg); }
+  100%  { transform:translate(calc(12px - var(--r)),0) scale(.62) rotate(-360deg); }
+}
+@keyframes isLob {
+  0%    { transform:translate(calc(12px - var(--r)),20px) scale(.6) rotate(-65deg); }
+  18%   { transform:translate(calc(12px - var(--r) / 2),-130px) scale(.6) rotate(-40deg); }
+  35%   { transform:translate(12px,-175px) scale(.6) rotate(0deg); }
+  52%   { transform:translate(calc(12px + var(--r) / 2),-145px) scale(.6) rotate(35deg); }
+  64%   { transform:translate(calc(12px + var(--r)),-80px) scale(.6) rotate(65deg); }
+  68%   { transform:translate(calc(12px + var(--r)),-80px) scale(.7) rotate(155deg); }
+  92%   { transform:translate(calc(12px - var(--r)),20px) scale(.6) rotate(155deg); }
+  100%  { transform:translate(calc(12px - var(--r)),20px) scale(.6) rotate(295deg); }
+}
+@keyframes isHitL {
+  0%,100% { transform:translate(calc(var(--r) * -1 - 34px),0) rotate(72deg); }
+  15%,75% { transform:translate(calc(var(--r) * -1 - 50px),0) rotate(90deg); }
+}
+.s2 .is-bat.r { animation-name:isHitR; animation-direction:normal; }
+@keyframes isHitR {
+  0%,100% { transform:translate(calc(var(--r) + 34px),0) rotate(108deg); }
+  15%,75% { transform:translate(calc(var(--r) + 50px),0) rotate(90deg); }
+}
+@keyframes isSmash {
+  0%,35% { transform:translate(calc(var(--r) + 46px),-20px) rotate(90deg); }
+  58%    { transform:translate(calc(var(--r) + 56px),-100px) rotate(125deg); }
+  68%    { transform:translate(calc(var(--r) + 30px),-75px) rotate(55deg); }
+  100%   { transform:translate(calc(var(--r) + 46px),-20px) rotate(90deg); }
+}
+.is-load { position:absolute; left:0; right:0; top:calc(50% + 134px); text-align:center; font-size:13px; color:rgba(242,240,233,.65); opacity:0; }
+.wait .is-load { opacity:1; transition:opacity .4s; }
+.is-load b { animation:isDot 1s infinite; }
+.is-load b:nth-of-type(2) { animation-delay:.2s; }
+.is-load b:nth-of-type(3) { animation-delay:.4s; }
+@keyframes isDot { 0%,100%{opacity:.2} 40%{opacity:1} }
 @media (prefers-reduced-motion: reduce) { #intro-splash { display:none !important; } }
 </style>
 </head>
@@ -2337,25 +2392,39 @@ function playIntro() {
   const FLY_MS = skipFly ? 0 : 1350;
   const el = document.createElement('div'); el.id = 'intro-splash';
   const trail = Array.from({length:9}, (_, k) => '<i style="animation-delay:'+(k*0.09)+'s;transform:translate('+(-62+k*6.9)+'vw,'+(-26-8*Math.sin(k/8*Math.PI))+'vh)"></i>').join('');
+  const bat = c => '<svg class="is-bat '+c+'" viewBox="-70 -16 190 32"><ellipse rx="44" ry="13" fill="rgba(242,240,233,.10)" stroke="#B9F12F" stroke-width="3.5"/>'+
+    '<path d="M-24 -10V10M-8 -12V12M8 -12V12M24 -10V10M-40 -4H40M-40 4H40" stroke="#F2F0E9" stroke-width=".8" opacity=".55"/>'+
+    '<path d="M44 0H68" stroke="#F2F0E9" stroke-width="3.5"/><path d="M68 0H100" stroke="#B9F12F" stroke-width="7" stroke-linecap="round"/></svg>';
   el.innerHTML =
+    bat('l') + bat('r') +
+    '<svg class="is-net" viewBox="0 0 56 96"><path d="M28 2V96" stroke="#F2F0E9" stroke-width="3" stroke-linecap="round"/><path d="M14 8H42M14 20H42M14 32H42M14 44H42M16 4V48M22 4V48M34 4V48M40 4V48" stroke="#F2F0E9" stroke-width=".8" opacity=".45"/><path d="M13 4H43" stroke="#B9F12F" stroke-width="4" stroke-linecap="round"/></svg>'+
     (skipFly ? '' : '<div class="is-trail">'+trail+'</div>')+
     '<svg class="is-racket" viewBox="-70 -16 190 32"><ellipse rx="62" ry="11" fill="rgba(242,240,233,.10)" stroke="#B9F12F" stroke-width="3.5"/>'+
       '<path d="M-40 -8V8M-20 -10V10M0 -11V11M20 -10V10M40 -8V8M-58 -4H58M-58 4H58" stroke="#F2F0E9" stroke-width=".8" opacity=".55"/>'+
       '<path d="M62 0H84" stroke="#F2F0E9" stroke-width="3.5"/><path d="M84 0H116" stroke="#B9F12F" stroke-width="7" stroke-linecap="round"/></svg>'+
     '<div class="is-flyx"><div class="is-flyy">'+introShuttleSvg()+'</div></div>'+
     (skipFly ? '' : '<div class="is-ring"></div><div class="is-ring r2"></div>')+
-    '<div class="is-title">Cầu <span>Lông</span></div>';
+    '<div class="is-title">Cầu <span>Lông</span></div>'+
+    '<div class="is-load">Đang tải dữ liệu<b>.</b><b>.</b><b>.</b></div>';
   if (skipFly) el.className = 'nofly wait';
   document.body.appendChild(el);
   const t0 = Date.now();
   const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 700); };
-  // Bay xong mà dữ liệu chưa về: chuyển sang tâng cầu trên vợt cho tới khi có dữ liệu
+  // Bay xong mà dữ liệu chưa về: diễn lần lượt tâng cầu → đôi công → đập cầu qua lưới, tới khi có dữ liệu
+  const SCENES = [['s1',2000], ['s2',2400], ['s3',3200]];
+  let scene = -1, sceneEnd = 0;
   const check = () => {
     const ms = Date.now() - t0;
     const home = document.getElementById('pg-home');
     const opened = home && home.classList.contains('active');
-    if (window._homeDataReady || (ms > 6000 && opened) || ms > 15000) return close();
+    if (window._homeDataReady || (ms > 10000 && opened) || ms > 15000) return close();
     el.classList.add('wait');
+    if (Date.now() >= sceneEnd) {
+      if (scene >= 0) el.classList.remove(SCENES[scene][0]);
+      scene = (scene + 1) % SCENES.length;
+      el.classList.add(SCENES[scene][0]);
+      sceneEnd = Date.now() + SCENES[scene][1];
+    }
     setTimeout(check, 100);
   };
   setTimeout(check, FLY_MS);
